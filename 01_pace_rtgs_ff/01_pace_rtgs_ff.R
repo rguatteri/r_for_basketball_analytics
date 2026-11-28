@@ -1,12 +1,12 @@
 # This script leverages the BasketballAnalyzeR::fourfactors() function to
-# compute and graphically represent possessions, pace, Offensive and Defensive
-# Ratings (ORtg, DRtg), and Four Factors for all teams competing in the
-# 2026/2027 Lega Basket Serie A (LBA) regular season.
+# compute and graphically represent possessions, pace, ratings, and the Four
+# Factors for all teams competing in the 2026/2027 Lega Basket Serie A (LBA)
+# regular season.
 # Four Factors include: Effective Field Goal Percentage (eFG%), Turnovers per
 # possession (TO Ratio), Rebounding percentages (REB%), and Free Throw Rate
 # (FT Rate).
-# These statistics are computed according to Kubatko et al., 2007
-# https://vishub.org/officedocs/18024.pdf#page=1.00&gsr=0
+# These statistics are computed according to Kubatko et al., 2007 ("A starting
+# point for analyzing basketball statistics").
 
 
 # Setup ########################################################################
@@ -32,8 +32,6 @@ team_analyzed_title <- "Pallacanestro Reggiana"
 # team of interest so far during the 2026/2027 LBA regular season
 teams_faced <- c("Trento", "Napoli", "Tortona", "Verona", "Cantù", "Treviso",
                  "Venezia", "Varese", "Trieste")
-# N.B. Teams must be listed based on the (chronological) order they were faced
-# by the analyzed team.
 
 # Define a character vector storing the names of the teams yet to be faced by
 # the team of interest
@@ -79,9 +77,6 @@ list_plot <- plot(lba_FF)
 # between the team and the average of the teams taken into account).
 # Four graphs are produced, related to PACE, ORtg and DRtg, Offensive and
 # Defensive Four Factors.
-# In the bar plots (Offensive/Defensive Four Factors), the bars represent, for
-# each team and each Factor, the difference between the team value and the
-# average of all teams analyzed.
 
 # Create a distinct list to store (Rating) plots focusing on the selected team
 list_plot_focus <- list_plot
@@ -153,11 +148,7 @@ path_plot_tokeep <- c(
 
 # 1.1 PACE #####################################################################
 
-# Rank each team based on PACE.Off and PACE.Def.
-# PACE.Off values are ranked in decreasing order (the team having the highest
-# PACE.Off value is ranked first, the team having the lowest is ranked last).
-# PACE.Def values are ranked in increasing order (the team having the lowest
-# PACE.Def value is ranked first, the team having the highest is ranked last).
+# Rank each team based on PACE.Off and PACE.Def
 list_FF_lba[[1]] <- lba_FF %>%
   select(Team, PACE.Off, PACE.Def) %>%
   mutate(`PACE Off Ranking` = rank(desc(PACE.Off), ties.method = "min"),
@@ -167,33 +158,11 @@ list_FF_lba[[1]] <- lba_FF %>%
   relocate(Team, PACE.Off, `PACE Off Ranking`, PACE.Def, `PACE Def Ranking`) %>%
   rename(`PACE Off` = PACE.Off, `PACE Def` = PACE.Def)
 
-# The fastest-paced team is BC Roma, with PACE Off = 2.
-# The same team also holds the highest PACE Def value (≈ 2).
-# Most notably, BC Roma plays at a much faster PACE than any other LBA team:
-# the second fastest-paced team is Varese, with PACE Off ≈ 1.96 (i.e., playing
-# ≈ 0.04 per-minute possessions less than BC Roma) and PACE Def ≈ 1.93.
-
-# The slowest-paced team is Tortona, with PACE Off ≈ 1.83 (i.e., playing ≈ 0.18
-# per-minute possessions less than BC Roma).
-# The same team also holds the lowest PACE Def value (≈ 1.83).
-# Most notably, Tortona plays at a much slower PACE than any other LBA team:
-# the second slowest-paced team is Udine, with PACE Off ≈ 1.85 (i.e., playing
-# ≈ 0.02 per-minute possessions more than Tortona) and PACE Def ≈ 1.83.
-
-# Milano and Cantù (the third and fourth slowest-paced teams, respectively) also
-# play at a considerably slower PACE than other LBA teams (PACE Off ≈ 1.87).
-
-# Reggio Emilia ranks 3rd on PACE Off (≈ 1.94) and 10th on PACE Def (1.93).
-
 
 # 1.2 OFFENSIVE, DEFENSIVE, AND NET RATINGS ####################################
 
 # Compute the Net Rating (NRtg) for each team, and rank each team based on ORtg,
-# DRtg, and NRtg.
-# ORtg and NRtg values are ranked in decreasing order (the team having the
-# highest value is ranked first, the team having the lowest is ranked last).
-# DRtg values are ranked in increasing order (the team having the lowest
-# DRtg value is ranked first, the team having the highest is ranked last).
+# DRtg, and NRtg
 list_FF_lba[[2]] <- lba_FF %>%
   select(Team, ORtg, DRtg) %>%
   mutate(NRtg = ORtg - DRtg,
@@ -202,74 +171,12 @@ list_FF_lba[[2]] <- lba_FF %>%
          `DRtg Ranking` = rank(DRtg, ties.method = "min"), .after = DRtg) %>%
   relocate(Team, ORtg,`ORtg Ranking`, DRtg,`DRtg Ranking`, NRtg,`NRtg Ranking`)
 
-# Best performing teams have high Offensive Rating and relatively low
-# Defensive Rating values (i.e., high Net Rating values).
-
-# Bologna has (by far) the best Net Rating among all LBA teams, outscoring its
-# opponents by ≈ 15 points over 100 possessions.
-# Most notably, Bologna has the highest Offensive Rating among all LBA teams
-# (averaging ≈ 125 points over 100 possessions) despite being only the 7th
-# fastest-paced team (PACE Off ≈ 1.93), suggesting a good offensive efficiency.
-# Additionally, Bologna has the 5th best Defensive Rating among all LBA teams,
-# conceding ≈ 110 points over 100 possessions to its opponents.
-
-# Similarly, Milano (the second best performing team in terms of Net Rating,
-# outscoring its opponents by ≈ 10 points over 100 possessions) has the 5th
-# highest Offensive Rating (averaging ≈ 117 points over 100 possessions) despite
-# being the third slowest-paced team.
-# Additionally, Milano has the best Defensive Rating among all LBA teams,
-# conceding ≈ 108 points over 100 possessions to its opponents.
-
-# The same goes for Napoli (the 5th best performing team in terms of Net Rating,
-# outscoring its opponents by ≈ 4 points over 100 possessions), having the third
-# highest Offensive Rating (averaging ≈ 121 points over 100 possessions) despite
-# being the 5th slowest-paced team (PACE Off ≈ 1.91).
-# Most notably, Napoli has the 4th worst Defensive Rating among all LBA teams,
-# conceding ≈ 117 points over 100 possessions to its opponents.
-
-# Besides Bologna and Milano, there seems to be a "cluster" of five other teams
-# whose Net Rating values are much higher than all other LBA teams.
-# These five teams (listed by decreasing values of Net Rating) are Maxima Roma
-# (NRtg = 7.4), Trieste (NRtg ≈ 5.7), Napoli (NRtg ≈ 4), Varese (NRtg ≈ 4) and
-# Treviso (NRtg ≈ 2.3).
-
-# BC Roma (ranking 8th for Net Rating) is the second best performing team in
-# terms of Offensive Rating, averaging ≈ 123 points over 100 possessions.
-# However, it is also the worst team in terms of Defensive Rating, conceding
-# ≈ 124 points over 100 possessions.
-
-# At the opposite side of the (NRtg) spectrum, Scafati and Cantù are (by far)
-# the worst performing teams in terms of Net Rating values among all LBA teams,
-# being outscored by their opponents by an average of –9.9 and –17.9 points over
-# 100 possessions, respectively).
-# These two teams also have the third worst and the worst Offensive Ratings,
-# averaging ≈ 107 and ≈ 101 points over 100 possessions, respectively.
-
-# Interestingly, Trento has the second worst Offensive Rating (averaging ≈ 107
-# points over 100 possessions), yet it has the second best Defensive Rating
-# (conceding 108 points over 100 possessions) and ranks 10th in terms of Net
-# Rating (NRtg ≈ –1.8).
-
-# Pallacanestro Reggiana (Reggio Emilia) is the 4th worst performing team in
-# terms of both Offensive Rating (ORtg ≈ 107) and Net Rating (NRtg ≈ –4.2),
-# while ranking 7th in terms of Defensive Rating (DRtg ≈ 111).
-# Being the third fastest-paced team, these data suggest some issues in terms of
-# offensive efficiency.
-
 
 # 1.3 OFFENSIVE FOUR FACTORS ###################################################
 
 # Rank each team based on Offensive Four Factors.
 # Additionally, for each team and Offensive Factor, compute the difference
 # between the team value and the average of all teams analyzed.
-# Values for Factors 1 (i.e., Effective Field Goal Percentage [eFG%]), 3
-# (i.e., Rebounding Percentage [REB%]), and 4 (i.e., Free Throw Rate
-# [FT Rate]) are ranked in decreasing order (the team having the highest
-# value for the selected statistic is ranked first, the team having the lowest
-# is ranked last).
-# Values for Factor 2 (i.e., Turnovers per Possession [TO Ratio]) are ranked in
-# increasing order (the team having the lowest value is ranked first, the team
-# having the highest is ranked last).
 list_FF_lba[[3]] <- lba_FF %>%
   select(Team, F1.Off, F2.Off, F3.Off, F4.Off) %>%
   mutate(`eFG% Off Ranking` = rank(desc(F1.Off), ties.method = "min"),
@@ -287,58 +194,12 @@ list_FF_lba[[3]] <- lba_FF %>%
   rename(`eFG% Off` = F1.Off, `TO Ratio Off` = F2.Off, `REB% Off` = F3.Off,
          `FT Rate Off` = F4.Off)
 
-# The three best teams in terms of Offensive Effective Field Goal Percentage
-# (eFG% Off) are BC Roma, Napoli, and Bologna (having eFG% Off values of 59.1%,
-# ≈ 58.5%, and ≈ 56.9%, respectively).
-# This occurrence is consistent with Offensive Rating values, based on which
-# these three teams are the best performing teams.
-# Plus, being Napoli among the slowest-paced teams, its high ORtg and eFG% Off
-# values seem to confirm its good offensive efficiency.
-# Overall, teams having high Offensive Rating values tend to rank high in eFG%
-# Off values as well.
-# The most prominent exceptions are Varese (10th in ORtg, 4th in eFG% Off) and
-# Scafati (14th in ORtg, 10th in eFG% Off).
-
-# In terms of Offensive Turnover Ratio (TO Ratio Off), Tortona is the best
-# performing team, with TO Ratio Off ≈ 14 (≈ 3 points lower than the league-wide
-# average TO Ratio Off).
-# On the other hand, Trento is the only team with TO Ratio Off > 20, with TO
-# Ratio Off ≈ 21.8 (≈ 4.8 points higher than the league-wide average TO Ratio
-# Off).
-
-# In terms of Offensive Rebounding Percentage (REB% Off), Verona is (by far) the
-# best performing team, with REB% Off ≈ 40.7% (≈ 7.7% higher than the
-# league-wide average REB% Off, and ≈ 4.8% higher than the second best
-# performing team, that is Treviso, with REB% Off = 35.9%).
-# On the other hand, Tortona and Cantù are the only teams with REB% Off > 30%,
-# with REB% Off ≈ 29.4% and ≈ 26.7%, respectively (≈ –3.6% and –6.3% lower than
-# the league-wide average REB% Off, respectively).
-
-# In terms of Offensive Free Throw Rate (FT Rate Off), Trieste is the best
-# performing team, with FT Rate Off ≈ 31.3 (≈ 4.9 points higher than the
-# league-wide average FT Rate Off, and the only team with FT Rate Off > 30).
-# On the other hand, BC Roma has the lowest FT Rate Off (≈ 21.6, ≈ 4.8 points
-# lower than the league-wide average).
-
-# Pallacanestro Reggiana (Reggio Emilia) ranks:
-# 14th in eFG% Off (≈ 50.9%, ≈ 2.6% lower than the league-wide average);
-# 10th in TO Ratio Off (≈ 17.6, ≈ 0.7 higher than the league-wide average);
-# 13th in REB% Off (≈ 30.7%, ≈ 2.3% lower than the league-wide average);
-# 14th in FT Rate Off (≈ 22.8, ≈ 3.6% lower than the league-wide average).
-
 
 # 1.4 DEFENSIVE FOUR FACTORS ###################################################
 
 # Rank each team based on Defensive Four Factors.
 # Additionally, for each team and Defensive Factor, compute the difference
 # between the team value and the average of all teams analyzed.
-# Values for Factors 1 (i.e., Effective Field Goal Percentage [eFG%]) and 4
-# (i.e., Free Throw Rate [FT Rate]) are ranked in increasing order (the team
-# having the lowest value for the selected statistic is ranked first, the team
-# having the highest is ranked last).
-# Values for Factors 2 (i.e., Turnovers per Possession [TO Ratio]) and 3 (i.e.,
-# Rebounding Percentage [REB%]) are ranked in decreasing order (the team having
-# the highest value is ranked first, the team having the lowest is ranked last).
 list_FF_lba[[4]] <- lba_FF %>%
   select(Team, F1.Def, F2.Def, F3.Def, F4.Def) %>%
   mutate(`eFG% Def Ranking` = rank(F1.Def, ties.method = "min"),
@@ -355,42 +216,6 @@ list_FF_lba[[4]] <- lba_FF %>%
          .after = F4.Def) %>%
   rename(`eFG% Def` = F1.Def, `TO Ratio Def` = F2.Def, `REB% Def` = F3.Def,
          `FT Rate Def` = F4.Def)
-
-# The two best teams in terms of Defensive Effective Field Goal Percentage
-# (eFG% Def) are Trento and Milano (having eFG% Def values of 49.3% and ≈ 49.4%,
-# respectively).
-# These two teams are the only ones with eFG% Def < 50% among all LBA teams.
-
-# In terms of Defensive Turnover Ratio (TO Ratio Def), Varese is the best
-# performing team, with TO Ratio Def = 20.9 (≈ 4 points higher than the
-# league-wide average).
-# Most notably, Varese is the only team with TO Ratio Def > 20.
-# On the other hand, Tortona and Cantù have (by far) the second worst and the
-# worst TO Ratio Def values (= 12.9 and ≈ 12.5, respectively, 4 and 4.4 points
-# lower than the league-wide average).
-
-# In terms of Defensive Rebounding Percentage (REB% Def), Scafati and Udine are
-# (by far) the best performing teams, with REB% Def ≈ 71.9% and ≈ 71.1%,
-# respectively (≈ 4.8% and ≈ 4% higher than the league-wide average).
-# Most notably, Scafati and Udine are the only two teams with REB% Def > 70%.
-# On the other hand, Treviso has the lowest REB% Def of all LBA teams (61.6%,
-# ≈ 5.5% lower than the league-wide average).
-
-# In terms of Defensive Free Throw Rate (FT Rate Def), Scafati and Cantù are
-# (by far) the best performing team, with FT Rate Def ≈ 18.4 and ≈ 18.5,
-# respectively (≈ 8.2 and ≈ 8.1 points lower than the league-wide average).
-# Most notably, Scafati and Cantù are the only two teams with FT Rate Def < 20.
-# On the other hand, Napoli has (BY FAR) the highest FT Rate Def, with a
-# whopping ≈ 43.7 (≈ 17 points higher than the league-wide average).
-# Besides Napoli (the only team with FT Rate Def > 40), Reggio Emilia and BC
-# Roma are the only teams with FT Rate Def > 30 (≈ 33.6 and ≈ 30.3, respectively,
-# ≈ 7 and 3.7 points higher than the league-wide average).
-
-# Pallacanestro Reggiana (Reggio Emilia) ranks:
-# 7th in eFG% Def (≈ 52.4%, ≈ 1.1% lower than the league-wide average);
-# 3rd in TO Ratio Def (≈ 19.6, ≈ 2.7 higher than the league-wide average);
-# 10th in REB% Def (≈ 66.1%, ≈ 1% lower than the league-wide average);
-# 15th in FT Rate Def (≈ 33.6, ≈ 7% higher than the league-wide average).
 
 # Save league-wide PACE, ORtg/DRtg, and Four Factors tables as CSVs
 for (i in 1:length(list_FF_lba)) {
@@ -424,23 +249,15 @@ team <- c(team_analyzed_title, "Teams Faced", "Teams Yet To Face")
 
 # 2.1 PACE #####################################################################
 
-# What are the average PACE Off and PACE Def values of the teams already faced
-# by the team of interest during the 2026/2027 LBA regular season?
-# And what about the teams it yet has to face?
-
 # Store average PACE values for teams already faced by the team of interest in a
 # numeric vector
 lba_FF_pace_faced_avg <- c(mean(lba_FF_faced$PACE.Off),
                            mean(lba_FF_faced$PACE.Def))
-# Average PACE Off = 1.911290 (≈ 1.91)
-# Average PACE Def = 1.910212 (≈ 1.91)
 
 # Store average PACE values for teams to be faced by the team of interest in a
 # numeric vector
 lba_FF_pace_toface_avg <- c(mean(lba_FF_toface$PACE.Off),
                             mean(lba_FF_toface$PACE.Def))
-# Average PACE Off = 1.911714 (≈ 1.91)
-# Average PACE Def = 1.915454 (≈ 1.92)
 
 list_FF_team[[1]] <- data.frame(
   Team = team,
@@ -451,36 +268,23 @@ list_FF_team[[1]] <- data.frame(
 
 colnames(list_FF_team[[1]]) <- c("Team", "PACE Off", "PACE Def")
 
-# Pallacanestro Reggiana (PACE Off ≈ 1.94, PACE Def = 1.93) seems to play at a
-# faster PACE compared to both the teams it already faced and those yet to face.
-
 # Optional cleanup
 rm(lba_FF_pace_faced_avg, lba_FF_pace_toface_avg)
 
 
 # 2.2 OFFENSIVE, DEFENSIVE, AND NET RATINGS ####################################
 
-# What are the average ORtg, DRtg, and NRtg values of the teams already faced
-# by the team of interest during the 2026/2027 LBA regular season?
-# And what about the teams it yet has to face?
-
 # Store average ORtg, DRtg, and NRtg values for teams already faced by the team
 # of interest in a numeric vector
 lba_FF_rtgs_faced_avg <- round(
   c(mean(lba_FF_faced$ORtg), mean(lba_FF_faced$DRtg),
     mean(lba_FF_faced$ORtg - lba_FF_faced$DRtg)), 2)
-# Average ORtg ≈ 113.40
-# Average DRtg ≈ 115.01
-# Average NRtg ≈ –1.61
 
 # Store average ORtg, DRtg, and NRtg values for teams to be faced by the team of
 # interest in a numeric vector
 lba_FF_rtgs_toface_avg <- round(
   c(mean(lba_FF_toface$ORtg), mean(lba_FF_toface$DRtg),
     mean(lba_FF_toface$ORtg - lba_FF_toface$DRtg)), 2)
-# Average ORtg ≈ 116.18
-# Average DRtg ≈ 113.16
-# Average NRtg ≈ 3.02
 
 list_FF_team[[2]] <- data.frame(
   Team = team,
@@ -491,40 +295,23 @@ list_FF_team[[2]] <- data.frame(
   NRtg = c(lba_FF_team$ORtg - lba_FF_team$DRtg, lba_FF_rtgs_faced_avg[3],
            lba_FF_rtgs_toface_avg[3]))
 
-# All Pallacanestro Reggiana Ratings (ORtg ≈ 107.2, DRtg = 111.4, NRtg ≈ –4.16)
-# are lower than the respective average values of both the teams it faced and
-# those yet to face.
-
 # Optional cleanup
 rm(lba_FF_rtgs_faced_avg, lba_FF_rtgs_toface_avg)
 
 
 # 2.3 OFFENSIVE FOUR FACTORS ###################################################
 
-# What are the average eFG% Off, TO Ratio Off, REB% Off, and FT Rate Off values
-# of the teams already faced by the team of interest during the 2026/2027 LBA
-# regular season?
-# And what about the teams it yet has to face?
-
 # Store average Offensive Four Factor values for teams already faced by the team
 # of interest in a numeric vector
 lba_FF_off_faced_avg <- round(
   c(mean(lba_FF_faced$F1.Off), mean(lba_FF_faced$F2.Off),
     mean(lba_FF_faced$F3.Off), mean(lba_FF_faced$F4.Off)), 2)
-# Average eFG% Off ≈ 53.15%
-# Average TO Ratio Off ≈ 17.28
-# Average REB% Off ≈ 33.25
-# Average FT Rate Off ≈ 27.46
 
 # Store average Offensive Four Factor values for teams to be faced by the team
 # of interest in a numeric vector
 lba_FF_off_toface_avg <- round(
   c(mean(lba_FF_toface$F1.Off), mean(lba_FF_toface$F2.Off),
     mean(lba_FF_toface$F3.Off), mean(lba_FF_toface$F4.Off)), 2)
-# Average eFG% Off ≈ 54.38%
-# Average TO Ratio Off ≈ 16.26
-# Average REB% Off ≈ 32.82
-# Average FT Rate Off ≈ 25.40
 
 list_FF_team[[3]] <- data.frame(
   Team = team,
@@ -540,41 +327,23 @@ list_FF_team[[3]] <- data.frame(
 colnames(list_FF_team[[3]]) <- c("Team", "eFG% Off", "TO Ratio Off", "REB% Off",
                                  "FT Rate Off")
 
-# All Pallacanestro Reggiana Offensive Four Factor values (eFG% Off ≈ 50.91%,
-# TO Ratio Off ≈ 17.59, REB% Off ≈ 30.66%, FT Rate Off ≈ 22.76) are lower than
-# the respective average values of both the teams it already faced and those yet
-# to face, apart from TO Ratio Off.
-
 # Optional cleanup
 rm(lba_FF_off_faced_avg, lba_FF_off_toface_avg)
 
 
 # 2.4 DEFENSIVE FOUR FACTORS ###################################################
 
-# What are the average eFG% Def, TO Ratio Def, REB% Def, and FT Rate Def values
-# of the teams already faced by the team of interest during the 2026/2027 LBA
-# regular season?
-# And what about the teams it yet has to face?
-
 # Store average Defensive Four Factor values for teams already faced by the team
 # of interest in a numeric vector
 lba_FF_dff_faced_avg <- round(
   c(mean(lba_FF_faced$F1.Def), mean(lba_FF_faced$F2.Def),
     mean(lba_FF_faced$F3.Def), mean(lba_FF_faced$F4.Def)), 2)
-# Average eFG% Def ≈ 53.67%
-# Average TO Ratio Def ≈ 16.49
-# Average REB% Def ≈ 66.48%
-# Average FT Rate Def ≈ 26.11
 
 # Store average Defensive Four Factor values for teams to be faced by the team
 # of interest in a numeric vector
 lba_FF_dff_toface_avg <- round(
   c(mean(lba_FF_toface$F1.Def), mean(lba_FF_toface$F2.Def),
     mean(lba_FF_toface$F3.Def), mean(lba_FF_toface$F4.Def)), 2)
-# Average eFG% Def ≈ 53.46%
-# Average TO Ratio Def ≈ 17.12
-# Average REB% Def ≈ 68.27%
-# Average FT Rate Def ≈ 26.22
 
 list_FF_team[[4]] <- data.frame(
   Team = team,
@@ -589,18 +358,6 @@ list_FF_team[[4]] <- data.frame(
 
 colnames(list_FF_team[[4]]) <- c("Team", "eFG% Def", "TO Ratio Def", "REB% Def",
                                  "FT Rate Def")
-
-# All Pallacanestro Reggiana Offensive Four Factor values (eFG% Off ≈ 50.91%,
-# TO Ratio Off ≈ 17.59, REB% Off ≈ 30.66%, FT Rate Off ≈ 22.76) are lower than
-# the respective average values of both the teams it already faced and those yet
-# to face, apart from TO Ratio Off.
-
-# Pallacanestro Reggiana eFG% Def (≈ 52.42%) and REB% Def (≈ 66.14%) are lower
-# than the respective average values of both the teams it already faced and
-# those yet to face.
-# In contrast, Pallacanestro Reggiana TO Ratio Def (≈ 19.57) and FT Rate Def
-# (≈ 33.63) are higher than the respective average values of both the teams it
-# already faced and those yet to face.
 
 # Save team-level PACE, Rating, and Four Factor tables as CSVs
 for (i in 1:4) {
