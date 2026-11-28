@@ -1,38 +1,36 @@
 # Pace, Ratings, and Four Factors
 
-This analysis uses `BasketballAnalyzeR::fourfactors()` to compare pace, efficiency, and the Four Factors across the 16 LBA teams. It then compares Pallacanestro Reggiana with the average profiles of the teams it had already faced and those it had yet to face.
-
-[Back to repository overview](../README.md)
+This analysis uses `BasketballAnalyzeR::fourfactors()` to compare pace, ratings, and the Four Factors across the 16 LBA teams. It then compares Pallacanestro Reggiana with the average profiles of the teams it already faced and those yet to face.
 
 ## Contents
 
-| File or directory | Purpose |
+| File/Directory | Purpose |
 |---|---|
-| [`01_pace_rtgs_ff.R`](01_pace_rtgs_ff.R) | R script containing the complete analysis. |
-| [`plots_pace_rtgs_ff/`](plots_pace_rtgs_ff/) | 10 saved PNG figures. |
-| [`tables_pace_rtgs_ff/`](tables_pace_rtgs_ff/) | 8 CSV result tables, all reproduced in this README. |
+| [`01_pace_rtgs_ff.R`](01_pace_rtgs_ff.R) | R script containing the complete analysis |
+| [`plots_pace_rtgs_ff/`](plots_pace_rtgs_ff/) | 10 result PNG figures |
+| [`tables_pace_rtgs_ff/`](tables_pace_rtgs_ff/) | 8 CSV result tables |
 
-## Input data and dependencies
+## Dependencies and Input Data
 
-Inputs: [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+[`01_pace_rtgs_ff.R`](01_pace_rtgs_ff.R) requires `BasketballAnalyzeR`, `dplyr`, `gridExtra`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-R packages: [`BasketballAnalyzeR`](https://cran.r-project.org/web/packages/BasketballAnalyzeR/index.html), `dplyr`, `gridExtra`, `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all project dependencies.
+The analysis requires the [`tbox_lba.csv`](../00_data/tbox_lba.csv) and [`obox_lba.csv`](../00_data/obox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
-## Analysis workflow
+## Analysis Workflow
 
-- **League-wide rankings:** Estimate possessions and report offensive and defensive pace in possessions per minute. Compare offensive rating (ORtg, points scored per 100 possessions), defensive rating (DRtg, points allowed per 100 possessions), and net rating (NRtg = ORtg − DRtg).
-- **Four Factors:** Rank effective field-goal percentage, turnover ratio, rebounding percentage, and free-throw rate on both sides of the ball. The `Diff` columns and the Four Factors bar charts show how far each team is from the league average for that factor.
-- **Reggiana comparison:** Compare Reggio Emilia with the mean of each opponent group. In the focus plots, red identifies Reggiana, black marks teams already faced, and grey marks teams yet to face.
+- **Pace and Ratings:** estimate Possessions played by each team, and rank LBA teams based on Offensive and Defensive Pace (i.e., possessions per minute); compare Offensive Rating (ORtg, points scored per 100 possessions), Defensive Rating (DRtg, points allowed per 100 possessions), and Net rating (NRtg = ORtg − DRtg).
+- **Four Factors:** rank LBA teams based on Effective Field Goal Percentage (eFG%), Turnover per possession (TO Ratio), Rebounding percentages (REB%), and Free Throw Rate (FT Rate) on both offensive and defensive sides; Four Factors bar charts show how far each team is from the league average for that factor; Four Factors (as well as pace and ratings) are computed according to Kubatko et al., 2007 (*A starting point for analyzing basketball statistics*).
+- **Focus on Pallacanestro Reggiana:** compare Reggio Emilia with the mean of each opponent group; in the focus plots, red identifies Pallacanestro Reggiana, black marks teams already faced, and grey marks teams yet to face.
 
-## Results and interpretation
+## Results and Interpretation
 
-Reggiana ranked third in offensive pace (1.943 possessions per minute) and seventh in defensive rating (111.40), but 13th in both offensive rating (107.24) and net rating (−4.16). In this sample, the team played quickly on offence without scoring efficiently per possession.
+Pallacanestro Reggiana ranks third in offensive pace (1.943 possessions per minute) and seventh in defensive rating (111.40), but 13th in both offensive rating (107.24) and net rating (−4.16). In this sample, the team played quickly on offence without scoring efficiently per possession.
 
-## How to run
+## How to Run the Analysis
 
-Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The saved results below can be read without running R.
+Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
 
-The team and opponent summaries use the same team order. If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, the `teams_faced` vector, and the selected-team colour mapping.
+> ⚠️ The team and opponent summaries use the same team order. If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, the `teams_faced` vector, and the selected-team colour mapping. Please note that in the `teams_faced` vector, teams must be listed based on the order they were faced by the analyzed team according to the official LBA schedule.
 
 ## Plots
 
