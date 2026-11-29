@@ -2,116 +2,27 @@
 
 This analysis uses `BasketballAnalyzeR::corranalysis()` and `BasketballAnalyzeR::MDSmap()` to examine relationships between box-score measures and similarities between players or teams. It highlights Reggiana in the similarity maps.
 
-[Back to repository overview](../README.md)
-
 ## Contents
 
-| File or directory | Purpose |
+| File/Directory | Purpose |
 |---|---|
-| [`06_patterns.R`](06_patterns.R) | R script containing the complete analysis. |
-| [`plots_patterns/`](plots_patterns/) | 11 saved PNG figures. |
+| [`06_patterns.R`](06_patterns.R) | R script containing the complete analysis |
+| [`plots_patterns/`](plots_patterns/) | 11 result PNG figures |
 
-## Input data and dependencies
+## Dependencies and Input Data
 
-Inputs: [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`pbox_lba.csv`](../00_data/pbox_lba.csv), [`pbox_lba_full.csv`](../00_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+[`06_patterns.R`](06_patterns.R) requires `BasketballAnalyzeR`, `dplyr`, `ggnetwork`, `ggplotify`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-R packages: [`BasketballAnalyzeR`](https://cran.r-project.org/web/packages/BasketballAnalyzeR/index.html), `dplyr`, `ggnetwork`, `ggplotify`, `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all project dependencies.
+The analysis requires [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`pbox_lba.csv`](../00_data/pbox_lba.csv), and [`pbox_lba_full.csv`](../00_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
-## Analysis workflow
+## Analysis Workflow
 
 - **Player relationships:** Keep players with at least 120 recorded minutes and compute ten per-game statistics. Use Pearson correlations and a scatterplot matrix to examine the relationships; the scatterplot matrix uses a simplified top-eight classification.
 - **Team relationships:** Combine the team-level per-game measures with pace, ratings, and both sets of Four Factors. The correlation workflow uses a threshold of 0.50 for the truncated correlation output.
 - **Similarity maps:** Use nonmetric multidimensional scaling (MDS) to place similar player or team profiles near one another in two dimensions. Recolour the same maps one statistic at a time to see which measures help explain the positions.
 
-## Results and interpretation
-
-The maps are exploratory: read distances as approximate profile similarities, not the axes as basketball measurements. The script reports stress of about 16.26% for players and 18.59% for teams, so neither map preserves every relationship in the original data.
-
-## How to run
-
-Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The saved results below can be read without running R.
-
-The top-eight classification uses wins and row order for ties, not the official head-to-head tiebreak procedure. Treat the correlation results as descriptive rather than causal, especially for the 16-team sample.
-
-## Plots
-
-### Correlation and scatterplot matrices
-
-#### Player-level correlation matrix and network
-
-![Player-level correlation matrix and network](plots_patterns/01_player_corr_matrix.png)
-
-[`01_player_corr_matrix.png`](plots_patterns/01_player_corr_matrix.png)
-
-#### Scatterplot matrix of player statistics by top-eight classification
-
-![Scatterplot matrix of player statistics by top-eight classification](plots_patterns/02_player_scatter_matrix.png)
-
-[`02_player_scatter_matrix.png`](plots_patterns/02_player_scatter_matrix.png)
-
-#### Team-level correlation matrix
-
-![Team-level correlation matrix](plots_patterns/03_team_corr_matrix.png)
-
-[`03_team_corr_matrix.png`](plots_patterns/03_team_corr_matrix.png)
-
-### Player similarity
-
-#### Player MDS map with Reggiana highlighted
-
-![Player MDS map with Reggiana highlighted](plots_patterns/04_player_similarity.png)
-
-[`04_player_similarity.png`](plots_patterns/04_player_similarity.png)
-
-#### Player MDS panels: shooting and fouls drawn
-
-![Player MDS panels: shooting and fouls drawn](plots_patterns/05_1_player_similarity_stats.png)
-
-[`05_1_player_similarity_stats.png`](plots_patterns/05_1_player_similarity_stats.png)
-
-#### Player MDS panels: assists, turnovers, steals, and blocks
-
-![Player MDS panels: assists, turnovers, steals, and blocks](plots_patterns/05_2_player_similarity_stats.png)
-
-[`05_2_player_similarity_stats.png`](plots_patterns/05_2_player_similarity_stats.png)
-
-#### Player MDS panels: offensive and defensive rebounds
-
-![Player MDS panels: offensive and defensive rebounds](plots_patterns/05_3_player_similarity_stats.png)
-
-[`05_3_player_similarity_stats.png`](plots_patterns/05_3_player_similarity_stats.png)
-
-### Team similarity
-
-#### Team MDS map with Reggiana highlighted
-
-![Team MDS map with Reggiana highlighted](plots_patterns/06_team_similarity.png)
-
-[`06_team_similarity.png`](plots_patterns/06_team_similarity.png)
-
-#### Team MDS panels: shooting, rebounds, assists, turnovers, steals, and blocks
-
-![Team MDS panels: shooting, rebounds, assists, turnovers, steals, and blocks](plots_patterns/07_1_team_similarity_stats.png)
-
-[`07_1_team_similarity_stats.png`](plots_patterns/07_1_team_similarity_stats.png)
-
-#### Team MDS panels: fouls drawn, pace, ratings, and Offensive Four Factors
-
-![Team MDS panels: fouls drawn, pace, ratings, and Offensive Four Factors](plots_patterns/07_2_team_similarity_stats.png)
-
-[`07_2_team_similarity_stats.png`](plots_patterns/07_2_team_similarity_stats.png)
-
-#### Team MDS panels: Defensive Four Factors
-
-![Team MDS panels: Defensive Four Factors](plots_patterns/07_3_team_similarity_stats.png)
-
-[`07_3_team_similarity_stats.png`](plots_patterns/07_3_team_similarity_stats.png)
-
-This folder does not include a separate results-table directory.
-
-## Original R script comments
-
-The sections below reproduce every comment in [`06_patterns.R`](06_patterns.R) in source order, including inline annotations and commented-out code. Some comments record draft alternatives or use older labels; the workflow and usage notes above describe the supplied files.
+<details>
+<summary>Original script comments, by workflow step</summary>
 
 <details>
 <summary>Introduction (lines 1–4)</summary>
@@ -555,3 +466,81 @@ The sections below reproduce every comment in [`06_patterns.R`](06_patterns.R) i
 ```
 
 </details>
+
+</details>
+
+<a name="how-to-run"></a>
+
+## How to Run the Analysis
+
+Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
+
+> The top-eight classification uses wins and row order for ties, not the official head-to-head tiebreak procedure. Treat the correlation results as descriptive rather than causal, especially for the 16-team sample.
+
+<a name="results-and-interpretation"></a>
+
+# Results
+
+## Player Correlations
+
+Among players with at least 120 minutes, made free throws and fouls drawn showed the strongest of the highlighted relationships (r = 0.87). Assists and turnovers also rose together (r = 0.60), as did offensive rebounds and blocks (r = 0.54). The upper panel shows pairwise coefficients; crosses mark coefficients not statistically distinguishable from zero at the 5% level.
+
+Player-level correlation matrix and network ([`01_player_corr_matrix.png`](plots_patterns/01_player_corr_matrix.png)).
+
+![Player-level correlation matrix and network](plots_patterns/01_player_corr_matrix.png)
+
+## Player Scatterplot Matrix
+
+Each point is a player, coloured by whether their team was in the provisional top eight after Round 9. The matrix shows both the pooled and within-group correlations. Use the point clouds to check whether the apparent relationship holds within each group; the provisional split is not an end-of-season playoff outcome.
+
+Scatterplot matrix of player statistics by top-eight classification ([`02_player_scatter_matrix.png`](plots_patterns/02_player_scatter_matrix.png)).
+
+![Scatterplot matrix of player statistics by top-eight classification](plots_patterns/02_player_scatter_matrix.png)
+
+## Team Correlations
+
+Teams with more assists per game tended to record higher offensive eFG% (r = 0.89) and offensive ratings (r = 0.82). The relationship between made free throws and turnovers even changed sign: positive for players (r = 0.54), negative for teams (r = −0.50). A team-level relationship need not describe individual players.
+
+Team-level correlation matrix ([`03_team_corr_matrix.png`](plots_patterns/03_team_corr_matrix.png)).
+
+![Team-level correlation matrix](plots_patterns/03_team_corr_matrix.png)
+
+## Player Similarity
+
+On the player map, nearby points represent similar per-game profiles across ten measures. Reggiana players are highlighted in the first figure; the next three recolour the same positions by individual variables. In this layout, strong rebounders and shot blockers tend to appear towards the upper right. The reported stress is 16.26%, so the two-dimensional distances are approximate.
+
+Player MDS map with Reggiana highlighted ([`04_player_similarity.png`](plots_patterns/04_player_similarity.png)).
+
+![Player MDS map with Reggiana highlighted](plots_patterns/04_player_similarity.png)
+
+Player MDS panels: shooting and fouls drawn ([`05_1_player_similarity_stats.png`](plots_patterns/05_1_player_similarity_stats.png)).
+
+![Player MDS panels: shooting and fouls drawn](plots_patterns/05_1_player_similarity_stats.png)
+
+Player MDS panels: assists, turnovers, steals, and blocks ([`05_2_player_similarity_stats.png`](plots_patterns/05_2_player_similarity_stats.png)).
+
+![Player MDS panels: assists, turnovers, steals, and blocks](plots_patterns/05_2_player_similarity_stats.png)
+
+Player MDS panels: offensive and defensive rebounds ([`05_3_player_similarity_stats.png`](plots_patterns/05_3_player_similarity_stats.png)).
+
+![Player MDS panels: offensive and defensive rebounds](plots_patterns/05_3_player_similarity_stats.png)
+
+## Team Similarity
+
+The team map uses 22 measures, adding pace, ratings, and the offensive and defensive Four Factors to the ten traditional statistics. Find Reggiana on the first map, then follow the same position across the coloured panels to see which statistics it shares with nearby teams. Stress is 18.59%; neither axis is a performance ranking.
+
+Team MDS map with Reggiana highlighted ([`06_team_similarity.png`](plots_patterns/06_team_similarity.png)).
+
+![Team MDS map with Reggiana highlighted](plots_patterns/06_team_similarity.png)
+
+Team MDS panels: shooting, rebounds, assists, turnovers, steals, and blocks ([`07_1_team_similarity_stats.png`](plots_patterns/07_1_team_similarity_stats.png)).
+
+![Team MDS panels: shooting, rebounds, assists, turnovers, steals, and blocks](plots_patterns/07_1_team_similarity_stats.png)
+
+Team MDS panels: fouls drawn, pace, ratings, and Offensive Four Factors ([`07_2_team_similarity_stats.png`](plots_patterns/07_2_team_similarity_stats.png)).
+
+![Team MDS panels: fouls drawn, pace, ratings, and Offensive Four Factors](plots_patterns/07_2_team_similarity_stats.png)
+
+Team MDS panels: Defensive Four Factors ([`07_3_team_similarity_stats.png`](plots_patterns/07_3_team_similarity_stats.png)).
+
+![Team MDS panels: Defensive Four Factors](plots_patterns/07_3_team_similarity_stats.png)

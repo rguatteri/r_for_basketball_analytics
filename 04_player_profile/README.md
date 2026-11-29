@@ -2,78 +2,27 @@
 
 This analysis uses `BasketballAnalyzeR::radialprofile()` to compare the statistical profiles of league leaders and Reggiana players. The plots use ten per-game measures spanning shooting, rebounding, playmaking, defence, and fouls drawn.
 
-[Back to repository overview](../README.md)
-
 ## Contents
 
-| File or directory | Purpose |
+| File/Directory | Purpose |
 |---|---|
-| [`04_player_profile.R`](04_player_profile.R) | R script containing the complete analysis. |
-| [`plots_player_profile/`](plots_player_profile/) | 5 saved PNG figures. |
+| [`04_player_profile.R`](04_player_profile.R) | R script containing the complete analysis |
+| [`plots_player_profile/`](plots_player_profile/) | 5 result PNG figures |
 
-## Input data and dependencies
+## Dependencies and Input Data
 
-Inputs: [`pbox_lba.csv`](../00_data/pbox_lba.csv), [`pbox_lba_full.csv`](../00_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+[`04_player_profile.R`](04_player_profile.R) requires `BasketballAnalyzeR`, `dplyr`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-R packages: [`BasketballAnalyzeR`](https://cran.r-project.org/web/packages/BasketballAnalyzeR/index.html), `dplyr`, `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all project dependencies.
+The analysis requires [`pbox_lba.csv`](../00_data/pbox_lba.csv) and [`pbox_lba_full.csv`](../00_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
-## Analysis workflow
+## Analysis Workflow
 
 - **Prepare player inputs:** Aggregate personal fouls drawn from the player-game data, match the result to the player summary, and keep players with at least five appearances.
 - **Select comparison groups:** Rank players separately by points, rebounds, assists, and stocks per game. Retain ranks 1–10 including ties, and produce a separate panel for eligible Reggiana players.
 - **Compare profiles:** Plot made two-pointers, made three-pointers, made free throws, offensive rebounds, defensive rebounds, assists, turnovers, steals, blocks, and fouls drawn. Use `std = TRUE` so each measure is centred and scaled within the comparison group.
 
-## Results and interpretation
-
-Compare the shapes within a panel rather than treating them as overall player scores. A larger value on the turnover axis means more turnovers, and a position on one panel is relative to that panel’s group, not to all LBA players.
-
-## How to run
-
-Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The saved results below can be read without running R.
-
-Set `team_analyzed` to a team name as stored in the player summaries to change the team-only panel.
-
-## Plots
-
-### League leaders
-
-#### Standardised profiles of the league’s leading scorers
-
-![Standardised profiles of the league’s leading scorers](plots_player_profile/01_lba_best_scorers_profile.png)
-
-[`01_lba_best_scorers_profile.png`](plots_player_profile/01_lba_best_scorers_profile.png)
-
-#### Standardised profiles of the league’s leading rebounders
-
-![Standardised profiles of the league’s leading rebounders](plots_player_profile/02_lba_best_rebounders_profile.png)
-
-[`02_lba_best_rebounders_profile.png`](plots_player_profile/02_lba_best_rebounders_profile.png)
-
-#### Standardised profiles of the league’s assists leaders
-
-![Standardised profiles of the league’s assists leaders](plots_player_profile/03_lba_best_assistmen_profile.png)
-
-[`03_lba_best_assistmen_profile.png`](plots_player_profile/03_lba_best_assistmen_profile.png)
-
-#### Standardised profiles of the league’s stocks leaders
-
-![Standardised profiles of the league’s stocks leaders](plots_player_profile/04_lba_best_stocks_profile.png)
-
-[`04_lba_best_stocks_profile.png`](plots_player_profile/04_lba_best_stocks_profile.png)
-
-### Pallacanestro Reggiana
-
-#### Standardised profiles of Reggiana players
-
-![Standardised profiles of Reggiana players](plots_player_profile/05_team_players_profile.png)
-
-[`05_team_players_profile.png`](plots_player_profile/05_team_players_profile.png)
-
-This folder does not include a separate results-table directory.
-
-## Original R script comments
-
-The sections below reproduce every comment in [`04_player_profile.R`](04_player_profile.R) in source order, including inline annotations and commented-out code. Some comments record draft alternatives or use older labels; the workflow and usage notes above describe the supplied files.
+<details>
+<summary>Original script comments, by workflow step</summary>
 
 <details>
 <summary>Introduction (lines 1–6)</summary>
@@ -261,3 +210,59 @@ The sections below reproduce every comment in [`04_player_profile.R`](04_player_
 ```
 
 </details>
+
+</details>
+
+<a name="how-to-run"></a>
+
+## How to Run the Analysis
+
+Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
+
+> Set `team_analyzed` to a team name as stored in the player summaries to change the team-only panel.
+
+<a name="results-and-interpretation"></a>
+
+# Results
+
+## League Scoring Leaders
+
+The scoring leaderboard selects the players, but the spokes describe how they play. Quincy Olivari and Hunter Hale each averaged four made threes per game; DeWayne Russell, by contrast, scored more of his points on two-pointers. The profiles use makes per game, not shooting percentages.
+
+Each spoke is a per-game measure standardised within the displayed group. Read the shape as a profile, not its area as an overall player rating; a wide spoke is not always desirable.
+
+Standardised profiles of the league’s leading scorers ([`01_lba_best_scorers_profile.png`](plots_player_profile/01_lba_best_scorers_profile.png)).
+
+![Standardised profiles of the league’s leading scorers](plots_player_profile/01_lba_best_scorers_profile.png)
+
+## League Rebounding Leaders
+
+Mike Tobey and Lajae Jones illustrate why offensive and defensive rebounds are separate spokes. Tobey collected 4.22 offensive rebounds per game versus Jones’s 2.56; Jones had the higher defensive average, 6.56 versus 6.22.
+
+Standardised profiles of the league’s leading rebounders ([`02_lba_best_rebounders_profile.png`](plots_player_profile/02_lba_best_rebounders_profile.png)).
+
+![Standardised profiles of the league’s leading rebounders](plots_player_profile/02_lba_best_rebounders_profile.png)
+
+## League Assists Leaders
+
+The assists and turnovers spokes need not move together. Speedy Smith recorded 6.20 assists and 0.80 turnovers per game, while Charlie Edward Moore recorded 6.00 and 4.62. A larger turnover spoke means more turnovers, not better ball security.
+
+Standardised profiles of the league’s assists leaders ([`03_lba_best_assistmen_profile.png`](plots_player_profile/03_lba_best_assistmen_profile.png)).
+
+![Standardised profiles of the league’s assists leaders](plots_player_profile/03_lba_best_assistmen_profile.png)
+
+## League Stocks Leaders
+
+Players qualify here on steals plus blocks, but the two contributions remain separate on the chart. Lajae Jones averaged 1.78 steals and 1.67 blocks; JP Macura averaged 2.11 steals and 0.33 blocks. Similar rankings can therefore reflect different defensive contributions.
+
+Standardised profiles of the league’s stocks leaders ([`04_lba_best_stocks_profile.png`](plots_player_profile/04_lba_best_stocks_profile.png)).
+
+![Standardised profiles of the league’s stocks leaders](plots_player_profile/04_lba_best_stocks_profile.png)
+
+## Pallacanestro Reggiana Players
+
+The reference group is now Reggiana’s eligible players rather than a set of league leaders. Compare Speedy Smith on assists, Derek Ogbeide on defensive rebounds, and JT Thor on blocks within this panel; the same radial distance in a different panel need not represent the same per-game value.
+
+Standardised profiles of Reggiana players ([`05_team_players_profile.png`](plots_player_profile/05_team_players_profile.png)).
+
+![Standardised profiles of Reggiana players](plots_player_profile/05_team_players_profile.png)

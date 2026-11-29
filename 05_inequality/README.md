@@ -2,282 +2,28 @@
 
 This analysis uses `BasketballAnalyzeR::inequality()` to measure how concentrated points, rebounds, and assists are among a team’s leading contributors. Lorenz curves show the cumulative shares; Gini coefficients summarise the concentration for team comparisons.
 
-[Back to repository overview](../README.md)
-
 ## Contents
 
-| File or directory | Purpose |
+| File/Directory | Purpose |
 |---|---|
-| [`05_inequality.R`](05_inequality.R) | R script containing the complete analysis. |
-| [`plots_inequality/`](plots_inequality/) | 7 saved PNG figures. |
-| [`tables_inequality/`](tables_inequality/) | 12 CSV result tables, all reproduced in this README. |
+| [`05_inequality.R`](05_inequality.R) | R script containing the complete analysis |
+| [`plots_inequality/`](plots_inequality/) | 7 result PNG figures |
+| [`tables_inequality/`](tables_inequality/) | 12 CSV result tables |
 
-## Input data and dependencies
+## Dependencies and Input Data
 
-Inputs: [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`pbox_lba.csv`](../00_data/pbox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+[`05_inequality.R`](05_inequality.R) requires `BasketballAnalyzeR`, `dplyr`, `cowplot`, `ggnetwork`, and `ggplotify`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-R packages: [`BasketballAnalyzeR`](https://cran.r-project.org/web/packages/BasketballAnalyzeR/index.html), `dplyr`, `cowplot`, `ggnetwork`, `ggplotify`. See the [repository installation instructions](../README.md#installation) for a single command to install all project dependencies.
+The analysis requires [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), and [`pbox_lba.csv`](../00_data/pbox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
-## Analysis workflow
+## Analysis Workflow
 
 - **Compare like-sized groups within each statistic:** Take the eight highest contributors on each team for points and rebounds, and the five highest for assists. Read the Lorenz curves from the lowest to the highest contributor among the selected players.
 - **Compare team totals and efficiency:** Plot each Gini index against the corresponding team total. Colour the scoring, rebounding, and assist plots by offensive effective field-goal percentage, offensive rebounding percentage, and offensive turnover ratio, respectively.
 - **Inspect the extremes:** Rank teams by Gini index, compare Reggiana with its opponent groups, and show cumulative player contributions for the lowest- and highest-inequality teams in each category.
 
-## Results and interpretation
-
-Reggiana had the lowest rebounding inequality (16.23%), ranked 10th for scoring inequality (20.83%), and ranked third-lowest for assist inequality (22.17%). These values describe who contributes within the selected groups; they are not measures of total production or team quality.
-
-## How to run
-
-Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The saved results below can be read without running R.
-
-In a fresh R session, start at the `Setup` heading. The earlier Lorenz-curve example is optional and references `pbox_lba` and `team_analyzed` before the script defines them. To run it separately after setup, draw its base-R `plot()` and `lines()` as separate calls. The original assist-section comment says “first seven rounds”, but the analysis reads the nine-round CSVs without a round filter. The `10_ineq_ast_focus.csv` column headed `AVG Rebounding Inequality (%)` contains assist inequality; the source header is reproduced as supplied.
-
-## Plots
-
-### Scoring
-
-#### Scoring Lorenz curves for all 16 teams
-
-![Scoring Lorenz curves for all 16 teams](plots_inequality/01_ineq_lorenz_pts.png)
-
-[`01_ineq_lorenz_pts.png`](plots_inequality/01_ineq_lorenz_pts.png)
-
-#### Scoring inequality versus total points, coloured by offensive eFG%
-
-![Scoring inequality versus total points, coloured by offensive eFG%](plots_inequality/02_ineq_scatter_pts.png)
-
-[`02_ineq_scatter_pts.png`](plots_inequality/02_ineq_scatter_pts.png)
-
-### Rebounding
-
-#### Rebounding Lorenz curves for all 16 teams
-
-![Rebounding Lorenz curves for all 16 teams](plots_inequality/03_ineq_lorenz_reb.png)
-
-[`03_ineq_lorenz_reb.png`](plots_inequality/03_ineq_lorenz_reb.png)
-
-#### Rebounding inequality versus total rebounds, coloured by offensive rebounding percentage
-
-![Rebounding inequality versus total rebounds, coloured by offensive rebounding percentage](plots_inequality/04_ineq_scatter_reb.png)
-
-[`04_ineq_scatter_reb.png`](plots_inequality/04_ineq_scatter_reb.png)
-
-### Assists and correlations
-
-#### Assist Lorenz curves for all 16 teams
-
-![Assist Lorenz curves for all 16 teams](plots_inequality/05_ineq_lorenz_ast.png)
-
-[`05_ineq_lorenz_ast.png`](plots_inequality/05_ineq_lorenz_ast.png)
-
-#### Assist inequality versus total assists, coloured by offensive turnover ratio
-
-![Assist inequality versus total assists, coloured by offensive turnover ratio](plots_inequality/06_ineq_scatter_ast.png)
-
-[`06_ineq_scatter_ast.png`](plots_inequality/06_ineq_scatter_ast.png)
-
-#### Correlation matrix for selected inequality and performance measures
-
-![Correlation matrix for selected inequality and performance measures](plots_inequality/07_ineq_corr_matrix.png)
-
-[`07_ineq_corr_matrix.png`](plots_inequality/07_ineq_corr_matrix.png)
-
-## Result tables
-
-### Scoring
-
-#### League scoring Gini indices and rankings
-
-[`01_ineq_pts.csv`](tables_inequality/01_ineq_pts.csv)
-
-| Team | Gini Index (%) | Scoring Inequality Ranking |
-| --- | ---: | ---: |
-| BC Roma | 14.94 | 2 |
-| Bologna | 17.86 | 6 |
-| Cantù | 20.4 | 8 |
-| Maxima Roma | 20.46 | 9 |
-| Milano | 14.06 | 1 |
-| Napoli | 16.32 | 3 |
-| Reggio Emilia | 20.83 | 10 |
-| Scafati | 22.94 | 11 |
-| Tortona | 16.8 | 5 |
-| Trento | 31.75 | 15 |
-| Treviso | 34.45 | 16 |
-| Trieste | 28.04 | 14 |
-| Udine | 24.77 | 12 |
-| Varese | 27.78 | 13 |
-| Venezia | 16.57 | 4 |
-| Verona | 20.33 | 7 |
-
-#### Scoring inequality: Reggiana and opponent groups
-
-[`02_ineq_pts_focus.csv`](tables_inequality/02_ineq_pts_focus.csv)
-
-| Team | AVG Scoring Inequality (%) |
-| --- | ---: |
-| Pallacanestro Reggiana | 20.83 |
-| Teams Faced | 23.6 |
-| Teams Yet To Face | 19.17 |
-
-#### Player contributions on the least scoring-concentrated team
-
-[`03_ineq_pts_min.csv`](tables_inequality/03_ineq_pts_min.csv)
-
-| Player | PTS | CPL | CPTS | CPL% | CPTS% |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Marko Guduric | 61 | 1 | 61 | 12.5 | 9.73 |
-| Giampaolo Ricci | 62 | 2 | 123 | 25 | 19.62 |
-| Darius Thompson | 64 | 3 | 187 | 37.5 | 29.82 |
-| Leandro Bolmaro | 68 | 4 | 255 | 50 | 40.67 |
-| Ousmane Diop | 73 | 5 | 328 | 62.5 | 52.31 |
-| Jason Burnell | 85 | 6 | 413 | 75 | 65.87 |
-| Moses Wright | 106 | 7 | 519 | 87.5 | 82.78 |
-| R.J. Cole | 108 | 8 | 627 | 100 | 100 |
-
-#### Player contributions on the most scoring-concentrated team
-
-[`04_ineq_pts_max.csv`](tables_inequality/04_ineq_pts_max.csv)
-
-| Player | PTS | CPL | CPTS | CPL% | CPTS% |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Matteo Chillo | 24 | 1 | 24 | 12.5 | 3.11 |
-| Federico Miaschi | 34 | 2 | 58 | 25 | 7.52 |
-| Valentine Chery | 73 | 3 | 131 | 37.5 | 16.99 |
-| Ike Anigbogu | 79 | 4 | 210 | 50 | 27.24 |
-| Brekkott Chapman | 98 | 5 | 308 | 62.5 | 39.95 |
-| Alessandro Cappelletti | 129 | 6 | 437 | 75 | 56.68 |
-| JP Macura | 164 | 7 | 601 | 87.5 | 77.95 |
-| DeWayne Russell | 170 | 8 | 771 | 100 | 100 |
-
-### Rebounding
-
-#### League rebounding Gini indices and rankings
-
-[`05_ineq_reb.csv`](tables_inequality/05_ineq_reb.csv)
-
-| Team | Gini Index (%) | Rebounding Inequality Ranking |
-| --- | ---: | ---: |
-| BC Roma | 17.31 | 3 |
-| Bologna | 20.09 | 5 |
-| Cantù | 21.13 | 7 |
-| Maxima Roma | 22.65 | 10 |
-| Milano | 16.88 | 2 |
-| Napoli | 22.59 | 9 |
-| Reggio Emilia | 16.23 | 1 |
-| Scafati | 30.56 | 15 |
-| Tortona | 24.26 | 12 |
-| Trento | 19.53 | 4 |
-| Treviso | 24.75 | 13 |
-| Trieste | 28.11 | 14 |
-| Udine | 22.85 | 11 |
-| Varese | 22 | 8 |
-| Venezia | 20.87 | 6 |
-| Verona | 37.16 | 16 |
-
-#### Rebounding inequality: Reggiana and opponent groups
-
-[`06_ineq_reb_focus.csv`](tables_inequality/06_ineq_reb_focus.csv)
-
-| Team | AVG Rebounding Inequality (%) |
-| --- | ---: |
-| Pallacanestro Reggiana | 16.23 |
-| Teams Faced | 24.49 |
-| Teams Yet To Face | 21.72 |
-
-#### Player contributions on the least rebounding-concentrated team
-
-[`07_ineq_reb_min.csv`](tables_inequality/07_ineq_reb_min.csv)
-
-| Player | REB | CPL | CREB | CPL% | CREB% |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Riccardo Visconti | 19 | 1 | 19 | 12.5 | 7.6 |
-| Rob Edwards | 22 | 2 | 41 | 25 | 16.4 |
-| Lorenzo Uglietti | 29 | 3 | 70 | 37.5 | 28 |
-| Jaime Echenique | 30 | 4 | 100 | 50 | 40 |
-| Jaylen Barford | 33 | 5 | 133 | 62.5 | 53.2 |
-| Luca Severini | 34 | 6 | 167 | 75 | 66.8 |
-| JT Thor | 36 | 7 | 203 | 87.5 | 81.2 |
-| Derek Ogbeide | 47 | 8 | 250 | 100 | 100 |
-
-#### Player contributions on the most rebounding-concentrated team
-
-[`08_ineq_reb_max.csv`](tables_inequality/08_ineq_reb_max.csv)
-
-| Player | REB | CPL | CREB | CPL% | CREB% |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Lorenzo Ambrosin | 16 | 1 | 16 | 12.5 | 5.32 |
-| Federico Zampini | 17 | 2 | 33 | 25 | 10.96 |
-| Federico Poser | 22 | 3 | 55 | 37.5 | 18.27 |
-| Andrew Andrews | 24 | 4 | 79 | 50 | 26.25 |
-| Jermaine Samuels | 34 | 5 | 113 | 62.5 | 37.54 |
-| RJ Melendez | 46 | 6 | 159 | 75 | 52.82 |
-| Andrea Loro | 48 | 7 | 207 | 87.5 | 68.77 |
-| Mike Tobey | 94 | 8 | 301 | 100 | 100 |
-
-### Assists
-
-#### League assist Gini indices and rankings
-
-[`09_ineq_ast.csv`](tables_inequality/09_ineq_ast.csv)
-
-| Team | Gini Index (%) | Assist Inequality Ranking |
-| --- | ---: | ---: |
-| BC Roma | 42.04 | 14 |
-| Bologna | 36.29 | 9 |
-| Cantù | 22.97 | 4 |
-| Maxima Roma | 39.72 | 11 |
-| Milano | 14.8 | 1 |
-| Napoli | 32.65 | 7 |
-| Reggio Emilia | 22.17 | 3 |
-| Scafati | 41.53 | 13 |
-| Tortona | 38.18 | 10 |
-| Trento | 40.94 | 12 |
-| Treviso | 49.64 | 16 |
-| Trieste | 45.64 | 15 |
-| Udine | 35.2 | 8 |
-| Varese | 28.24 | 5 |
-| Venezia | 18 | 2 |
-| Verona | 28.85 | 6 |
-
-#### Assist inequality: Reggiana and opponent groups
-
-[`10_ineq_ast_focus.csv`](tables_inequality/10_ineq_ast_focus.csv)
-
-| Team | AVG Rebounding Inequality (%) |
-| --- | ---: |
-| Pallacanestro Reggiana | 22.17 |
-| Teams Faced | 33.9 |
-| Teams Yet To Face | 34.93 |
-
-#### Player contributions on the least assist-concentrated team
-
-[`11_ineq_ast_min.csv`](tables_inequality/11_ineq_ast_min.csv)
-
-| Player | AST | CPL | CAST | CPL% | CAST% |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Leandro Bolmaro | 17 | 1 | 17 | 20 | 13.6 |
-| Marko Guduric | 19 | 2 | 36 | 40 | 28.8 |
-| R.J. Cole | 29 | 3 | 65 | 60 | 52 |
-| Darius Thompson | 30 | 4 | 95 | 80 | 76 |
-| Devon Hall | 30 | 5 | 125 | 100 | 100 |
-
-#### Player contributions on the most assist-concentrated team
-
-[`12_ineq_ast_max.csv`](tables_inequality/12_ineq_ast_max.csv)
-
-| Player | AST | CPL | CAST | CPL% | CAST% |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Isaiah Bigelow | 10 | 1 | 10 | 20 | 7.87 |
-| Toto Forray | 12 | 2 | 22 | 40 | 17.32 |
-| Charles Brown | 24 | 3 | 46 | 60 | 36.22 |
-| Quincy Olivari | 26 | 4 | 72 | 80 | 56.69 |
-| Darius Brown | 55 | 5 | 127 | 100 | 100 |
-
-## Original R script comments
-
-The sections below reproduce every comment in [`05_inequality.R`](05_inequality.R) in source order, including inline annotations and commented-out code. Some comments record draft alternatives or use older labels; the workflow and usage notes above describe the supplied files.
+<details>
+<summary>Original script comments, by workflow step</summary>
 
 <details>
 <summary>Introduction (lines 1–7)</summary>
@@ -863,3 +609,220 @@ The sections below reproduce every comment in [`05_inequality.R`](05_inequality.
 ```
 
 </details>
+
+</details>
+
+<a name="how-to-run"></a>
+
+## How to Run the Analysis
+
+Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
+
+> In a fresh R session, start at the `Setup` heading. The earlier Lorenz-curve example is optional and references `pbox_lba` and `team_analyzed` before the script defines them. To run it separately after setup, draw its base-R `plot()` and `lines()` as separate calls. The original assist-section comment says “first seven rounds”, but the analysis reads the nine-round CSVs without a round filter. The `10_ineq_ast_focus.csv` column headed `AVG Rebounding Inequality (%)` contains assist inequality; the source header is reproduced as supplied.
+
+<a name="results-and-interpretation"></a>
+
+# Results
+
+## Scoring Inequality
+
+Among each club’s eight leading scorers, Milano had the lowest Gini index (14.1%) and Treviso the highest (34.5%). Reggiana ranked tenth at 20.83%, below the average for teams already faced (23.60%) but above the average for those still to face (19.17%). A lower index means that scoring was shared more evenly, not that a team scored more.
+
+Scoring Lorenz curves for all 16 teams ([`01_ineq_lorenz_pts.png`](plots_inequality/01_ineq_lorenz_pts.png)); League scoring Gini indices and rankings ([`01_ineq_pts.csv`](tables_inequality/01_ineq_pts.csv)).
+
+![Scoring Lorenz curves for all 16 teams](plots_inequality/01_ineq_lorenz_pts.png)
+
+| Team | Gini Index (%) | Scoring Inequality Ranking |
+| --- | ---: | ---: |
+| BC Roma | 14.94 | 2 |
+| Bologna | 17.86 | 6 |
+| Cantù | 20.40 | 8 |
+| Maxima Roma | 20.46 | 9 |
+| Milano | 14.06 | 1 |
+| Napoli | 16.32 | 3 |
+| Reggio Emilia | 20.83 | 10 |
+| Scafati | 22.94 | 11 |
+| Tortona | 16.80 | 5 |
+| Trento | 31.75 | 15 |
+| Treviso | 34.45 | 16 |
+| Trieste | 28.04 | 14 |
+| Udine | 24.77 | 12 |
+| Varese | 27.78 | 13 |
+| Venezia | 16.57 | 4 |
+| Verona | 20.33 | 7 |
+
+Scoring inequality: Reggiana and opponent groups ([`02_ineq_pts_focus.csv`](tables_inequality/02_ineq_pts_focus.csv)).
+
+| Team | AVG Scoring Inequality (%) |
+| --- | ---: |
+| Pallacanestro Reggiana | 20.83 |
+| Teams Faced | 23.60 |
+| Teams Yet To Face | 19.17 |
+
+### Scoring concentration and production
+
+Teams with a scoring Gini index of 20% or less averaged 91.83 points per game, versus 85.82 for the other teams. This was not true of every pairing: Treviso averaged more points than Milano despite relying more heavily on its leading scorers. DeWayne Russell and JP Macura supplied 334 of the 771 points scored by Treviso’s top eight.
+
+Scoring inequality versus total points, coloured by offensive eFG% ([`02_ineq_scatter_pts.png`](plots_inequality/02_ineq_scatter_pts.png)); Player contributions on the least scoring-concentrated team ([`03_ineq_pts_min.csv`](tables_inequality/03_ineq_pts_min.csv)).
+
+![Scoring inequality versus total points, coloured by offensive eFG%](plots_inequality/02_ineq_scatter_pts.png)
+
+| Player | PTS | CPL | CPTS | CPL% | CPTS% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Marko Guduric | 61 | 1 | 61 | 12.50 | 9.73 |
+| Giampaolo Ricci | 62 | 2 | 123 | 25 | 19.62 |
+| Darius Thompson | 64 | 3 | 187 | 37.50 | 29.82 |
+| Leandro Bolmaro | 68 | 4 | 255 | 50 | 40.67 |
+| Ousmane Diop | 73 | 5 | 328 | 62.50 | 52.31 |
+| Jason Burnell | 85 | 6 | 413 | 75 | 65.87 |
+| Moses Wright | 106 | 7 | 519 | 87.50 | 82.78 |
+| R.J. Cole | 108 | 8 | 627 | 100 | 100 |
+
+Player contributions on the most scoring-concentrated team ([`04_ineq_pts_max.csv`](tables_inequality/04_ineq_pts_max.csv)).
+
+| Player | PTS | CPL | CPTS | CPL% | CPTS% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Matteo Chillo | 24 | 1 | 24 | 12.50 | 3.11 |
+| Federico Miaschi | 34 | 2 | 58 | 25 | 7.52 |
+| Valentine Chery | 73 | 3 | 131 | 37.50 | 16.99 |
+| Ike Anigbogu | 79 | 4 | 210 | 50 | 27.24 |
+| Brekkott Chapman | 98 | 5 | 308 | 62.50 | 39.95 |
+| Alessandro Cappelletti | 129 | 6 | 437 | 75 | 56.68 |
+| JP Macura | 164 | 7 | 601 | 87.50 | 77.95 |
+| DeWayne Russell | 170 | 8 | 771 | 100 | 100 |
+
+## Rebounding Inequality
+
+Reggiana’s top eight rebounders shared the work more evenly than those of any other team (16.23%). Verona was at the opposite extreme (37.16%). Reggiana also fell below both opponent-group averages, 24.49% and 21.72%.
+
+Rebounding Lorenz curves for all 16 teams ([`03_ineq_lorenz_reb.png`](plots_inequality/03_ineq_lorenz_reb.png)); League rebounding Gini indices and rankings ([`05_ineq_reb.csv`](tables_inequality/05_ineq_reb.csv)).
+
+![Rebounding Lorenz curves for all 16 teams](plots_inequality/03_ineq_lorenz_reb.png)
+
+| Team | Gini Index (%) | Rebounding Inequality Ranking |
+| --- | ---: | ---: |
+| BC Roma | 17.31 | 3 |
+| Bologna | 20.09 | 5 |
+| Cantù | 21.13 | 7 |
+| Maxima Roma | 22.65 | 10 |
+| Milano | 16.88 | 2 |
+| Napoli | 22.59 | 9 |
+| Reggio Emilia | 16.23 | 1 |
+| Scafati | 30.56 | 15 |
+| Tortona | 24.26 | 12 |
+| Trento | 19.53 | 4 |
+| Treviso | 24.75 | 13 |
+| Trieste | 28.11 | 14 |
+| Udine | 22.85 | 11 |
+| Varese | 22 | 8 |
+| Venezia | 20.87 | 6 |
+| Verona | 37.16 | 16 |
+
+Rebounding inequality: Reggiana and opponent groups ([`06_ineq_reb_focus.csv`](tables_inequality/06_ineq_reb_focus.csv)).
+
+| Team | AVG Rebounding Inequality (%) |
+| --- | ---: |
+| Pallacanestro Reggiana | 16.23 |
+| Teams Faced | 24.49 |
+| Teams Yet To Face | 21.72 |
+
+### Rebounding concentration and production
+
+Verona’s concentration is visible in the player totals: Mike Tobey grabbed 94 of the 301 rebounds credited to its top eight. Reggiana’s leading rebounder, Derek Ogbeide, accounted for 47 of its top eight’s 250. The lower- and higher-inequality groups nevertheless averaged similar overall rebound totals: 37.33 and 36.88 per game, respectively.
+
+Rebounding inequality versus total rebounds, coloured by offensive rebounding percentage ([`04_ineq_scatter_reb.png`](plots_inequality/04_ineq_scatter_reb.png)); Player contributions on the least rebounding-concentrated team ([`07_ineq_reb_min.csv`](tables_inequality/07_ineq_reb_min.csv)).
+
+![Rebounding inequality versus total rebounds, coloured by offensive rebounding percentage](plots_inequality/04_ineq_scatter_reb.png)
+
+| Player | REB | CPL | CREB | CPL% | CREB% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Riccardo Visconti | 19 | 1 | 19 | 12.50 | 7.60 |
+| Rob Edwards | 22 | 2 | 41 | 25 | 16.40 |
+| Lorenzo Uglietti | 29 | 3 | 70 | 37.50 | 28 |
+| Jaime Echenique | 30 | 4 | 100 | 50 | 40 |
+| Jaylen Barford | 33 | 5 | 133 | 62.50 | 53.20 |
+| Luca Severini | 34 | 6 | 167 | 75 | 66.80 |
+| JT Thor | 36 | 7 | 203 | 87.50 | 81.20 |
+| Derek Ogbeide | 47 | 8 | 250 | 100 | 100 |
+
+Player contributions on the most rebounding-concentrated team ([`08_ineq_reb_max.csv`](tables_inequality/08_ineq_reb_max.csv)).
+
+| Player | REB | CPL | CREB | CPL% | CREB% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lorenzo Ambrosin | 16 | 1 | 16 | 12.50 | 5.32 |
+| Federico Zampini | 17 | 2 | 33 | 25 | 10.96 |
+| Federico Poser | 22 | 3 | 55 | 37.50 | 18.27 |
+| Andrew Andrews | 24 | 4 | 79 | 50 | 26.25 |
+| Jermaine Samuels | 34 | 5 | 113 | 62.50 | 37.54 |
+| RJ Melendez | 46 | 6 | 159 | 75 | 52.82 |
+| Andrea Loro | 48 | 7 | 207 | 87.50 | 68.77 |
+| Mike Tobey | 94 | 8 | 301 | 100 | 100 |
+
+## Assist Inequality
+
+Assists are compared among five contributors per team rather than eight. Milano had the most even distribution (14.80%) and Treviso the least even (49.64%); Reggiana ranked third-lowest at 22.17%. The focus CSV retains a rebounding header, but its values are assist Gini indices.
+
+Assist Lorenz curves for all 16 teams ([`05_ineq_lorenz_ast.png`](plots_inequality/05_ineq_lorenz_ast.png)); League assist Gini indices and rankings ([`09_ineq_ast.csv`](tables_inequality/09_ineq_ast.csv)).
+
+![Assist Lorenz curves for all 16 teams](plots_inequality/05_ineq_lorenz_ast.png)
+
+| Team | Gini Index (%) | Assist Inequality Ranking |
+| --- | ---: | ---: |
+| BC Roma | 42.04 | 14 |
+| Bologna | 36.29 | 9 |
+| Cantù | 22.97 | 4 |
+| Maxima Roma | 39.72 | 11 |
+| Milano | 14.80 | 1 |
+| Napoli | 32.65 | 7 |
+| Reggio Emilia | 22.17 | 3 |
+| Scafati | 41.53 | 13 |
+| Tortona | 38.18 | 10 |
+| Trento | 40.94 | 12 |
+| Treviso | 49.64 | 16 |
+| Trieste | 45.64 | 15 |
+| Udine | 35.20 | 8 |
+| Varese | 28.24 | 5 |
+| Venezia | 18 | 2 |
+| Verona | 28.85 | 6 |
+
+Assist inequality: Reggiana and opponent groups ([`10_ineq_ast_focus.csv`](tables_inequality/10_ineq_ast_focus.csv)).
+
+| Team | AVG Rebounding Inequality (%) |
+| --- | ---: |
+| Pallacanestro Reggiana | 22.17 |
+| Teams Faced | 33.90 |
+| Teams Yet To Face | 34.93 |
+
+### Assist concentration and production
+
+Teams with an assist Gini index of 30% or less averaged 17.91 assists per game, compared with 18.58 above the cutoff. The two player tables describe Milano and **Trento**: despite the `max` filename, the script exports Trento here, not league-high Treviso. Darius Brown supplied 55 of the 127 assists credited to Trento’s top five.
+
+Assist inequality versus total assists, coloured by offensive turnover ratio ([`06_ineq_scatter_ast.png`](plots_inequality/06_ineq_scatter_ast.png)); Player contributions on the least assist-concentrated team ([`11_ineq_ast_min.csv`](tables_inequality/11_ineq_ast_min.csv)).
+
+![Assist inequality versus total assists, coloured by offensive turnover ratio](plots_inequality/06_ineq_scatter_ast.png)
+
+| Player | AST | CPL | CAST | CPL% | CAST% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Leandro Bolmaro | 17 | 1 | 17 | 20 | 13.60 |
+| Marko Guduric | 19 | 2 | 36 | 40 | 28.80 |
+| R.J. Cole | 29 | 3 | 65 | 60 | 52 |
+| Darius Thompson | 30 | 4 | 95 | 80 | 76 |
+| Devon Hall | 30 | 5 | 125 | 100 | 100 |
+
+Trento player contributions (exported comparison) ([`12_ineq_ast_max.csv`](tables_inequality/12_ineq_ast_max.csv)).
+
+| Player | AST | CPL | CAST | CPL% | CAST% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Isaiah Bigelow | 10 | 1 | 10 | 20 | 7.87 |
+| Toto Forray | 12 | 2 | 22 | 40 | 17.32 |
+| Charles Brown | 24 | 3 | 46 | 60 | 36.22 |
+| Quincy Olivari | 26 | 4 | 72 | 80 | 56.69 |
+| Darius Brown | 55 | 5 | 127 | 100 | 100 |
+
+## Correlations Across Teams
+
+Scoring inequality and assist inequality were positively correlated across the 16 teams (r = 0.54). Total assists also tracked total points (r = 0.86) and offensive eFG% (r = 0.89). These correlations describe the nine-round sample; they do not show that concentrating or distributing contributions causes higher production.
+
+Correlation matrix for selected inequality and performance measures ([`07_ineq_corr_matrix.png`](plots_inequality/07_ineq_corr_matrix.png)).
+
+![Correlation matrix for selected inequality and performance measures](plots_inequality/07_ineq_corr_matrix.png)

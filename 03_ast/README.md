@@ -2,181 +2,28 @@
 
 This analysis uses `BasketballAnalyzeR::scatterplot()` to compare how often teams and players record assists and turnovers. It adds points per game as a third variable and uses game-level tables to show how Reggiana and its opponents varied from round to round.
 
-[Back to repository overview](../README.md)
-
 ## Contents
 
-| File or directory | Purpose |
+| File/Directory | Purpose |
 |---|---|
-| [`03_ast.R`](03_ast.R) | R script containing the complete analysis. |
-| [`plots_ast/`](plots_ast/) | 4 saved PNG figures. |
-| [`tables_ast/`](tables_ast/) | 7 CSV result tables, all reproduced in this README. |
+| [`03_ast.R`](03_ast.R) | R script containing the complete analysis |
+| [`plots_ast/`](plots_ast/) | 4 result PNG figures |
+| [`tables_ast/`](tables_ast/) | 7 CSV result tables |
 
-## Input data and dependencies
+## Dependencies and Input Data
 
-Inputs: [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`obox_lba_full.csv`](../00_data/obox_lba_full.csv), [`pbox_lba.csv`](../00_data/pbox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+[`03_ast.R`](03_ast.R) requires `BasketballAnalyzeR` and `dplyr`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-R packages: [`BasketballAnalyzeR`](https://cran.r-project.org/web/packages/BasketballAnalyzeR/index.html), `dplyr`. See the [repository installation instructions](../README.md#installation) for a single command to install all project dependencies.
+The analysis requires [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`obox_lba_full.csv`](../00_data/obox_lba_full.csv), and [`pbox_lba.csv`](../00_data/pbox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
-## Analysis workflow
+## Analysis Workflow
 
 - **Teams and opponents:** Plot average assists against average turnovers and colour labels by points per game. Summarise those three rates and the assist-to-turnover ratio (`AST/TO`) for Reggiana and the two opponent groups.
 - **Game-by-game comparison:** List points, assists, turnovers, and the assist-to-turnover ratio for Reggiana and the opposing team in each fixture.
 - **Player comparison:** Restrict the league-wide scatter plot and leaderboards to players with at least five appearances. The zoomed chart focuses on 4–8 assists and 0–2.5 turnovers per game.
 
-## Results and interpretation
-
-Reggiana averaged 17.78 assists and 13.67 turnovers per game, for an assist-to-turnover ratio of 1.30. Its opponents averaged 16.33 assists and 15.11 turnovers in those matchups, for a ratio of 1.08.
-
-## How to run
-
-Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The saved results below can be read without running R.
-
-Keep `teams_faced` in chronological order if you change the focus team. The turnover CSV has 11 rows despite `top10` in the filename: the script selects the highest rank through that rank minus ten, inclusive.
-
-## Plots
-
-### Team and opponent patterns
-
-#### LBA team assists versus turnovers, coloured by points scored per game
-
-![LBA team assists versus turnovers, coloured by points scored per game](plots_ast/01_avg_ast_lba.png)
-
-[`01_avg_ast_lba.png`](plots_ast/01_avg_ast_lba.png)
-
-#### Opponent assists versus turnovers, coloured by points allowed per game
-
-![Opponent assists versus turnovers, coloured by points allowed per game](plots_ast/02_avg_ast_lba_opp.png)
-
-[`02_avg_ast_lba_opp.png`](plots_ast/02_avg_ast_lba_opp.png)
-
-### Player patterns
-
-#### LBA player assists versus turnovers, with Reggiana players highlighted
-
-![LBA player assists versus turnovers, with Reggiana players highlighted](plots_ast/03_avg_ast_lba_players.png)
-
-[`03_avg_ast_lba_players.png`](plots_ast/03_avg_ast_lba_players.png)
-
-#### Player assists versus turnovers: zoomed view
-
-![Player assists versus turnovers: zoomed view](plots_ast/04_avg_ast_lba_players_zoom.png)
-
-[`04_avg_ast_lba_players_zoom.png`](plots_ast/04_avg_ast_lba_players_zoom.png)
-
-## Result tables
-
-### Teams and fixtures
-
-#### Team averages for Reggiana and its opponent groups
-
-[`01_avg_ast_lba.csv`](tables_ast/01_avg_ast_lba.csv)
-
-| Team | AVG PTS | AVG AST | AVG TOV | AVG AST/TO |
-| --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 83.33 | 17.78 | 13.67 | 1.3 |
-| Teams Faced | 87.48 | 18 | 13.35 | 1.38 |
-| Teams Yet To Face | 89.76 | 18.91 | 12.54 | 1.53 |
-
-#### Opponent averages for Reggiana and its opponent groups
-
-[`02_avg_ast_lba_opp.csv`](tables_ast/02_avg_ast_lba_opp.csv)
-
-| Team | AVG PTS | AVG AST | AVG TOV | AVG AST/TO |
-| --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 86 | 16.33 | 15.11 | 1.08 |
-| Teams Faced | 88.64 | 18.43 | 12.73 | 1.5 |
-| Teams Yet To Face | 87.57 | 18.5 | 13.22 | 1.41 |
-
-#### Reggiana assists, turnovers, and scoring by game
-
-[`03_gbg_ast_team.csv`](tables_ast/03_gbg_ast_team.csv)
-
-| Opponent | PTS | AST | TOV | AST/TO |
-| --- | ---: | ---: | ---: | ---: |
-| 1 - Trento | 78 | 20 | 19 | 1.05 |
-| 2 - Napoli | 93 | 15 | 16 | 0.94 |
-| 3 - Tortona | 93 | 24 | 5 | 4.8 |
-| 4 - Verona | 81 | 19 | 14 | 1.36 |
-| 5 - Cantù | 81 | 19 | 12 | 1.58 |
-| 6 - Treviso | 68 | 14 | 15 | 0.93 |
-| 7 - Venezia | 78 | 13 | 8 | 1.62 |
-| 8 - Varese | 84 | 17 | 16 | 1.06 |
-| 9 - Trieste | 94 | 19 | 18 | 1.06 |
-
-#### Opponent assists, turnovers, and scoring against Reggiana by game
-
-[`04_gbg_ast_team_opp.csv`](tables_ast/04_gbg_ast_team_opp.csv)
-
-| Opponent | PTS | AST | TOV | AST/TO |
-| --- | ---: | ---: | ---: | ---: |
-| 1 - Trento | 83 | 16 | 21 | 0.76 |
-| 2 - Napoli | 99 | 18 | 14 | 1.29 |
-| 3 - Tortona | 86 | 10 | 14 | 0.71 |
-| 4 - Verona | 94 | 21 | 11 | 1.91 |
-| 5 - Cantù | 60 | 12 | 19 | 0.63 |
-| 6 - Treviso | 81 | 13 | 11 | 1.18 |
-| 7 - Venezia | 83 | 13 | 12 | 1.08 |
-| 8 - Varese | 99 | 24 | 17 | 1.41 |
-| 9 - Trieste | 89 | 20 | 17 | 1.18 |
-
-### Players
-
-#### League assists-per-game leaders
-
-[`05_avg_ast_lba_players_top10.csv`](tables_ast/05_avg_ast_lba_players_top10.csv)
-
-| Player | Team | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Colbey Ross | Trieste | 9 | 16.56 | 7.44 | 2.67 | 2.79 |
-| Niccolò Mannion | BC Roma | 9 | 17.67 | 7.33 | 2.56 | 2.87 |
-| Marcus Carr | Bologna | 8 | 15.88 | 6.5 | 1.75 | 3.71 |
-| Xavier Moon | Maxima Roma | 8 | 11.5 | 6.5 | 2.25 | 2.89 |
-| Speedy Smith | Reggio Emilia | 5 | 7 | 6.2 | 0.8 | 7.75 |
-| Darius Brown | Trento | 9 | 8.33 | 6.11 | 3.33 | 1.83 |
-| Charlie Edward Moore | Scafati | 8 | 16.62 | 6 | 4.62 | 1.3 |
-| Alessandro Cappelletti | Treviso | 9 | 14.33 | 6 | 2.56 | 2.35 |
-| Zan Sisko | Udine | 7 | 8.86 | 5.86 | 2 | 2.93 |
-| DeWayne Russell | Treviso | 9 | 18.89 | 5.67 | 2.44 | 2.32 |
-
-#### League turnovers-per-game leaders (11 exported rows)
-
-[`06_avg_tov_lba_players_top10.csv`](tables_ast/06_avg_tov_lba_players_top10.csv)
-
-| Player | Team | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Charlie Edward Moore | Scafati | 8 | 16.62 | 6 | 4.62 | 1.3 |
-| Charles Brown | Trento | 9 | 11.33 | 2.67 | 4 | 0.67 |
-| Darius Brown | Trento | 9 | 8.33 | 6.11 | 3.33 | 1.83 |
-| Hunter Hale | Varese | 9 | 21.22 | 4.22 | 3 | 1.41 |
-| Savion Flagg | Cantù | 9 | 14.33 | 2.78 | 2.78 | 1 |
-| David Duke | Varese | 9 | 12.89 | 4.44 | 2.78 | 1.6 |
-| Andrew Andrews | Verona | 8 | 11 | 4.62 | 2.75 | 1.68 |
-| Colbey Ross | Trieste | 9 | 16.56 | 7.44 | 2.67 | 2.79 |
-| Federico Zampini | Verona | 9 | 12.11 | 4.67 | 2.67 | 1.75 |
-| Niccolò Mannion | BC Roma | 9 | 17.67 | 7.33 | 2.56 | 2.87 |
-| Alessandro Cappelletti | Treviso | 9 | 14.33 | 6 | 2.56 | 2.35 |
-
-#### Reggiana player assists, turnovers, and scoring
-
-[`07_avg_ast_tov_team_players.csv`](tables_ast/07_avg_ast_tov_team_players.csv)
-
-| Player | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Speedy Smith | 5 | 7 | 6.2 | 0.8 | 7.75 |
-| Lorenzo Uglietti | 9 | 5.89 | 3.67 | 2.11 | 1.74 |
-| Rob Edwards | 8 | 8 | 2.38 | 2 | 1.19 |
-| Jaylen Barford | 9 | 16 | 1.56 | 1.44 | 1.08 |
-| Luca Severini | 9 | 8.33 | 1.33 | 1 | 1.33 |
-| Riccardo Visconti | 9 | 11 | 1.33 | 0.56 | 2.4 |
-| JT Thor | 9 | 6.33 | 0.67 | 2 | 0.33 |
-| Jaime Echenique | 8 | 8.75 | 0.62 | 0.88 | 0.71 |
-| Derek Ogbeide | 8 | 7.25 | 0.5 | 1.38 | 0.36 |
-| Tomas Woldetensae | 5 | 2.8 | 0.4 | 0.8 | 0.5 |
-
-## Original R script comments
-
-The sections below reproduce every comment in [`03_ast.R`](03_ast.R) in source order, including inline annotations and commented-out code. Some comments record draft alternatives or use older labels; the workflow and usage notes above describe the supplied files.
+<details>
+<summary>Original script comments, by workflow step</summary>
 
 <details>
 <summary>Introduction (lines 1–3)</summary>
@@ -421,3 +268,139 @@ The sections below reproduce every comment in [`03_ast.R`](03_ast.R) in source o
 ```
 
 </details>
+
+</details>
+
+<a name="how-to-run"></a>
+
+## How to Run the Analysis
+
+Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
+
+> Keep `teams_faced` in chronological order if you change the focus team. The turnover CSV has 11 rows despite `top10` in the filename: the script selects the highest rank through that rank minus ten, inclusive.
+
+<a name="results-and-interpretation"></a>
+
+# Results
+
+## Team Assists and Turnovers
+
+Reggiana averaged 17.78 assists and 13.67 turnovers, an assist-to-turnover ratio of 1.30. The teams it had faced averaged a ratio of 1.38 and those still to face averaged 1.53. The scatter plot shows all 16 teams; its colour scale represents points per game.
+
+LBA team assists versus turnovers, coloured by points scored per game ([`01_avg_ast_lba.png`](plots_ast/01_avg_ast_lba.png)); Team averages for Reggiana and its opponent groups ([`01_avg_ast_lba.csv`](tables_ast/01_avg_ast_lba.csv)).
+
+![LBA team assists versus turnovers, coloured by points scored per game](plots_ast/01_avg_ast_lba.png)
+
+| Team | AVG PTS | AVG AST | AVG TOV | AVG AST/TO |
+| --- | ---: | ---: | ---: | ---: |
+| Pallacanestro Reggiana | 83.33 | 17.78 | 13.67 | 1.30 |
+| Teams Faced | 87.48 | 18 | 13.35 | 1.38 |
+| Teams Yet To Face | 89.76 | 18.91 | 12.54 | 1.53 |
+
+## Opponent Assists and Turnovers
+
+Opponents averaged 16.33 assists and 15.11 turnovers against Reggiana. Their ratio of 1.08 was lower than the 1.30 Reggiana recorded in those same fixtures.
+
+Opponent assists versus turnovers, coloured by points allowed per game ([`02_avg_ast_lba_opp.png`](plots_ast/02_avg_ast_lba_opp.png)); Opponent averages for Reggiana and its opponent groups ([`02_avg_ast_lba_opp.csv`](tables_ast/02_avg_ast_lba_opp.csv)).
+
+![Opponent assists versus turnovers, coloured by points allowed per game](plots_ast/02_avg_ast_lba_opp.png)
+
+| Team | AVG PTS | AVG AST | AVG TOV | AVG AST/TO |
+| --- | ---: | ---: | ---: | ---: |
+| Pallacanestro Reggiana | 86 | 16.33 | 15.11 | 1.08 |
+| Teams Faced | 88.64 | 18.43 | 12.73 | 1.50 |
+| Teams Yet To Face | 87.57 | 18.50 | 13.22 | 1.41 |
+
+## Reggiana Game by Game
+
+Round 3 against Tortona combined Reggiana’s highest assist total (24) with its fewest turnovers (five), giving a ratio of 4.80. By contrast, its 20 assists in the opener against Trento came with 19 turnovers.
+
+Reggiana assists, turnovers, and scoring by game ([`03_gbg_ast_team.csv`](tables_ast/03_gbg_ast_team.csv)).
+
+| Opponent | PTS | AST | TOV | AST/TO |
+| --- | ---: | ---: | ---: | ---: |
+| 1 - Trento | 78 | 20 | 19 | 1.05 |
+| 2 - Napoli | 93 | 15 | 16 | 0.94 |
+| 3 - Tortona | 93 | 24 | 5 | 4.80 |
+| 4 - Verona | 81 | 19 | 14 | 1.36 |
+| 5 - Cantù | 81 | 19 | 12 | 1.58 |
+| 6 - Treviso | 68 | 14 | 15 | 0.93 |
+| 7 - Venezia | 78 | 13 | 8 | 1.62 |
+| 8 - Varese | 84 | 17 | 16 | 1.06 |
+| 9 - Trieste | 94 | 19 | 18 | 1.06 |
+
+## Opponents Game by Game
+
+Varese recorded the most assists against Reggiana (24), but Verona had the highest assist-to-turnover ratio (21 assists to 11 turnovers, or 1.91). Cantù recorded the lowest ratio, with 12 assists and 19 turnovers.
+
+Opponent assists, turnovers, and scoring against Reggiana by game ([`04_gbg_ast_team_opp.csv`](tables_ast/04_gbg_ast_team_opp.csv)).
+
+| Opponent | PTS | AST | TOV | AST/TO |
+| --- | ---: | ---: | ---: | ---: |
+| 1 - Trento | 83 | 16 | 21 | 0.76 |
+| 2 - Napoli | 99 | 18 | 14 | 1.29 |
+| 3 - Tortona | 86 | 10 | 14 | 0.71 |
+| 4 - Verona | 94 | 21 | 11 | 1.91 |
+| 5 - Cantù | 60 | 12 | 19 | 0.63 |
+| 6 - Treviso | 81 | 13 | 11 | 1.18 |
+| 7 - Venezia | 83 | 13 | 12 | 1.08 |
+| 8 - Varese | 99 | 24 | 17 | 1.41 |
+| 9 - Trieste | 89 | 20 | 17 | 1.18 |
+
+## Player Assists and Turnovers
+
+Colbey Ross led the eligible players with 7.44 assists per game, just ahead of Niccolò Mannion (7.33). The zoomed plot isolates players with 4–8 assists and no more than 2.5 turnovers per game; it is not a second ranking. Charlie Edward Moore illustrates why both axes matter: he averaged 6.00 assists but also a league-high 4.62 turnovers.
+
+LBA player assists versus turnovers, with Reggiana players highlighted ([`03_avg_ast_lba_players.png`](plots_ast/03_avg_ast_lba_players.png)); League assists-per-game leaders ([`05_avg_ast_lba_players_top10.csv`](tables_ast/05_avg_ast_lba_players_top10.csv)).
+
+![LBA player assists versus turnovers, with Reggiana players highlighted](plots_ast/03_avg_ast_lba_players.png)
+
+| Player | Team | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Colbey Ross | Trieste | 9 | 16.56 | 7.44 | 2.67 | 2.79 |
+| Niccolò Mannion | BC Roma | 9 | 17.67 | 7.33 | 2.56 | 2.87 |
+| Marcus Carr | Bologna | 8 | 15.88 | 6.50 | 1.75 | 3.71 |
+| Xavier Moon | Maxima Roma | 8 | 11.50 | 6.50 | 2.25 | 2.89 |
+| Speedy Smith | Reggio Emilia | 5 | 7 | 6.20 | 0.80 | 7.75 |
+| Darius Brown | Trento | 9 | 8.33 | 6.11 | 3.33 | 1.83 |
+| Charlie Edward Moore | Scafati | 8 | 16.62 | 6 | 4.62 | 1.30 |
+| Alessandro Cappelletti | Treviso | 9 | 14.33 | 6 | 2.56 | 2.35 |
+| Zan Sisko | Udine | 7 | 8.86 | 5.86 | 2 | 2.93 |
+| DeWayne Russell | Treviso | 9 | 18.89 | 5.67 | 2.44 | 2.32 |
+
+Player assists versus turnovers: zoomed view ([`04_avg_ast_lba_players_zoom.png`](plots_ast/04_avg_ast_lba_players_zoom.png)); League turnovers-per-game leaders (11 exported rows) ([`06_avg_tov_lba_players_top10.csv`](tables_ast/06_avg_tov_lba_players_top10.csv)).
+
+![Player assists versus turnovers: zoomed view](plots_ast/04_avg_ast_lba_players_zoom.png)
+
+| Player | Team | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Charlie Edward Moore | Scafati | 8 | 16.62 | 6 | 4.62 | 1.30 |
+| Charles Brown | Trento | 9 | 11.33 | 2.67 | 4 | 0.67 |
+| Darius Brown | Trento | 9 | 8.33 | 6.11 | 3.33 | 1.83 |
+| Hunter Hale | Varese | 9 | 21.22 | 4.22 | 3 | 1.41 |
+| Savion Flagg | Cantù | 9 | 14.33 | 2.78 | 2.78 | 1 |
+| David Duke | Varese | 9 | 12.89 | 4.44 | 2.78 | 1.60 |
+| Andrew Andrews | Verona | 8 | 11 | 4.62 | 2.75 | 1.68 |
+| Colbey Ross | Trieste | 9 | 16.56 | 7.44 | 2.67 | 2.79 |
+| Federico Zampini | Verona | 9 | 12.11 | 4.67 | 2.67 | 1.75 |
+| Niccolò Mannion | BC Roma | 9 | 17.67 | 7.33 | 2.56 | 2.87 |
+| Alessandro Cappelletti | Treviso | 9 | 14.33 | 6 | 2.56 | 2.35 |
+
+## Pallacanestro Reggiana Players
+
+Speedy Smith averaged 6.20 assists and just 0.80 turnovers, a ratio of 7.75 across five appearances. Lorenzo Uglietti ranked second on the team at 3.67 assists per game across all nine fixtures.
+
+Reggiana player assists, turnovers, and scoring ([`07_avg_ast_tov_team_players.csv`](tables_ast/07_avg_ast_tov_team_players.csv)).
+
+| Player | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Speedy Smith | 5 | 7 | 6.20 | 0.80 | 7.75 |
+| Lorenzo Uglietti | 9 | 5.89 | 3.67 | 2.11 | 1.74 |
+| Rob Edwards | 8 | 8 | 2.38 | 2 | 1.19 |
+| Jaylen Barford | 9 | 16 | 1.56 | 1.44 | 1.08 |
+| Luca Severini | 9 | 8.33 | 1.33 | 1 | 1.33 |
+| Riccardo Visconti | 9 | 11 | 1.33 | 0.56 | 2.40 |
+| JT Thor | 9 | 6.33 | 0.67 | 2 | 0.33 |
+| Jaime Echenique | 8 | 8.75 | 0.62 | 0.88 | 0.71 |
+| Derek Ogbeide | 8 | 7.25 | 0.50 | 1.38 | 0.36 |
+| Tomas Woldetensae | 5 | 2.80 | 0.40 | 0.80 | 0.50 |
