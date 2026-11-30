@@ -1,6 +1,18 @@
 # Scoring, Rebounding, and Stocks Composition
 
-This analysis uses `BasketballAnalyzeR::barline()` to break down points, rebounds, steals, and blocks. It covers league and opponent averages, each of Reggiana’s nine games, league leaders, and players on Reggiana’s roster.
+This analysis uses `BasketballAnalyzeR::barline()` to break down points, rebounds, steals, and blocks across the 16 LBA teams. The analysis covers team and opponent averages, each of Pallacanestro Reggiana’s nine games, league leaders in the analyzed game variables, and players on Pallacanestro Reggiana’s roster.
+
+> **N.B.** `BasketballAnalyzeR::barline()` (along with its default option `position.bars = "stack"`) can be particularly useful when bars describe a **meaningful composition**. For instance, (per-game) scoring components do add meaningfully to (per-game) total points scored. Conversely, stacked shooting percentages do not provide a meaningful total, given that the latter can easily exceed 100%.
+
+> When using side-by-side bars (via `position.bars = "dodge"`), the source code of `BasketballAnalyzeR::barline()` replaces zero-valued bars with a small positive value. To verify this behavior, run the code below:
+```r
+pbox_reggio <- subset(pbox_lba, Team == "Reggio Emilia" & MIN >= 100)
+barline(data = pbox_reggio, id = "Player", bars = c("P2p", "P3p", "FTp"),
+        line = "PTS", order.by = "MIN", labels.bars = c("2P%", "3P%", "FT%"),
+        position.bars = "dodge",
+        title = "Pallacanestro Reggiana: Player-Level Shooting Percentages")
+```
+> `3P%` bars for Jaime Echenique and Derek Ogbeide do display a small positive value, even though both players didn't even attempt a three-point shot.
 
 ## Contents
 
@@ -14,889 +26,61 @@ This analysis uses `BasketballAnalyzeR::barline()` to break down points, rebound
 
 [`02_sc_reb_stocks.R`](02_sc_reb_stocks.R) requires `BasketballAnalyzeR`, `dplyr`, and `gridExtra`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`obox_lba_full.csv`](../00_data/obox_lba_full.csv), and [`pbox_lba.csv`](../00_data/pbox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires the [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`obox_lba_full.csv`](../00_data/obox_lba_full.csv), and [`pbox_lba.csv`](../00_data/pbox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
-- **Scoring composition:** Break points into points from two-pointers (2 × makes), three-pointers (3 × makes), and free throws. Read the scoring mix alongside effective field-goal percentage, which accounts for three-pointers being worth more than two-pointers.
-- **Rebounding composition:** Split total rebounds into offensive and defensive rebounds. Read the team and opponent comparisons alongside offensive rebounding percentage (`REB%`), which puts offensive rebounds in the context of available opportunities.
-- **Stocks composition:** Combine steals and blocks as stocks. Use turnover ratio for team and opponent comparisons and turnovers per game for player comparisons; those turnover measures are separate from the stacked bars.
-
-<details>
-<summary>Original script comments, by workflow step</summary>
-
-<details>
-<summary>Introduction (lines 1–6)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L1-L6). The excerpts omit executable lines.
-
-```text
-# This script leverages the BasketballAnalyzeR::barline() function to compute
-# and graphically represent meaningful compositions for all teams competing in
-# the 2026/2027 Lega Basket Serie A (LBA) regular season.
-# Specifically, the analysis conducted here focuses on scoring, rebounding, and
-# steals and blocks (the latter two's composition is sometimes referred to as
-# "stocks").
-```
-
-</details>
-
-<details>
-<summary>Note on BasketballAnalyzeR::barline() (lines 9–32)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L9-L32). The excerpts omit executable lines.
-
-```text
-# Note on BasketballAnalyzeR::barline() ########################################
-
-# BasketballAnalyzeR::barline() can be particularly useful when the bars
-# describe a MEANINGFUL COMPOSITION (via the default 'position.bars = "stack"').
-# For instance, scoring components (e.g., [2 × P2M] + [3 × P3M] + [FTM]) do add
-# meaningfully to PTS.
-# As a counter example, stacked shooting percentages do not provide a meaningful
-# total, given that it can easily exceed 100%.
-# Stacked STL, BLK, and DREB bars are less problematic mathematically, since
-# they are all event counts, but their sum is not a recognised measure of
-# defensive performance (however, STL's and BLK's–sometimes referred to as
-# "stocks"–is).
-# Plus, defensive rebounds will tend to dominate other bars' height.
-
-# Additionally, when using side-by-side bars (via 'position.bars = "dodge"'),
-# the source code replaces zero-valued bars with a small positive value.
-# To verify this behavior, run the code below.
-#pbox_reggio <- subset(pbox_lba, Team == "Reggio Emilia" & MIN >= 100)
-#barline(data = pbox_reggio, id = "Player", bars = c("P2p", "P3p", "FTp"),
-#        line = "PTS", order.by = "MIN", labels.bars = c("2P%", "3P%", "FT%"),
-#        position.bars = "dodge",
-#        title = "Pallacanestro Reggiana: Player-Level Shooting Percentages")
-# 3P% bars for Jaime Echenique and Derek Ogbeide do display a small positive
-# value, even though both players didn't even attempt a three-point shot.
-```
-
-</details>
-
-<details>
-<summary>Note on the visualization approach (lines 35–68)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L35-L68). The excerpts omit executable lines.
-
-```text
-# Note on the visualization approach ###########################################
-
-# Equal-height bars might be more useful than different-height's to investigate
-# compositions.
-# Even though e.g., (average) points scored by teams could be inferred by
-# inspecting bars' height, league-wide percentage figure makes differences in
-# (average) two-point, three-point, and free-throw contributions easier to
-# inspect without also comparing different total bar heights.
-# Plus, sorting bars by e.g., (AVG) PTS still adds value, given that it makes
-# the scoring hierarchy immediately readable rather than requiring the reader
-# to reconstruct it.
-# Instead, sorting bars by another variable (e.g., ORtg) is more demanding
-# because the reader must simultaneously interpret composition, the (eFG%) line,
-# and an ORtg ranking (whose actual values are not displayed).
-
-# N.B. I verified that when visualized by means of barline plots, (Percentage)
-# Scoring Composition is visually identical to the Average (Percentage) Scoring
-# Composition.
-# That said, I feel Average Scoring is more commonly used than Absolute Scoring,
-# hence why I'm using the former for this analysis
-
-# (OLD COMMENT)
-# Given that I'm sorting this barline plot's bars (avg_sc_team) by (decreasing)
-# points scored, I could (in principle) sort league-wide barline plots' bars by
-# (decreasing) points scored as well.
-# (However, given that I have team-level ORtg information, I think this is worth
-# including in team-level, league-wide barline plots.)
-# Plus, in the latter barline plots, points scored by teams can be inferred by
-# inspecting bars' height (however, this makes the plot more challenging to
-# interpret).
-
-# Someone reading this note and seeing my barline plots (having different-height
-# bars) could reasonably ask me: "Then, why didn't you use equal-height bars?"
-# Consequently, this note might not be worth including in my final project.
-```
-
-</details>
-
-<details>
-<summary>Setup (lines 71–212)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L71-L212). The excerpts omit executable lines.
-
-```text
-# Setup ########################################################################
-
-# Load the required packages
-
-# Load the required data sets (replace these paths with real ones)
-
-# Define a character vector storing the name of the team of interest
-
-# One can also define an alternative team name (other than that stored in
-# team_analyzed) to be featured in plots' titles
-
-# Define a character vector storing the names of the teams already faced by the
-# team of interest so far during the season.
-
-# N.B. Teams must be listed based on the (chronological) order they were faced
-# by the analyzed team.
-
-# Define a character vector storing the names of the teams yet to be faced by
-# the team of interest so far during the season.
-
-# Initialize an empty list to store all plots
-
-# Initialize an empty list to store all tables
-
-# Create a custom palette to be used for the barline plot visualizing the
-# league-wide average scoring composition.
-# This palette applies a red-based scale to the bar related to the team of
-# interest, a dark-grey-based scale to those related to the teams it already
-# faced, and a light-grey-based scale to those related to the teams it still
-# has to face.
-
-# Create a custom palette to be used for the barline plot visualizing the
-# game-by-game scoring composition of the analyzed team
-
-# Create a custom palette to be used for the barline plot visualizing the
-# scoring composition of the 10 best LBA players by per-game points
-
-# Create a custom palette to be used for the barline plot visualizing team-level
-# scoring compositions
-
-# Create a custom palette to be used for the barline plot visualizing the
-# league-wide average rebounding composition.
-# This palette applies a red-based scale to the bar related to the team of
-# interest, a dark-grey-based scale to those related to the teams it already
-# faced, and a light-grey-based scale to those related to the teams it still
-# has to face.
-
-# Create a custom palette to be used for the barline plot visualizing the
-# game-by-game rebounding composition of the analyzed team
-
-# Create a custom palette to be used for the barline plot visualizing the
-# rebounding composition of the 10 best LBA players by per-game rebounds
-
-# Create a custom palette to be used for the barline plot visualizing team-level
-# rebounding compositions
-
-# Create a custom palette to be used for the barline plot visualizing the
-# league-wide average stocks.
-# This palette applies a red-based scale to the bar related to the team of
-# interest, a dark-grey-based scale to those related to the teams it already
-# faced, and a light-grey-based scale to those related to the teams it still
-# has to face.
-
-# Create a custom palette to be used for the barline plot visualizing the
-# game-by-game stocks of the analyzed team
-
-# Create a custom palette to be used for the barline plot visualizing the
-# rebounding composition of the 10 best LBA players by per-game rebounds
-
-# Create a custom palette to be used for the barline plot visualizing team-level
-# stocks
-
-# Output: barline plots.
-# Replace these paths with real ones.
-
-# Output: tables.
-# Replace these paths with real ones.
-```
-
-</details>
-
-<details>
-<summary>1. SCORING COMPOSITION ANALYSIS (lines 234–250)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L234-L250). The excerpts omit executable lines.
-
-```text
-# 1. SCORING COMPOSITION ANALYSIS ##############################################
-
-# Investigating scoring composition might provide information on which is the
-# main point source of a given team and/or player.
-# Similar insights might be provided by percentage scoring composition (i.e.,
-# the percentage of 2-point, 3-point, and free-throw scoring over total points
-# scored).
-# Most notably, when percentage scoring composition is visualized by means of
-# barline plots, the latter's bars all have the same height (on the other hand,
-# such plots lack information on the actual points scored by a given team and/or
-# player).
-# Furthermore, the analysis of (percentage) scoring composition can be combined
-# with that of PACE, ORtg/DRtg, and/or Four Factors.
-
-# Absolute scoring composition answers “How much scoring came from each source?”
-# Percentage scoring composition answers “How is this team’s or player’s scoring
-# distributed?”
-```
-
-</details>
-
-<details>
-<summary>1.1 AVERAGE SCORING COMPOSITION ANALYSIS OF LBA TEAMS (lines 253–419)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L253-L419). The excerpts omit executable lines.
-
-```text
-# 1.1 AVERAGE SCORING COMPOSITION ANALYSIS OF LBA TEAMS ########################
-
-# Define a function to compute and rank the average scoring composition for
-# all teams and their opponents; also include eFG%-related information
-
-# Define a function to create a barline plot of the average scoring composition
-# for all teams and their opponents, highlighting the team of interest, the
-# teams it already faced, and those yet to be faced.
-# Bars are sorted (in decreasing order) according to the average points scored.
-# The gray line indicates the eFG% of each team (whose scale is on the right
-# vertical axis).
-
-    # This aes() call overrides the default color mapping.
-    # case_when() keeps the analysed team separate from both opponent categories
-    # interaction() produces names matching the palette (e.g.,"AVG FTS | Faced")
-
-# N.B. The source code of BasketballAnalyzeR::barline() explicitly sets the name
-# of the y-axis to "Variables" (via 'scale_y_continuous(name = "Variables")').
-# Consequently, using e.g., 'labs(y = "Average Points Scored")' (as I initially
-# did) does not override that explicitly assigned scale name.
-# To address this issue and assign a more meaningful label to the y-axis, one
-# can specify the axis title via guides().
-
-# Define a function to compute averages of selected statistics for the team of
-# interest, the teams it already faced, and those yet to be faced
-
-# Pallacanestro Reggiana scores ≈ 83.3 points per game, ranking 12th league-wide.
-# On average, ≈ 39.8 of these ≈ 83.3 points per game come from 2-pointers (11th
-# league-wide), ≈ 28.3 come from 3-pointers (8th league-wide), and ≈ 15.2 from
-# free throws (third-worst league wide and leading only Scafati and Udine, both
-# averaging ≈ 14.8 points from free throws).
-# It is worth noting that on average, Pallacanestro Reggiana attempts 30 threes
-# per game (6th league-wide), yet it only shoots with ≈ 31.5% from the 3-point
-# line (second-worst league-wide and leading only Udine, which is shooting with
-# ≈ 29.3% from the 3-point line).
-# Additionally, it only averages ≈ 21.6 free throw attempts per game
-# (fourth-worst league-wide, tied with Napoli and leading only BC Roma and Udine
-# with ≈ 19.2 and 18.9, respectively), converting them with FT% ≈ 70.6%
-# (third-worst league-wide and leading only Varese and Scafati, shooting with
-# ≈ 70.5% and 65.5%, respectively, from the free throw line).
-# Overall, Pallacanestro Reggiana shoots with an eFG% ≈ 50.9% (third-worst
-# league-wide and leading only Udine and Cantù, which are shooting with eFG% ≈ 
-# 49.3% and ≈ 49.2%, respectively).
-
-# A peculiar situation involves Treviso, averaging ≈ 90.8 points per game (5th
-# league-wide).
-# Treviso scores from and shoots the most 2-pointers among all LBA teams (AVG
-# P2S ≈ 47.8, tied with Bologna; AVG P2A ≈ 44.9), while scoring the less
-# 3-pointers league-wide (≈ 22.7) and leading only Scafati in terms of average
-# 3-pointers attempted (≈ 23.4).
-# Additionally, ranks second in average points scored from free throws (≈ 20.3,
-# trailing only Trieste) and first in average free throws attempted (≈ 28.3).
-
-# Pallacanestro Reggiana concedes = 86 points per game, therefore being the 6th
-# best defense league-wide in terms of this statistic.
-# On average, ≈ 33.8 of these 86 points per game come from 2-pointers (the
-# second-least league-wide, trailing only Napoli's ≈ 33.1), ≈ 31.3 come from
-# 3-pointers (the fourth-most league-wide, only behind Tortona, Scafati, and BC
-# Roma, allowing ≈ 31.7, ≈ 33.3, and 37, respectively), and ≈ 20.9 from free
-# throws (the third-most league-wide, tied with BC Roma and only behind Napoli,
-# conceding ≈ 25.2).
-# Most notably, Pallacanestro Reggiana concedes the second-least 2-point
-# attempts per game, with ≈ 31.4 (only Napoli allows less, with ≈ 30.2).
-# On the other hand, it allows its opponents the third-most 3-point attempts per
-# game (≈ 30.7; only BC Roma and Treviso concede most, with ≈ 30.9 and 32.8,
-# respectively), as well as the third-most free throw attempts per game (≈ 27.2;
-# only BC Roma and Napoli concede most, with ≈ 27.9 and ≈ 31.3, respectively),
-# and the third-highest free-throw percentage (≈ 76.7%; only Maxima Roma and
-# Napoli concede the most, with ≈ 80.3% and ≈ 80.5%, respectively).
-
-# When comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[1]]), the team is trailing in every statistical category, apart
-# from per-game 3-point attempts.
-
-# On the other hand, when taking into account opponents' statistics and
-# comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[2]]), the team is leading in every statistical category, apart
-# from average points scored and attempted from 3-pointers attempts and
-# free-throw-related statistics.
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>1.2 GAME-BY-GAME SCORING COMPOSITION ANALYSIS: FOCUS ON A SELECTED TEAM (lines 423–627)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L423-L627). The excerpts omit executable lines.
-
-```text
-# 1.2 GAME-BY-GAME SCORING COMPOSITION ANALYSIS: FOCUS ON A SELECTED TEAM ######
-
-# Compute the game-by-game scoring composition of both the team of interest and
-# its opponents for all games played by the team of interest during the
-# 2026/2027 LBA regular season so far
-
-# Define a function to create a barline plot of the scoring composition of both
-# the team of interest and its opponents for all games played by the team of
-# interest during the 2026/2027 LBA regular season
-
-# Retain selected statistics for the team of interest and the teams it faced
-
-# Interestingly, the two best offensive shooting performances of Pallacanestro
-# Reggiana in terms of eFG% (≈ 58.1% on Round 8 and ≈ 61.4% on Round 9, against
-# Varese and Trieste, respectively) came right after the two worst ones (≈ 35.4%
-# on Round 6 and ≈ 45.8% on Round 7, against Treviso and Venezia, respectively).
-# These four performances were indeed accompanied by an increasing number of
-# points scored (68, 78, 84, and 94).
-# Most notably, over Rounds 7, 8, and 9, the number of points scored from
-# 2-pointers kept decreasing (54, 48, and 42, respectively; first, second, and
-# 4th best, respectively), while the number of points scored from 3-pointers
-# kept increasing (12, 24, and 39, respectively; worst, 6th, and best,
-# respectively).
-
-# Between Round 5 and Round 8, Pallacanestro Reggiana conceded an increasingly
-# higher eFG% (≈ 39.8%, ≈ 44.6%, ≈ 47.6%, and ≈ 69.4%, against Cantù, Treviso,
-# Venezia, and Varese, respectively; the latter is the best performance among
-# the opponents faced so far).
-
-# Optional cleanup
-
-# 1.3 PLAYER AVERAGE SCORING COMPOSITION ANALYSIS: 10 BEST LBA SCORERS (PPG)####
-
-# Compute the average scoring composition for players who played at least five
-# games over the 2026/2027 LBA regular season so far, and retain the 10 best LBA
-# scorers (i.e., scoring the most points-per-game)
-
-# Define a function to create a barline plot of the scoring composition for the
-# 10 best LBA scorers
-
-# Retain selected statistics for the 10 best LBA scorers
-
-# Treviso and Trieste feature two players each among the ten best LBA scorers
-# (DeWayne Russel and JP Macura for Treviso, Lajae Jones and Langston Galloway
-# for Trieste).
-
-# On average, the two best LBA scorers (Quincy Olivari and Hunter Hale,
-# averaging ≈ 21.6 and ≈ 21.2 points per game, respectively) both score 12
-# points from 3-pointers (the most league-wide) on ≈ 9.3 and ≈ 10.3 attempts per
-# game, respectively (second-most and the most league-wide, respectively).
-# Additionally, they average 4 and ≈ 4.1 points scored from free throws,
-# respectively (third-most and second-most league-wide, respectively).
-# Notably, Olivari shoots with eFG% ≈ 57.7% (third-highest among the 10 best LBA
-# scorers, trailing only Jahmi'us Ramsey and Charlie Moore, which are shooting
-# with eFG% ≈ 59.6% and ≈ 59.5%, respectively).
-
-# Interestingly, DeWayne Russel scores ≈ 9.8 of his ≈ 18.9 points per game
-# (third-best LBA scorer) from 2-pointers (the second-most league-wide), on
-# ≈ 9.1 2-point attempts per game (also the second-most league-wide).
-
-# N.B. Jaylen Barford is Pallacanestro Reggiana best scorer and the 12th best
-# scorer league-wide, averaging 16 points per game.
-
-# Optional cleanup
-
-# 1.4 PLAYER AVERAGE SCORING COMPOSITION ANALYSIS: FOCUS ON A SELECTED TEAM ####
-
-# Compute the average scoring composition for all players of the team of
-# interest who played at least five games over the 2026/2027 LBA regular season
-
-# Create a barline plot of the scoring composition for all players of the team
-# of interest
-
-# Retain selected statistics
-
-# Jaylen Barford leads Pallacanestro Reggiana players included in the analysis
-# in average points scored,  with 16 points per game (12th league-wide).
-# Additionally, he is the only player of this subset currently averaging more
-# than 10 points per game along with Riccardo Visconti (scoring 11 PPG).
-# Barford also leads in average points scored from 2-pointers with ≈ 8.2,
-# followed by Jaime Echenique with ≈ 7.8 (whose scoring is overwhelmingly from
-# two-pointers).
-# The same goes for average 2-pointers attempted, with ≈ 8.8 and ≈ 5.8,
-# respectively.
-# Echenique records the highest percentage of 2-pointers scored with ≈ 67.4%,
-# followed by Luca Severini and Tomas Woldetensae, both tied at ≈ 66.7%.
-# However, the latter two average a much lower number of 2-pointers attempted,
-# with ≈ 1.3 and ≈ 1.2, respectively).
-# Specifically, Severini has a substantially more 3-point-oriented scoring
-# profile, as he leads in average points scored from 3-pointers with ≈ 5.7,
-# followed by Barford and Visconti with ≈ 5.3 and 5, respectively.
-# However, the highest percentage of 3-pointers scored belongs to Lorenzo
-# Uglietti with ≈ 54.5% (although on a limited average number of 3-pointers
-# attempted, with ≈ 1.2), followed by Severini and Visconti with ≈ 41.5% and
-# ≈ 34.1%, respectively.
-
-# N.B. Plotting the percentage scoring composition would remove the size of the
-# scoring contribution.
-# In player-level barline plots, Tomas Woldetensae receives the same visual
-# space as Jaylen Barford despite a much smaller scoring total.
-# That is not an error: it means the percentage figure needs context (total
-# points in labels, a companion absolute figure, or a clearly stated inclusion
-# threshold).
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>2. REBOUNDING COMPOSITION ANALYSIS (lines 631–631)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L631-L631). The excerpts omit executable lines.
-
-```text
-# 2. REBOUNDING COMPOSITION ANALYSIS ###########################################
-```
-
-</details>
-
-<details>
-<summary>2.1 AVERAGE REBOUNDING COMPOSITION ANALYSIS OF LBA TEAMS (lines 634–768)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L634-L768). The excerpts omit executable lines.
-
-```text
-# 2.1 AVERAGE REBOUNDING COMPOSITION ANALYSIS OF LBA TEAMS #####################
-
-# Define a function to compute and rank the average rebounding composition for
-# all teams
-
-# Compute Possessions, PACE, ORtg/DRtg, and Four Factors for all teams
-
-# Include REB%-Off-related information
-
-# Define a function to create a barline plot of the average rebounding
-# composition for all teams and their opponents, highlighting the team of
-# interest, the teams it already faced, and those yet to be faced.
-# Bars are sorted (in decreasing order) according to the average number of total
-# rebounds.
-# The gray line indicates the REB% of each team (whose scale is on the right
-# vertical axis).
-
-# Define a function to compute averages of selected statistics for the team of
-# interest, the teams it already faced, and those yet to be faced
-
-# Pallacanestro Reggiana collects ≈ 35.8 rebounds per game (5th-worst
-# league-wide and leading only Cantù, Tortona, Scafati, and Napoli, which
-# average ≈ 35.4, 35, ≈ 34.1, and 33 rebounds per game, respectively).
-# Of these ≈ 35.8 rebounds per game, ≈ 12.3 are offensive rebounds (8th
-# league-wide), and ≈ 23.4 are defensive rebounds (4th-worst league-wide and
-# leading only Scafati, Varese, and Napoli, which average ≈ 23.3, ≈ 23.1, and
-# ≈ 21.7 offensive rebounds per game, respectively).
-# Additionally, Pallacanestro Reggiana has REB% Off ≈ 30.7% (4th-worst
-# league-wide and leading only Scafati, Tortona, and Cantù, which have REB% Off
-# 30.6%, ≈ 29.4%, and ≈ 26.6%, respectively; notably, Tortona and Cantù are the
-# only teams with REB% Off < 30%).
-
-# The team with the highest REB% Off is (by far) Verona, recording REB% Off ≈
-# 40.7% (the only one recording REB% Off > 40% and ≈ 4.8 percentage points
-# higher than Treviso, recording the second-highest REB% Off = 35.9%).
-# Indeed Verona and Treviso average the most offensive rebounds per game, with
-# ≈ 14.8 and 14, respectively.
-
-# Pallacanestro Reggiana is tied with Treviso for the highest number of rebounds
-# conceded to the opponents (≈ 39.9).
-# Of these, 12 are offensive rebounds (8th league-wide, tied with Maxima Roma),
-# and ≈ 27.9 are defensive rebounds (the worst league-wide).
-# Additionally, Pallacanestro Reggiana concedes REB% Off ≈ 33.9% (7th-highest
-# league-wide).
-
-# On the other side, Verona is the team conceding the lowest number of rebounds
-# (≈ 32.3) and defensive rebounds (≈ 21.6) to the opponents, along with the
-# third-lowest number of offensive rebounds (≈ 10.8, trailing only Udine and
-# Scafati with ≈ 10.3 and ≈ 9.1, respectively).
-# Udine and Scafati are indeed the team conceding the lowest REB% Off to their
-# respective opponents (≈ 28.9% and ≈ 28.1%, respectively), and the only ones
-# conceding REB% Off < 30%. 
-
-# When comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[7]]), the team is trailing in every statistical category, apart
-# from per-game offensive rebounds grabbed.
-
-# On the other hand, when taking into account opponents' statistics and
-# comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[8]]), the team is leading (i.e., conceding more) in every
-# statistical category, apart from per-game offensive rebounds allowed.
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>2.2 GAME-BY-GAME REBOUNDING COMPOSITION: FOCUS ON A SELECTED TEAM (lines 773–944)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L773-L944). The excerpts omit executable lines.
-
-```text
-# 2.2 GAME-BY-GAME REBOUNDING COMPOSITION: FOCUS ON A SELECTED TEAM ############
-
-# Retrieve opponents' and teams' DREB (needed to compute game-level REB% Off and
-#REB% Def, respectively) and store them in a numeric vector
-
-# Compute the rebounding composition for all games played by a team of interest
-# during the 2026/2027 LBA regular season so far
-
-# Retain selected statistics for the team of interest and the teams it faced
-
-# Define a function to create a barline plot of the rebounding composition of
-# both the team of interest and its opponents for all games played by the team
-# of interest during the 2026/2027 LBA regular season
-
-# Against Treviso (Round 6), Pallacanestro Reggiana recorded the best rebounding
-# performance, as it grabbed the most rebounds (53), offensive rebounds (22), and
-# defensive rebounds (31), while also recording the best REB% Off (≈ 42.3%).
-# The (arguably) worst performance came against Verona (Round 4), where
-# Pallacanestro Reggiana grabbed the least rebounds (24) and defensive rebounds
-# (15), the third-least offensive rebounds (9, tied with Varese on Round 8),
-# and recorded the second-lowest REB% Off (≈ 25.7%, leading only that against
-# Tortona on Round 3, with ≈ 19.5%) while conceding the highest REB% Off
-# (≈ 46.4%).
-
-# Optional cleanup
-
-# 2.3 PLAYER AVERAGE REBOUNDING COMPOSITION ANALYSIS: 10 BEST LBA REBOUNDERS (RPG)####
-
-# Compute the average rebounding composition for players who played at least
-# five games over the 2026/2027 LBA regular season so far, and retain the 10
-# best LBA rebounders (i.e., averaging the most rebounds-per-game)
-
-# Define a function to create a barline plot of the rebounding composition for
-# the 10 best LBA rebounders
-
-# N.B. REB% Off cannot be computed at player-level with the data available
-
-# Retain selected statistics for the 10 best LBA rebounders
-
-# Mike Tobey (Verona) and Lajae Jones (Trieste) are (by far) the best LBA
-# rebounders, averaging ≈ 10.4 and ≈ 9.1 rebounds per game, respectively.
-# Most notably, Tobey (the only LBA player averaging more than 10 rebounds per
-# game) also ranks first in offensive rebounds per game league-wide (≈ 4.2),
-# followed by Skylar Spencer with ≈ 3.1 (which is the 4th-best LBA rebounder,
-# averaging ≈ 6.6 rebounds per game).
-# As for Jones, he ranks first in terms of average defensive rebounds with ≈ 6.6,
-# followed by Tobey with ≈ 6.2.
-# It is worth noting that Jones is also among the 10 best LBA scorers, ranking
-# 5th.
-
-# N.B. Derek Ogbeide is Pallacanestro Reggiana best rebounder and the 12th best
-# rebounder league-wide, averaging ≈ 5.9 rebounds per game.
-
-# Optional cleanup
-
-# 2.4 PLAYER AVERAGE REBOUNDING COMPOSITION ANALYSIS: FOCUS ON A SELECTED TEAM ####
-
-# Compute the average rebounding composition for all players of the team of
-# interest who played at least five games over the 2026/2027 LBA regular season
-
-# Create a barline plot of the rebounding composition for all players of the
-# team of interest
-
-# Retain selected statistics
-
-# Derek Ogbeide leads Pallacanestro Reggiana players included in the analysis
-# in average rebounds (≈ 5.9, 12th league-wide), followed by JT Thor and Luca
-# Severini with 4 and ≈ 3.8, respectively.
-# Ogbeide also leads the players included in the analysis in average defensive
-# rebounds with ≈ 4.4, followed by Jaime Echenique (≈ 2.9) and Speedy Smith (2.8).
-# Severini leads the players included in the analysis in average offensive
-# rebounds with ≈ 1.8, followed by Ogbeide (1.5), Thor, and Lorenzo Uglietti
-# (the latter two tied at ≈ 1.3).
-
-# The contribution of Echenique (one of the team's two centers, along with
-# Ogbeide) to the team's rebounding performance has likely been slowed down by a
-# recent injury, forcing him to play limited minutes over the last few games
-# (and miss Round 8's game against Varese altogether).
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>3. STEALS AND BLOCKS COMPOSITION ("STOCKS") ANALYSIS (lines 949–949)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L949-L949). The excerpts omit executable lines.
-
-```text
-# 3. STEALS AND BLOCKS COMPOSITION ("STOCKS") ANALYSIS #########################
-```
-
-</details>
-
-<details>
-<summary>3.1 AVERAGE STOCKS ANALYSIS OF LBA TEAMS (lines 952–1086)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L952-L1086). The excerpts omit executable lines.
-
-```text
-# 3.1 AVERAGE STOCKS ANALYSIS OF LBA TEAMS #####################################
-
-# Define a function to compute and rank the average stocks for all teams
-
-# Include information related to the TO Ratio
-
-# Define a function to create a barline plot of the average stocks composition
-# for all teams and their opponents, highlighting the team of interest, the
-# teams it already faced, and those yet to be faced.
-# Bars are sorted (in decreasing order) according to the average number of
-# stocks.
-# The gray line indicates the TO Ratio of each team (whose scale is on the right
-# vertical axis).
-
-# Define a function to compute averages of selected statistics for the team of
-# interest, the teams it already faced, and those yet to be faced
-
-# Pallacanestro Reggiana ranks second league-wide in terms of average number of
-# steals and blocks combined with ≈ 10.9 (trailing only Milano with ≈ 11.7).
-# Specifically, it averages ≈ 7.9 steals per game (the second-most league-wide,
-# trailing only Varese with 8) and 3 blocks per game (the 5th-most league-wide,
-# tied with Cantù and trailing Trieste, Verona, Bologna, and Milano with ≈ 3.1,
-# ≈ 3.3, ≈ 3.6, and ≈ 4.1, respectively).
-# Besides Milano and Pallacanestro Reggiana, the only other LBA team averaging
-# more than 10 STOCKS per game is Varese (≈ 10.6).
-
-# On the other side, Tortona is (by far) last league-wide in terms of average
-# number of steals and blocks combined (≈ 5.2, ≈ 2.3 less than Maxima Roma, the
-# second-worst team with ≈ 7.6).
-# Specifically, it averages ≈ 3.9 steals per game (the worst league-wide), and
-# ≈ 1.3 blocks per game (the second-worst league-wide, leading only Maxima Roma
-# with ≈ 0.9).
-
-# As for turnovers, Pallacanestro Reggiana records the 6th-highest average
-# number of turnovers per game with ≈ 13.7 (along with the 7th-highest TO Ratio
-# with ≈ 17.6).
-# Trento records the most turnovers per game with ≈ 16.8 (along with the highest
-# TO Ratio league-wide with ≈ 21.7, the only LBA team with TO Ratio > 20).
-# To make up for its STOCKS-related struggles, Tortona records the lowest
-# average number of turnovers per game with ≈ 10.3 (along with the lowest TO
-# Ratio league-wide with 13.96, the only LBA team with TO Ratio < 14).
-
-# As for opponents' statistics, Pallacanestro Reggiana concedes the 9th-highest
-# (7th-lowest) average number of steals and blocks combined with ≈ 8.9 (tied
-# with Trieste).
-# Specifically, it concedes ≈ 6.9 steals per game (6th-most league-wide) and 2
-# blocks per game (third-least league-wide, tied with Maxima Roma and trailing
-# only Bologna and Venezia with ≈ 1.7 and ≈ 1.6, respectively).
-# Additionally, it forces ≈ 15.1 opponents' turnovers per game, the second-most
-# league-wide (trailing only Varese with ≈ 16.3), resulting in an opponents'
-# TO Ratio ≈ 19.6 (third-highest league-wide, trailing only Napoli and Varese
-# with ≈ 19.9 and 20.9, respectively; notably, Varese is the only LBA team
-# forcing an opponents' TO Ratio > 20).
-
-# When comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[13]]), the team is leading in every statistical category.
-
-# On the other hand, when taking into account opponents' statistics and
-# comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[14]]), the team is leading (i.e., conceding more) in per-game
-# steals and TO Ratio, and trailing (i.e., conceding less) in per-game blocks.
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>3.2 GAME-BY-GAME STOCKS ANALYSIS: FOCUS ON A SELECTED TEAM (lines 1091–1173)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L1091-L1173). The excerpts omit executable lines.
-
-```text
-# 3.2 GAME-BY-GAME STOCKS ANALYSIS: FOCUS ON A SELECTED TEAM ###################
-
-# Filter tbox_lba_full for the team of interest
-
-# Retrieve the number of team and opponents' TOV for each game played by the
-# team of interest (needed to compute game-level TO Ratio Off) and store them in
-# a numeric vector
-
-# Compute the number of possessions both for the team of interest and the teams
-# it faced (needed to compute game-level TO Ratio Off and TO Ratio Def,
-# respectively) for each game played by the team of interest, and store them in
-# a numeric vector
-
-# Define a function to compute stocks for all games played by a team of interest
-# during the 2026/2027 LBA regular season so far
-
-# Create a barline plot of the stocks for all games played by the team of
-# interest during the 2026/2027 LBA regular season so far
-
-# Over the last four games, Pallacanestro Reggiana recorded increasingly more
-# steals (4, 6, 8, and 12).
-# Specifically, on Round 9 (against Trieste), it recorded its season-best
-# performance in terms of both steals (12) and blocks (5, tied with Round 2 and
-# 6 against Napoli and Treviso, respectively).
-# On the other side, it also recorded the second-highest number of turnovers in
-# a single game (18, behind Round 1's 19 only).
-# Additionally, on Round 3 (against Trieste), Pallacanestro Reggiana recorded
-# just five turnovers, with a TO Ratio of just ≈ 6.5 (both season-lows).
-# Furthermore, on Round 1 (against Trieste), it managed to suffer no blocks (the
-# only such instance so far).
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>3.3 PLAYER AVERAGE STOCKS ANALYSIS: 10 BEST LBA PLAYERS (lines 1178–1240)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L1178-L1240). The excerpts omit executable lines.
-
-```text
-# 3.3 PLAYER AVERAGE STOCKS ANALYSIS: 10 BEST LBA PLAYERS ######################
-
-# Compute the average stocks for players who played at least five games over the
-# 2026/2027 LBA regular season so far, and retain the 10 best LBA players by
-# average stocks (i.e., averaging the highest sum of per-game steals and blocks)
-
-# Define a function to create a barline plot of the rebounding composition for
-# the 10 best LBA rebounders; also include TOV-related information
-
-# N.B. TO Ratio cannot be computed at player-level with the data available
-
-# Retain selected statistics for the 10 best LBA scorers
-
-# Lajae Jones leads the league (by a fair margin) in average STOCKS per game
-# (≈ 3.4), further confirming his impact on both ends of the court (indeed he
-# ranks among the 10 best LBA players in both points and rebounds per game).
-# Specifically, he averages ≈ 1.8 steals per game (4th league-wide) and leads
-# the league in blocks per game with ≈ 1.7.
-# Furthermore, he records just ≈ 1.2 turnovers per game, the second-least among
-# STOCKS leaders (tied with Ze'Rik Onyema) and trailing only John Brown with 1.
-
-# A similar impact is provided by JP Macura (≈ 2.4 STOCKS per game, third
-# league-wide) and Charlie Moore (≈ 1.9 STOCKS per game, 8th league-wide), both
-# ranking among the 10 best LBA scorers.
-# Most notably, Macura leads the league in steals per game with ≈ 2.1, while
-# Moore averages the most turnovers per game league-wide with ≈ 4.6.
-# The latter also recorded no blocks so far in the season, the only such player
-# among STOCKS leaders.
-
-# Ze'Rik Onyema (≈ 1.9 STOCKS per game, 6th league-wide and tied with JT Thor)
-# and Skylar Spencer (≈ 1.8 STOCKS per game, 9th league-wide and tied with three
-# other players) both rank among the 10 best LBA rebounders.
-
-# JT Thor leads Pallacanestro Reggiana in average STOCKS per game with ≈ 1.9
-# (6th league-wide and tied with Onyema).
-# Most notably, he averages 1 block per game, 6th league-wide and tied with
-# other five players, among which there is his teammate Jaime Echenique.
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>3.4 PLAYER AVERAGE STOCKS ANALYSIS: FOCUS ON A SELECTED TEAM (lines 1244–1278)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L1244-L1278). The excerpts omit executable lines.
-
-```text
-# 3.4 PLAYER AVERAGE STOCKS ANALYSIS: FOCUS ON A SELECTED TEAM #################
-
-# Compute the average stocks for all players of the team of interest who played
-# at least five games over the 2026/2027 LBA regular season
-
-# Create a barline plot of the average stocks for all players of the team of
-# interest; also include TOV-related information
-
-# Retain selected statistics
-
-# (Besides JT Thor's STOCKS profile, already discussed in Section 3.3) Four
-# Pallacanestro Reggiana players recorded no blocks so far in the season (Speedy
-# Smith, Riccardo Visconti, Lorenzo Uglietti, and Rob Edwards), consistent with
-# their point-/scoring-guard roles.
-# Smith leads the team in average steals per game with 1.4 (however, it is worth
-# noting he played just five out of nine possible games because of multiple
-# injuries).
-
-# Optional cleanup
-```
-
-</details>
-
-<details>
-<summary>SAVE PLOTS AS PNGs, AND TABLES AS CSVs (lines 1283–1319)</summary>
-
-[View in the R script](02_sc_reb_stocks.R#L1283-L1319). The excerpts omit executable lines.
-
-```text
-# SAVE PLOTS AS PNGs, AND TABLES AS CSVs #######################################
-
-# Change the line colour to blue
-
-# Modify the title of selected barline plots
-
-# Hide the line and its secondary axis in both player-rebounding plots
-
-# Save plots as PNGs
-
-# Save tables as CSVs
-
-# Optional cleanup
-```
-
-</details>
-
-</details>
-
-<a name="how-to-run"></a>
+- **Scoring Composition:** break down points scored into points from two-pointers (2 × makes), three-pointers (3 × makes), and free throws to investigate which is the main point source of a given team and/or player.; the scoring composition is read alongside Offensive Effective Field Goal Percentage (eFG%), which accounts for three-pointers being worth more than two-pointers.
+- **Rebounding Composition:** split total rebounds into offensive and defensive rebounds; the rebounding composition is read alongside Offensive Rebounding Percentage (REB% Off), which puts offensive rebounds in the context of available opportunities.
+- **STOCKS Composition:** steals and blocks are combined as stocks; their composition is read alongside Offensive Turnovers per Possession (TO Ratio Off) for team and opponent comparisons, and turnovers per game for player comparisons.
+- **Focus on Pallacanestro Reggiana:** compare Reggio Emilia with the mean of each opponent group; in the focus plots, red identifies Pallacanestro Reggiana, black marks teams already faced, and grey marks teams yet to face.
 
 ## How to Run the Analysis
 
 Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
 
-> Keep `teams_faced` in chronological order when changing the focus team. The stocks leaderboard includes 12 players because the rank filter retains ties.
+> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, the `teams_faced` vector, and the selected-team colour mapping. Please note that in the `teams_faced` vector, teams must be listed based on the order they were faced by the analyzed team according to the official LBA schedule. 
 
-<a name="results-and-interpretation"></a>
 
-# Results
+# Results: Scoring Composition
 
-## Scoring Composition
+## Teams
 
-The stacked bars distinguish points from two-pointers, three-pointers, and free throws. The line shows effective field-goal percentage (eFG%): it measures shooting efficiency, not the share of points from any one source.
+Pallacanestro Reggiana scores ≈ 83.3 points per game (12th league-wide), below the per-game average of both the teams already faced (≈ 87.5) and those yet to face (≈ 89.8) ([`01_avg_sc_lba_focus.csv`](tables_sc_reb_stocks/01_avg_sc_lba_focus.csv)). Its eFG% Off (≈ 50.9%) was also below both groups (and third-worst league-wide, leading only Udine and Cantù with eFG% ≈ 49.3% and ≈ 49.2%, respectively).
 
-### Team scoring
+On average, Pallacanestro Reggiana scores ≈ 39.8 points per game from 2-pointers (11th league-wide), ≈ 28.3 from 3-pointers (8th league-wide), and ≈ 15.2 from free throws (third-worst league wide and leading only Scafati and Udine, both averaging ≈ 14.8 points from free throws).
 
-Pallacanestro Reggiana scored 83.33 points per game, below both the teams already faced (87.48) and those still to face (89.76). Its 50.91% eFG was also below both groups.
-
-Average team scoring composition ([`01_avg_sc_lba.png`](plots_sc_reb_stocks/01_avg_sc_lba.png)); Team scoring: Reggiana and opponent groups ([`01_avg_sc_lba_focus.csv`](tables_sc_reb_stocks/01_avg_sc_lba_focus.csv)).
+The average scoring composition of each LBA team is visualized in the barline plot below ([`01_avg_sc_lba.png`](plots_sc_reb_stocks/01_avg_sc_lba.png)).
 
 ![Average team scoring composition](plots_sc_reb_stocks/01_avg_sc_lba.png)
 
 | Team | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 83.33 | 39.78 | 36.89 | 53.92 | 28.33 | 30 | 31.48 | 15.22 | 21.56 | 70.62 | 50.91 |
+| Pallacanestro Reggiana | 83.33 | 39.78 | 36.89 | 53.92 | 28.33 | 30.00 | 31.48 | 15.22 | 21.56 | 70.62 | 50.91 |
 | Teams Faced | 87.48 | 40.07 | 37.09 | 54.01 | 29.44 | 28.30 | 34.53 | 17.96 | 24.28 | 74.07 | 53.15 |
 | Teams Yet To Face | 89.76 | 42.59 | 38.80 | 54.88 | 30.22 | 28.06 | 36.08 | 16.94 | 22.37 | 75.87 | 54.38 |
 
-### Opponent scoring
+It is worth noting that on average, Pallacanestro Reggiana attempts 30 threes per game (the 6th-most league-wide), yet it only shoots with ≈ 31.5% from the 3-point line (the second-least league-wide and leading only Udine, which is shooting with ≈ 29.3% from the 3-point line). Additionally, it only averages ≈ 21.6 free throw attempts per game (the 4th-least league-wide, tied with Napoli and leading only BC Roma and Udine with ≈ 19.2 and 18.9, respectively), converting them with FT% ≈ 70.6% (third-least league-wide and leading only Varese and Scafati, shooting with ≈ 70.5% and 65.5%, respectively, from the free throw line).
 
-Opponents scored 86.00 points per game against Reggiana. They scored fewer points from two-pointers than Reggiana did (33.78 versus 39.78), but more from three-pointers (31.33 versus 28.33) and free throws (20.89 versus 15.22).
+Last, a peculiar case is provided by Treviso, averaging ≈ 90.8 points per game (5th league-wide). This team scores from and shoots the most 2-pointers among all LBA teams (AVG P2S ≈ 47.8, tied with Bologna; AVG P2A ≈ 44.9), while scoring the less 3-pointers league-wide (≈ 22.7) and leading only Scafati in terms of average 3-pointers attempted (≈ 23.4). Additionally, it ranks second in terms of average points scored from free throws (≈ 20.3, trailing only Trieste) and first in average free throws attempted (≈ 28.3).
 
-Average scoring composition against each team ([`02_avg_sc_lba_opp.png`](plots_sc_reb_stocks/02_avg_sc_lba_opp.png)); Scoring against: Reggiana and opponent groups ([`02_avg_sc_lba_opp_focus.csv`](tables_sc_reb_stocks/02_avg_sc_lba_opp_focus.csv)).
+## Opponents
+
+On average, opponents scored 86 points per game against Pallacanestro Reggiana, which therefore ranks as the 6th-best defense in terms of this statistic league-wide. As detailed in the barline plot ([`02_avg_sc_lba_opp.png`](plots_sc_reb_stocks/02_avg_sc_lba_opp.png)) and table below ([`02_avg_sc_lba_opp_focus.csv`](tables_sc_reb_stocks/02_avg_sc_lba_opp_focus.csv)), opponents scored fewer points from two-pointers than Reggio did (≈ 33.8, the second-least league-wide and trailing only Napoli's ≈ 33.1), but more from three-pointers (≈ 31.3, the 4th-most in the league) and free throws (≈ 20.9, the third-most league-wide).
 
 ![Average scoring composition against each team](plots_sc_reb_stocks/02_avg_sc_lba_opp.png)
 
 | Team | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 86 | 33.78 | 31.44 | 53.71 | 31.33 | 30.67 | 34.06 | 20.89 | 27.22 | 76.73 | 52.42 |
+| Pallacanestro Reggiana | 86.00 | 33.78 | 31.44 | 53.71 | 31.33 | 30.67 | 34.06 | 20.89 | 27.22 | 76.73 | 52.42 |
 | Teams Faced | 88.64 | 42.17 | 38.60 | 54.66 | 29.33 | 28.05 | 34.98 | 17.14 | 23.26 | 73.38 | 53.67 |
-| Teams Yet To Face | 87.57 | 40.44 | 37.43 | 54 | 29.89 | 28.31 | 35.13 | 17.24 | 22.96 | 75.11 | 53.46 |
+| Teams Yet To Face | 87.57 | 40.44 | 37.43 | 54.00 | 29.89 | 28.31 | 35.13 | 17.24 | 22.96 | 75.11 | 53.46 |
 
-### Reggiana game by game
+Most notably, Pallacanestro Reggiana concedes the second-least 2-point attempts per game (≈ 31.4; only Napoli allows less, with ≈ 30.2), yet it allows its opponents the third-most 3-point attempts per game (≈ 30.7; only BC Roma and Treviso concede more, with ≈ 30.9 and 32.8, respectively). Additionally, it concedes the third-most free throw attempts per game (≈ 27.2; only BC Roma and Napoli concede more, with ≈ 27.9 and ≈ 31.3, respectively), and the third-highest free throw percentage (≈ 76.7%; only Maxima Roma and Napoli concede more, with ≈ 80.3% and ≈ 80.5%, respectively).
 
-Reggiana’s shooting was most efficient against Trieste in Round 9: 61.4% eFG and 39 points from three-pointers. Against Treviso in Round 6, it scored just 15 points from three-pointers on 33 attempts and finished with 68 points.
+## Game-By-Game: Pallacanestro Reggiana
 
-Reggiana scoring by game ([`03_gbg_sc_team.png`](plots_sc_reb_stocks/03_gbg_sc_team.png)); Reggiana scoring by game ([`03_gbg_sc_team.csv`](tables_sc_reb_stocks/03_gbg_sc_team.csv)).
+The barline plot ([`03_gbg_sc_team.png`](plots_sc_reb_stocks/03_gbg_sc_team.png)) and table below ([`03_gbg_sc_team.csv`](tables_sc_reb_stocks/03_gbg_sc_team.csv)) break down the game-by-game scoring composition of Pallacanestro Reggiana over the games it played so far in the season.
 
 ![Reggiana scoring by game](plots_sc_reb_stocks/03_gbg_sc_team.png)
 
@@ -906,17 +90,17 @@ Reggiana scoring by game ([`03_gbg_sc_team.png`](plots_sc_reb_stocks/03_gbg_sc_t
 | 2 - Napoli | 93 | 26 | 29 | 44.80 | 39 | 32 | 40.60 | 28 | 38 | 73.70 | 53.30 |
 | 3 - Tortona | 93 | 46 | 38 | 60.50 | 24 | 29 | 27.60 | 23 | 30 | 76.70 | 52.20 |
 | 4 - Verona | 81 | 40 | 35 | 57.10 | 30 | 30 | 33.30 | 11 | 16 | 68.80 | 53.80 |
-| 5 - Cantù | 81 | 36 | 41 | 43.90 | 33 | 28 | 39.30 | 12 | 18 | 66.70 | 50 |
-| 6 - Treviso | 68 | 36 | 39 | 46.20 | 15 | 33 | 15.20 | 17 | 27 | 63 | 35.40 |
-| 7 - Venezia | 78 | 54 | 42 | 64.30 | 12 | 30 | 13.30 | 12 | 15 | 80 | 45.80 |
+| 5 - Cantù | 81 | 36 | 41 | 43.90 | 33 | 28 | 39.30 | 12 | 18 | 66.70 | 50.00 |
+| 6 - Treviso | 68 | 36 | 39 | 46.20 | 15 | 33 | 15.20 | 17 | 27 | 63.00 | 35.40 |
+| 7 - Venezia | 78 | 54 | 42 | 64.30 | 12 | 30 | 13.30 | 12 | 15 | 80.00 | 45.80 |
 | 8 - Varese | 84 | 48 | 38 | 63.20 | 24 | 24 | 33.30 | 12 | 19 | 63.20 | 58.10 |
 | 9 - Trieste | 94 | 42 | 38 | 55.30 | 39 | 28 | 46.40 | 13 | 17 | 76.50 | 61.40 |
 
-### Opponents game by game
+The most efficient shooting performance of Pallacanestro Reggiana came against Trieste on Round 9 (eFG% Off ≈ 61.4%), following that against Varese on Round 8 (eFG% Off ≈ 58.1%, the second-most efficient). Interestingly, these two shooting performances came right after the two worst ones, which occurred on Round 6 (eFG% Off ≈ 35.4%) and 7 (eFG% Off ≈ 45.8%) against Treviso and Venezia, respectively. Over these four games, Pallacanestro Reggiana indeed scored increasingly more points (68, 78, 84, and 94); more in detail, over Rounds 7, 8, and 9, the number of points scored from 2-pointers kept decreasing (54, 48, and 42, respectively; first, second-, and 4th-best, respectively), while those scored from 3-pointers kept increasing (12, 24, and 39, respectively; worst, 6th, and best, respectively).
 
-Varese and Napoli each scored 99 against Reggiana, but in different ways. Varese scored 42 points from beyond the arc; Napoli scored 31 at the free-throw line.
+## Game By Game: Pallacanestro Reggiana Opponents
 
-Reggiana opponents’ scoring by game ([`04_gbg_sc_team_opp.png`](plots_sc_reb_stocks/04_gbg_sc_team_opp.png)); Reggiana opponents’ scoring by game ([`04_gbg_sc_opp.csv`](tables_sc_reb_stocks/04_gbg_sc_opp.csv)).
+The barline plot ([`04_gbg_sc_team_opp.png`](plots_sc_reb_stocks/04_gbg_sc_team_opp.png)) and table below ([`04_gbg_sc_opp.csv`](tables_sc_reb_stocks/04_gbg_sc_opp.csv)) break down the game-by-game scoring composition of the teams Pallacanestro Reggiana faced over the games it played so far in the season.
 
 ![Reggiana opponents’ scoring by game](plots_sc_reb_stocks/04_gbg_sc_team_opp.png)
 
@@ -924,57 +108,61 @@ Reggiana opponents’ scoring by game ([`04_gbg_sc_team_opp.png`](plots_sc_reb_s
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 - Trento | 83 | 24 | 22 | 54.55 | 36 | 38 | 31.58 | 23 | 27 | 85.19 | 50 |
 | 2 - Napoli | 99 | 38 | 31 | 61.29 | 30 | 27 | 37.04 | 31 | 36 | 86.11 | 58.60 |
-| 3 - Tortona | 86 | 40 | 40 | 50 | 30 | 25 | 40 | 16 | 22 | 72.73 | 53.80 |
+| 3 - Tortona | 86 | 40 | 40 | 50.00 | 30 | 25 | 40.00 | 16 | 22 | 72.73 | 53.80 |
 | 4 - Verona | 94 | 38 | 29 | 65.52 | 33 | 33 | 33.33 | 23 | 29 | 79.31 | 57.30 |
-| 5 - Cantù | 60 | 36 | 39 | 46.15 | 15 | 25 | 20 | 9 | 19 | 47.37 | 39.80 |
-| 6 - Treviso | 81 | 28 | 35 | 40 | 30 | 30 | 33.33 | 23 | 30 | 76.67 | 44.60 |
+| 5 - Cantù | 60 | 36 | 39 | 46.15 | 15 | 25 | 20.00 | 9 | 19 | 47.37 | 39.80 |
+| 6 - Treviso | 81 | 28 | 35 | 40.00 | 30 | 30 | 33.33 | 23 | 30 | 76.67 | 44.60 |
 | 7 - Venezia | 83 | 30 | 31 | 48.39 | 30 | 32 | 31.25 | 23 | 31 | 74.19 | 47.60 |
 | 8 - Varese | 99 | 44 | 30 | 73.33 | 42 | 32 | 43.75 | 13 | 20 | 65 | 69.40 |
-| 9 - Trieste | 89 | 26 | 26 | 50 | 36 | 34 | 35.29 | 27 | 31 | 87.10 | 51.70 |
+| 9 - Trieste | 89 | 26 | 26 | 50.00 | 36 | 34 | 35.29 | 27 | 31 | 87.10 | 51.70 |
 
-### League scoring leaders
+Between Round 5 and Round 8, Pallacanestro Reggiana conceded an increasingly higher eFG% (≈ 39.8%, ≈ 44.6%, ≈ 47.6%, and ≈ 69.4%, against Cantù, Treviso, Venezia, and Varese, respectively). Additionally, Varese and Napoli each scored 99 points, but in different ways: Varese scored 42 points from beyond the arc; Napoli scored 31 at the free throw line.
 
-Quincy Olivari and Hunter Hale each averaged 12 points from three-pointers, helping them lead the league at 21.56 and 21.22 points per game. Third-ranked DeWayne Russell relied more heavily on two-pointers: 9.78 of his 18.89 points per game.
+## LBA Scoring Leaders
 
-Scoring profiles of the league’s leading scorers ([`05_avg_sc_lba_players_top10.png`](plots_sc_reb_stocks/05_avg_sc_lba_players_top10.png)); League scoring leaders ([`05_avg_sc_lba_players_top10.csv`](tables_sc_reb_stocks/05_avg_sc_lba_players_top10.csv)).
+The barline plot ([`05_avg_sc_lba_players_top10.png`](plots_sc_reb_stocks/05_avg_sc_lba_players_top10.png)) and table below ([`05_avg_sc_lba_players_top10.csv`](tables_sc_reb_stocks/05_avg_sc_lba_players_top10.csv)) break down the scoring profiles of the league’s ten best scorers. Most notably, Treviso and Trieste feature two players each (DeWayne Russel and JP Macura for Treviso, Lajae Jones and Langston Galloway for Trieste).
 
 ![Scoring profiles of the league’s leading scorers](plots_sc_reb_stocks/05_avg_sc_lba_players_top10.png)
 
 | Player | Team | GP | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Quincy Olivari | Trento | 9 | 21.56 | 5.56 | 5.89 | 47.17 | 12 | 9.33 | 42.86 | 4 | 4.89 | 81.82 | 57.66 |
-| Hunter Hale | Varese | 9 | 21.22 | 5.11 | 6 | 42.59 | 12 | 10.33 | 38.71 | 4.11 | 4.78 | 86.05 | 52.38 |
+| Quincy Olivari | Trento | 9 | 21.56 | 5.56 | 5.89 | 47.17 | 12.00 | 9.33 | 42.86 | 4.00 | 4.89 | 81.82 | 57.66 |
+| Hunter Hale | Varese | 9 | 21.22 | 5.11 | 6.00 | 42.59 | 12.00 | 10.33 | 38.71 | 4.11 | 4.78 | 86.05 | 52.38 |
 | DeWayne Russell | Treviso | 9 | 18.89 | 9.78 | 9.11 | 53.66 | 5.33 | 5.22 | 34.04 | 3.78 | 4.22 | 89.47 | 52.71 |
-| JP Macura | Treviso | 9 | 18.22 | 8 | 7.33 | 54.55 | 7 | 6.89 | 33.87 | 3.22 | 4 | 80.56 | 52.73 |
-| Lajae Jones | Trieste | 9 | 18.22 | 6 | 6.56 | 45.76 | 8.67 | 8.22 | 35.14 | 3.56 | 4.67 | 76.19 | 49.62 |
+| JP Macura | Treviso | 9 | 18.22 | 8.00 | 7.33 | 54.55 | 7.00 | 6.89 | 33.87 | 3.22 | 4.00 | 80.56 | 52.73 |
+| Lajae Jones | Trieste | 9 | 18.22 | 6.00 | 6.56 | 45.76 | 8.67 | 8.22 | 35.14 | 3.56 | 4.67 | 76.19 | 49.62 |
 | Jahmi'us Ramsey | Napoli | 7 | 17.71 | 6.57 | 6.14 | 53.49 | 7.71 | 5.86 | 43.90 | 3.43 | 3.86 | 88.89 | 59.52 |
 | Niccolò Mannion | BC Roma | 9 | 17.67 | 6.89 | 5.67 | 60.78 | 7.33 | 6.67 | 36.67 | 3.44 | 3.89 | 88.57 | 57.66 |
 | Raequan Battle | Udine | 9 | 17.33 | 7.11 | 6.33 | 56.14 | 6.33 | 7.67 | 27.54 | 3.89 | 4.33 | 89.74 | 48.02 |
-| Langston Galloway | Trieste | 9 | 16.78 | 3.78 | 4.78 | 39.53 | 10 | 8 | 41.67 | 3 | 3.44 | 87.10 | 53.91 |
-| Charlie Edward Moore | Scafati | 8 | 16.62 | 6.50 | 6.38 | 50.98 | 6.75 | 4.75 | 47.37 | 3.38 | 5 | 67.50 | 59.55 |
+| Langston Galloway | Trieste | 9 | 16.78 | 3.78 | 4.78 | 39.53 | 10.00 | 8.00 | 41.67 | 3.00 | 3.44 | 87.10 | 53.91 |
+| Charlie Edward Moore | Scafati | 8 | 16.62 | 6.50 | 6.38 | 50.98 | 6.75 | 4.75 | 47.37 | 3.38 | 5.00 | 67.50 | 59.55 |
 
-### Reggiana scorers
+Quincy Olivari and Hunter Hale each average 12 points from three-pointers (the most league-wide) on ≈ 9.3 and ≈ 10.3 attempts per game, respectively (second-most and the most league-wide, respectively), helping them lead the league at ≈ 21.6 and ≈ 21.2 points per game, respectively. Notably, Olivari shoots with eFG% ≈ 57.7%, the third-highest among the 10 best LBA scorers and trailing only Jahmi'us Ramsey and Charlie Moore (which are shooting with eFG% ≈ 59.6% and ≈ 59.5%, respectively).
 
-Jaylen Barford led the team with 16.00 points per game, ahead of Riccardo Visconti at 11.00. Jaime Echenique scored 7.75 of his 8.75 points per game from two-pointers and attempted no threes.
+Other players rely more heavily on two-pointers. For instance, DeWayne Russell scores ≈ 9.8 of his ≈ 18.9 points per game (third-best LBA scorer) from two-pointers, on ≈ 9.1 two-point attempts per game (the second-most league-wide).
 
-Scoring profiles of Reggiana players ([`06_avg_sc_team_players.png`](plots_sc_reb_stocks/06_avg_sc_team_players.png)); Reggiana player scoring ([`06_avg_sc_team.csv`](tables_sc_reb_stocks/06_avg_sc_team.csv)).
+## Pallacanestro Reggiana Scorers
+
+The barline plot ([`06_avg_sc_team_players.png`](plots_sc_reb_stocks/06_avg_sc_team_players.png)) and table below ([`06_avg_sc_team.csv`](tables_sc_reb_stocks/06_avg_sc_team.csv)) break down the scoring profiles of Pallacanestro Reggiana players. Jaylen Barford led the players included in the analysis with 16 points per game (the 12th best LBA scorer), ahead of Riccardo Visconti at 11. These are the only two players of this subset currently averaging more than 10 points per game.
 
 ![Scoring profiles of Reggiana players](plots_sc_reb_stocks/06_avg_sc_team_players.png)
 
 | Player | GP | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Jaylen Barford | 9 | 16 | 8.22 | 8.78 | 46.84 | 5.33 | 6.89 | 25.81 | 2.44 | 3.22 | 75.86 | 43.26 |
-| Riccardo Visconti | 9 | 11 | 3.33 | 2.78 | 60 | 5 | 4.89 | 34.09 | 2.67 | 2.78 | 96 | 54.35 |
-| Jaime Echenique | 8 | 8.75 | 7.75 | 5.75 | 67.39 | 0 | 0 | 0 | 1 | 2.38 | 42.11 | 67.39 |
+| Jaylen Barford | 9 | 16.00 | 8.22 | 8.78 | 46.84 | 5.33 | 6.89 | 25.81 | 2.44 | 3.22 | 75.86 | 43.26 |
+| Riccardo Visconti | 9 | 11.00 | 3.33 | 2.78 | 60.00 | 5.00 | 4.89 | 34.09 | 2.67 | 2.78 | 96.00 | 54.35 |
+| Jaime Echenique | 8 | 8.75 | 7.75 | 5.75 | 67.39 | 0.00 | 0.00 | 0.00 | 1.00 | 2.38 | 42.11 | 67.39 |
 | Luca Severini | 9 | 8.33 | 1.78 | 1.33 | 66.67 | 5.67 | 4.56 | 41.46 | 0.89 | 1.22 | 72.73 | 63.21 |
-| Rob Edwards | 8 | 8 | 3.50 | 4.50 | 38.89 | 2.62 | 3 | 29.17 | 1.88 | 2.38 | 78.95 | 40.83 |
-| Derek Ogbeide | 8 | 7.25 | 5.25 | 4.12 | 63.64 | 0 | 0 | 0 | 2 | 3.25 | 61.54 | 63.64 |
-| Speedy Smith | 5 | 7 | 1.60 | 1.60 | 50 | 2.40 | 3.40 | 23.53 | 3 | 4 | 75 | 40 |
-| JT Thor | 9 | 6.33 | 4 | 4.11 | 48.65 | 1.67 | 2.89 | 19.23 | 0.67 | 1.33 | 50 | 40.48 |
-| Lorenzo Uglietti | 9 | 5.89 | 2.89 | 2.78 | 52 | 2 | 1.22 | 54.55 | 1 | 1.78 | 56.25 | 61.11 |
-| Tomas Woldetensae | 5 | 2.80 | 1.60 | 1.20 | 66.67 | 1.20 | 2.80 | 14.29 | 0 | 0.40 | 0 | 35 |
+| Rob Edwards | 8 | 8.00 | 3.50 | 4.50 | 38.89 | 2.62 | 3.00 | 29.17 | 1.88 | 2.38 | 78.95 | 40.83 |
+| Derek Ogbeide | 8 | 7.25 | 5.25 | 4.12 | 63.64 | 0.00 | 0.00 | 0.00 | 2.00 | 3.25 | 61.54 | 63.64 |
+| Speedy Smith | 5 | 7.00 | 1.60 | 1.60 | 50.00 | 2.40 | 3.40 | 23.53 | 3.00 | 4.00 | 75.00 | 40.00 |
+| JT Thor | 9 | 6.33 | 4.00 | 4.11 | 48.65 | 1.67 | 2.89 | 19.23 | 0.67 | 1.33 | 50.00 | 40.48 |
+| Lorenzo Uglietti | 9 | 5.89 | 2.89 | 2.78 | 52.00 | 2.00 | 1.22 | 54.55 | 1.00 | 1.78 | 56.25 | 61.11 |
+| Tomas Woldetensae | 5 | 2.80 | 1.60 | 1.20 | 66.67 | 1.20 | 2.80 | 14.29 | 0.00 | 0.40 | 0.00 | 35.00 |
 
-## Rebounding Composition
+Jaime Echenique scored 7.75 of his 8.75 points per game from two-pointers and attempted no threes.
+
+# Results: Rebounding Composition
 
 The bars separate offensive and defensive rebounds. In the team figures, the line shows the percentage of available offensive rebounds secured; the player figures show counts per game, not rebound percentages.
 
