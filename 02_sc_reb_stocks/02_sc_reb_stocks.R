@@ -6,68 +6,6 @@
 # "stocks").
 
 
-# Note on BasketballAnalyzeR::barline() ########################################
-
-# BasketballAnalyzeR::barline() can be particularly useful when the bars
-# describe a MEANINGFUL COMPOSITION (via the default 'position.bars = "stack"').
-# For instance, scoring components (e.g., [2 × P2M] + [3 × P3M] + [FTM]) do add
-# meaningfully to PTS.
-# As a counter example, stacked shooting percentages do not provide a meaningful
-# total, given that it can easily exceed 100%.
-# Stacked STL, BLK, and DREB bars are less problematic mathematically, since
-# they are all event counts, but their sum is not a recognised measure of
-# defensive performance (however, STL's and BLK's–sometimes referred to as
-# "stocks"–is).
-# Plus, defensive rebounds will tend to dominate other bars' height.
-
-# Additionally, when using side-by-side bars (via 'position.bars = "dodge"'),
-# the source code replaces zero-valued bars with a small positive value.
-# To verify this behavior, run the code below.
-#pbox_reggio <- subset(pbox_lba, Team == "Reggio Emilia" & MIN >= 100)
-#barline(data = pbox_reggio, id = "Player", bars = c("P2p", "P3p", "FTp"),
-#        line = "PTS", order.by = "MIN", labels.bars = c("2P%", "3P%", "FT%"),
-#        position.bars = "dodge",
-#        title = "Pallacanestro Reggiana: Player-Level Shooting Percentages")
-# 3P% bars for Jaime Echenique and Derek Ogbeide do display a small positive
-# value, even though both players didn't even attempt a three-point shot.
-
-
-# Note on the visualization approach ###########################################
-
-# Equal-height bars might be more useful than different-height's to investigate
-# compositions.
-# Even though e.g., (average) points scored by teams could be inferred by
-# inspecting bars' height, league-wide percentage figure makes differences in
-# (average) two-point, three-point, and free-throw contributions easier to
-# inspect without also comparing different total bar heights.
-# Plus, sorting bars by e.g., (AVG) PTS still adds value, given that it makes
-# the scoring hierarchy immediately readable rather than requiring the reader
-# to reconstruct it.
-# Instead, sorting bars by another variable (e.g., ORtg) is more demanding
-# because the reader must simultaneously interpret composition, the (eFG%) line,
-# and an ORtg ranking (whose actual values are not displayed).
-
-# N.B. I verified that when visualized by means of barline plots, (Percentage)
-# Scoring Composition is visually identical to the Average (Percentage) Scoring
-# Composition.
-# That said, I feel Average Scoring is more commonly used than Absolute Scoring,
-# hence why I'm using the former for this analysis
-
-# (OLD COMMENT)
-# Given that I'm sorting this barline plot's bars (avg_sc_team) by (decreasing)
-# points scored, I could (in principle) sort league-wide barline plots' bars by
-# (decreasing) points scored as well.
-# (However, given that I have team-level ORtg information, I think this is worth
-# including in team-level, league-wide barline plots.)
-# Plus, in the latter barline plots, points scored by teams can be inferred by
-# inspecting bars' height (however, this makes the plot more challenging to
-# interpret).
-
-# Someone reading this note and seeing my barline plots (having different-height
-# bars) could reasonably ask me: "Then, why didn't you use equal-height bars?"
-# Consequently, this note might not be worth including in my final project.
-
-
 # Setup ########################################################################
 
 # Load the required packages
@@ -186,8 +124,7 @@ palette_stocks_players_lba <- c(`AVG BLK` = "#000000", `AVG STL` = "#737373")
 # stocks
 palette_stocks_players_team <- c(`AVG BLK` = "#8B0000", `AVG STL` = "#FF0000")
 
-# Output: barline plots.
-# Replace these paths with real ones.
+# Output: barline plots (replace these paths with real ones)
 path_plot <- c(
   "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/01_avg_sc_lba.png",
   "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/02_avg_sc_lba_opp.png",
@@ -208,8 +145,7 @@ path_plot <- c(
   "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/17_avg_stocks_lba_players_top10.png",
   "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/18_avg_stocks_team.png")
 
-# Output: tables.
-# Replace these paths with real ones.
+# Output: tables (replace these paths with real ones)
 path_table <- c(
   "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/01_avg_sc_lba_focus.csv",
   "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/02_avg_sc_lba_opp_focus.csv",
@@ -232,22 +168,6 @@ path_table <- c(
 
 
 # 1. SCORING COMPOSITION ANALYSIS ##############################################
-
-# Investigating scoring composition might provide information on which is the
-# main point source of a given team and/or player.
-# Similar insights might be provided by percentage scoring composition (i.e.,
-# the percentage of 2-point, 3-point, and free-throw scoring over total points
-# scored).
-# Most notably, when percentage scoring composition is visualized by means of
-# barline plots, the latter's bars all have the same height (on the other hand,
-# such plots lack information on the actual points scored by a given team and/or
-# player).
-# Furthermore, the analysis of (percentage) scoring composition can be combined
-# with that of PACE, ORtg/DRtg, and/or Four Factors.
-
-# Absolute scoring composition answers “How much scoring came from each source?”
-# Percentage scoring composition answers “How is this team’s or player’s scoring
-# distributed?”
 
 
 # 1.1 AVERAGE SCORING COMPOSITION ANALYSIS OF LBA TEAMS ########################
@@ -360,62 +280,6 @@ list_tables[[2]] <- cbind(
         avg_sc_stats(avg_sc_lba_opp, teams_faced),
         avg_sc_stats(avg_sc_lba_opp, teams_toface)))
 
-# Pallacanestro Reggiana scores ≈ 83.3 points per game, ranking 12th league-wide.
-# On average, ≈ 39.8 of these ≈ 83.3 points per game come from 2-pointers (11th
-# league-wide), ≈ 28.3 come from 3-pointers (8th league-wide), and ≈ 15.2 from
-# free throws (third-worst league wide and leading only Scafati and Udine, both
-# averaging ≈ 14.8 points from free throws).
-# It is worth noting that on average, Pallacanestro Reggiana attempts 30 threes
-# per game (6th league-wide), yet it only shoots with ≈ 31.5% from the 3-point
-# line (second-worst league-wide and leading only Udine, which is shooting with
-# ≈ 29.3% from the 3-point line).
-# Additionally, it only averages ≈ 21.6 free throw attempts per game
-# (fourth-worst league-wide, tied with Napoli and leading only BC Roma and Udine
-# with ≈ 19.2 and 18.9, respectively), converting them with FT% ≈ 70.6%
-# (third-worst league-wide and leading only Varese and Scafati, shooting with
-# ≈ 70.5% and 65.5%, respectively, from the free throw line).
-# Overall, Pallacanestro Reggiana shoots with an eFG% ≈ 50.9% (third-worst
-# league-wide and leading only Udine and Cantù, which are shooting with eFG% ≈ 
-# 49.3% and ≈ 49.2%, respectively).
-
-# A peculiar situation involves Treviso, averaging ≈ 90.8 points per game (5th
-# league-wide).
-# Treviso scores from and shoots the most 2-pointers among all LBA teams (AVG
-# P2S ≈ 47.8, tied with Bologna; AVG P2A ≈ 44.9), while scoring the less
-# 3-pointers league-wide (≈ 22.7) and leading only Scafati in terms of average
-# 3-pointers attempted (≈ 23.4).
-# Additionally, ranks second in average points scored from free throws (≈ 20.3,
-# trailing only Trieste) and first in average free throws attempted (≈ 28.3).
-
-# Pallacanestro Reggiana concedes = 86 points per game, therefore being the 6th
-# best defense league-wide in terms of this statistic.
-# On average, ≈ 33.8 of these 86 points per game come from 2-pointers (the
-# second-least league-wide, trailing only Napoli's ≈ 33.1), ≈ 31.3 come from
-# 3-pointers (the fourth-most league-wide, only behind Tortona, Scafati, and BC
-# Roma, allowing ≈ 31.7, ≈ 33.3, and 37, respectively), and ≈ 20.9 from free
-# throws (the third-most league-wide, tied with BC Roma and only behind Napoli,
-# conceding ≈ 25.2).
-# Most notably, Pallacanestro Reggiana concedes the second-least 2-point
-# attempts per game, with ≈ 31.4 (only Napoli allows less, with ≈ 30.2).
-# On the other hand, it allows its opponents the third-most 3-point attempts per
-# game (≈ 30.7; only BC Roma and Treviso concede most, with ≈ 30.9 and 32.8,
-# respectively), as well as the third-most free throw attempts per game (≈ 27.2;
-# only BC Roma and Napoli concede most, with ≈ 27.9 and ≈ 31.3, respectively),
-# and the third-highest free-throw percentage (≈ 76.7%; only Maxima Roma and
-# Napoli concede the most, with ≈ 80.3% and ≈ 80.5%, respectively).
-
-# When comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[1]]), the team is trailing in every statistical category, apart
-# from per-game 3-point attempts.
-
-# On the other hand, when taking into account opponents' statistics and
-# comparing Pallacanestro Reggiana (average) statistics with the respective
-# averages of both the teams it already faced and those yet to face (table in
-# list_tables[[2]]), the team is leading in every statistical category, apart
-# from average points scored and attempted from 3-pointers attempts and
-# free-throw-related statistics.
-
 # Optional cleanup
 rm(avg_sc_lba, avg_sc_lba_opp, palette_sc_lba_sel, avg_sc_stats, barline_avg_sc)
 
@@ -483,23 +347,6 @@ list_tables[[3]] <- gbg_sc_team %>%
 list_tables[[4]] <- gbg_sc_opp %>%
   select(Opponent, PTS, P2S, P2A, `P2%`, P3S, P3A, `P3%`, FTM, FTA,`FT%`,`eFG%`)
 
-# Interestingly, the two best offensive shooting performances of Pallacanestro
-# Reggiana in terms of eFG% (≈ 58.1% on Round 8 and ≈ 61.4% on Round 9, against
-# Varese and Trieste, respectively) came right after the two worst ones (≈ 35.4%
-# on Round 6 and ≈ 45.8% on Round 7, against Treviso and Venezia, respectively).
-# These four performances were indeed accompanied by an increasing number of
-# points scored (68, 78, 84, and 94).
-# Most notably, over Rounds 7, 8, and 9, the number of points scored from
-# 2-pointers kept decreasing (54, 48, and 42, respectively; first, second, and
-# 4th best, respectively), while the number of points scored from 3-pointers
-# kept increasing (12, 24, and 39, respectively; worst, 6th, and best,
-# respectively).
-
-# Between Round 5 and Round 8, Pallacanestro Reggiana conceded an increasingly
-# higher eFG% (≈ 39.8%, ≈ 44.6%, ≈ 47.6%, and ≈ 69.4%, against Cantù, Treviso,
-# Venezia, and Varese, respectively; the latter is the best performance among
-# the opponents faced so far).
-
 # Optional cleanup
 rm(gbg_sc_opp, gbg_sc_team, obox_team_full, tbox_team_full, palette_sc_team_gbg,
    barline_gbg_sc, gbg_sc)
@@ -544,27 +391,6 @@ list_tables[[5]] <- avg_sc_lba_players_top10 %>%
   mutate(across(c(-Player, -Team, -GP), ~ round(.x, digits = 2))) %>%
   arrange(desc(`AVG PTS`))
 
-# Treviso and Trieste feature two players each among the ten best LBA scorers
-# (DeWayne Russel and JP Macura for Treviso, Lajae Jones and Langston Galloway
-# for Trieste).
-
-# On average, the two best LBA scorers (Quincy Olivari and Hunter Hale,
-# averaging ≈ 21.6 and ≈ 21.2 points per game, respectively) both score 12
-# points from 3-pointers (the most league-wide) on ≈ 9.3 and ≈ 10.3 attempts per
-# game, respectively (second-most and the most league-wide, respectively).
-# Additionally, they average 4 and ≈ 4.1 points scored from free throws,
-# respectively (third-most and second-most league-wide, respectively).
-# Notably, Olivari shoots with eFG% ≈ 57.7% (third-highest among the 10 best LBA
-# scorers, trailing only Jahmi'us Ramsey and Charlie Moore, which are shooting
-# with eFG% ≈ 59.6% and ≈ 59.5%, respectively).
-
-# Interestingly, DeWayne Russel scores ≈ 9.8 of his ≈ 18.9 points per game
-# (third-best LBA scorer) from 2-pointers (the second-most league-wide), on
-# ≈ 9.1 2-point attempts per game (also the second-most league-wide).
-
-# N.B. Jaylen Barford is Pallacanestro Reggiana best scorer and the 12th best
-# scorer league-wide, averaging 16 points per game.
-
 # Optional cleanup
 rm(avg_sc_lba_players_top10, pbox_lba_sc, palette_sc_players_lba)
 
@@ -595,10 +421,6 @@ list_tables[[6]] <- avg_sc_team %>%
   mutate(across(c(-Player, -GP), ~ round(.x, digits = 2))) %>%
   arrange(desc(`AVG PTS`))
 
-# Jaylen Barford leads Pallacanestro Reggiana players included in the analysis
-# in average points scored,  with 16 points per game (12th league-wide).
-# Additionally, he is the only player of this subset currently averaging more
-# than 10 points per game along with Riccardo Visconti (scoring 11 PPG).
 # Barford also leads in average points scored from 2-pointers with ≈ 8.2,
 # followed by Jaime Echenique with ≈ 7.8 (whose scoring is overwhelmingly from
 # two-pointers).
