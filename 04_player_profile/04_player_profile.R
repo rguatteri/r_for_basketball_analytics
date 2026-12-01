@@ -3,29 +3,7 @@
 # profiles.
 # In radial plots, numeric values are plotted as distances from the center of a
 # circular field, in the directions defined by angles obtained by dividing the
-# 360-degree angle as many times as the number of considered variables (!).
-
-
-# Note on Results ##############################################################
-
-# Radial plots can be useful when an immediate comparison of different profiles
-# is necessary.
-# However, one must be wary in interpreting them.
-# All axes have the same scale, ranging from the absolute minimum to the
-# absolute maximum of all the analyzed variables (with the dashed blue line in
-# the midpoint between them).
-# In light of this, one should select game features having about the same scale,
-# otherwise some variables would be shrinked on axes set with a scale that is
-# too wide for them.
-# This would prevent assessing differences among players with respect to those
-# variables.
-
-# In this situation, it is recommended to complement the analysis with the graph
-# obtained by setting the 'std' argument to TRUE.
-# This way, the analyzed variables are preliminarily standardized (i.e.,
-# manipulated so as to have mean = 0 and SD = 1).
-# Please note that standardization should be avoided when analyzing less than
-# 5-6 players.
+# 360-degree angle as many times as the number of considered variables.
 
 
 # Setup ########################################################################
