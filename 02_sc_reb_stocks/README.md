@@ -1,6 +1,6 @@
 # Scoring, Rebounding, and Stocks Composition
 
-This analysis uses `BasketballAnalyzeR::barline()` to break down points, rebounds, steals, and blocks across the 16 LBA teams. The analysis covers team and opponent averages, each of Pallacanestro Reggiana’s nine games, league leaders in the analyzed game variables, and players on Pallacanestro Reggiana’s roster.
+This analysis uses `BasketballAnalyzeR::barline()` to break down points, rebounds, steals, and blocks across the 16 LBA teams. The analysis covers team and opponent averages, each of Pallacanestro Reggiana’s nine games, league leaders in the analyzed game variables, and players on Pallacanestro Reggiana’s roster. Assists and turnovers (along with their relationship with scoring performances) are covered in a distinct directory ([`03_ast/`](../03_ast/)).
 
 > **N.B.** `BasketballAnalyzeR::barline()` (along with its default option `position.bars = "stack"`) can be particularly useful when bars describe a **meaningful composition**. For instance, (per-game) scoring components do add meaningfully to (per-game) total points scored. Conversely, stacked shooting percentages do not provide a meaningful total, given that the latter can easily exceed 100%.
 
