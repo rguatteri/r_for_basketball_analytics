@@ -30,7 +30,7 @@ The analysis requires the [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`tbox_lba_
 
 ## Analysis Workflow
 
-- **Scoring Composition:** break down points scored into points from two-pointers (2 × makes), three-pointers (3 × makes), and free throws to investigate which is the main point source of a given team and/or player.; the scoring composition is read alongside Offensive Effective Field Goal Percentage (eFG%), which accounts for three-pointers being worth more than two-pointers.
+- **Scoring Composition:** break down points scored into points from two-pointers (2 × makes), three-pointers (3 × makes), and free throws to investigate which is the main point source of a given team and/or player.; the scoring composition is read alongside Offensive Effective Field Goal Percentage (eFG% Off), which accounts for three-pointers being worth more than two-pointers.
 - **Rebounding Composition:** split total rebounds into offensive and defensive rebounds; the rebounding composition is read alongside Offensive Rebounding Percentage (REB% Off), which puts offensive rebounds in the context of available opportunities.
 - **STOCKS Composition:** steals and blocks are combined as stocks; their composition is read alongside Offensive Turnovers per Possession (TO Ratio Off) for team and opponent comparisons, and turnovers per game for player comparisons.
 - **Focus on Pallacanestro Reggiana:** compare Reggio Emilia with the mean of each opponent group; in the focus plots, red identifies Pallacanestro Reggiana, black marks teams already faced, and grey marks teams yet to face.
@@ -66,7 +66,7 @@ Last, a peculiar case is provided by Treviso, averaging ≈ 90.8 points per game
 
 ## Opponents
 
-On average, opponents scored 86 points per game against Pallacanestro Reggiana, which therefore ranks as the 6th-best defense in terms of this statistic league-wide. As detailed in the barline plot ([`02_avg_sc_lba_opp.png`](plots_sc_reb_stocks/02_avg_sc_lba_opp.png)) and table below ([`02_avg_sc_lba_opp_focus.csv`](tables_sc_reb_stocks/02_avg_sc_lba_opp_focus.csv)), opponents scored fewer points from two-pointers than Reggio did (≈ 33.8, the second-least league-wide and trailing only Napoli's ≈ 33.1), but more from three-pointers (≈ 31.3, the 4th-most in the league) and free throws (≈ 20.9, the third-most league-wide).
+On average, opponents scored 86 points per game against Pallacanestro Reggiana, which therefore ranks as the 6th-best defense in terms of this statistic league-wide ([`02_avg_sc_lba_opp.png`](plots_sc_reb_stocks/02_avg_sc_lba_opp.png)). As summarized in the table below ([`02_avg_sc_lba_opp_focus.csv`](tables_sc_reb_stocks/02_avg_sc_lba_opp_focus.csv)), opponents scored fewer points from two-pointers than Reggio did (≈ 33.8, the second-least league-wide and trailing only Napoli's ≈ 33.1), but more from three-pointers (≈ 31.3, the 4th-most in the league) and free throws (≈ 20.9, the third-most league-wide).
 
 ![Average scoring composition against each team](plots_sc_reb_stocks/02_avg_sc_lba_opp.png)
 
@@ -113,12 +113,12 @@ The barline plot ([`04_gbg_sc_team_opp.png`](plots_sc_reb_stocks/04_gbg_sc_team_
 | 5 - Cantù | 60 | 36 | 39 | 46.15 | 15 | 25 | 20.00 | 9 | 19 | 47.37 | 39.80 |
 | 6 - Treviso | 81 | 28 | 35 | 40.00 | 30 | 30 | 33.33 | 23 | 30 | 76.67 | 44.60 |
 | 7 - Venezia | 83 | 30 | 31 | 48.39 | 30 | 32 | 31.25 | 23 | 31 | 74.19 | 47.60 |
-| 8 - Varese | 99 | 44 | 30 | 73.33 | 42 | 32 | 43.75 | 13 | 20 | 65 | 69.40 |
+| 8 - Varese | 99 | 44 | 30 | 73.33 | 42 | 32 | 43.75 | 13 | 20 | 65.00 | 69.40 |
 | 9 - Trieste | 89 | 26 | 26 | 50.00 | 36 | 34 | 35.29 | 27 | 31 | 87.10 | 51.70 |
 
 Between Round 5 and Round 8, Pallacanestro Reggiana conceded an increasingly higher eFG% (≈ 39.8%, ≈ 44.6%, ≈ 47.6%, and ≈ 69.4%, against Cantù, Treviso, Venezia, and Varese, respectively). Additionally, Varese and Napoli each scored 99 points, but in different ways: Varese scored 42 points from beyond the arc; Napoli scored 31 at the free throw line.
 
-## LBA Scoring Leaders
+## LBA Leaders
 
 The barline plot ([`05_avg_sc_lba_players_top10.png`](plots_sc_reb_stocks/05_avg_sc_lba_players_top10.png)) and table below ([`05_avg_sc_lba_players_top10.csv`](tables_sc_reb_stocks/05_avg_sc_lba_players_top10.csv)) break down the scoring profiles of the league’s ten best scorers. Most notably, Treviso and Trieste feature two players each (DeWayne Russel and JP Macura for Treviso, Lajae Jones and Langston Galloway for Trieste).
 
@@ -141,9 +141,9 @@ Quincy Olivari and Hunter Hale each average 12 points from three-pointers (the m
 
 Other players rely more heavily on two-pointers. For instance, DeWayne Russell scores ≈ 9.8 of his ≈ 18.9 points per game (third-best LBA scorer) from two-pointers, on ≈ 9.1 two-point attempts per game (the second-most league-wide).
 
-## Pallacanestro Reggiana Scorers
+## Pallacanestro Reggiana Players
 
-The barline plot ([`06_avg_sc_team_players.png`](plots_sc_reb_stocks/06_avg_sc_team_players.png)) and table below ([`06_avg_sc_team.csv`](tables_sc_reb_stocks/06_avg_sc_team.csv)) break down the scoring profiles of Pallacanestro Reggiana players. Jaylen Barford led the players included in the analysis with 16 points per game (the 12th best LBA scorer), ahead of Riccardo Visconti at 11. These are the only two players of this subset currently averaging more than 10 points per game.
+The barline plot ([`06_avg_sc_team_players.png`](plots_sc_reb_stocks/06_avg_sc_team_players.png)) and table below ([`06_avg_sc_team.csv`](tables_sc_reb_stocks/06_avg_sc_team.csv)) break down the scoring profiles of Pallacanestro Reggiana players. Jaylen Barford leads the players included in the analysis with 16 points per game (the 12th best LBA scorer), ahead of Riccardo Visconti at 11. These are the only two players of this subset currently averaging more than 10 points per game.
 
 ![Scoring profiles of Reggiana players](plots_sc_reb_stocks/06_avg_sc_team_players.png)
 
@@ -160,17 +160,18 @@ The barline plot ([`06_avg_sc_team_players.png`](plots_sc_reb_stocks/06_avg_sc_t
 | Lorenzo Uglietti | 9 | 5.89 | 2.89 | 2.78 | 52.00 | 2.00 | 1.22 | 54.55 | 1.00 | 1.78 | 56.25 | 61.11 |
 | Tomas Woldetensae | 5 | 2.80 | 1.60 | 1.20 | 66.67 | 1.20 | 2.80 | 14.29 | 0.00 | 0.40 | 0.00 | 35.00 |
 
-Jaime Echenique scored 7.75 of his 8.75 points per game from two-pointers and attempted no threes.
+Barford also leads in average points scored from two-pointers with ≈ 8.2, followed by Jaime Echenique with ≈ 7.8 (whose scoring is predominantly from two-pointers). The same goes for average two-pointers attempted (≈ 8.8 and ≈ 5.8, respectively).
+
+Echenique records the highest percentage of two-pointers scored with ≈ 67.4%, followed by Luca Severini and Tomas Woldetensae (both tied at ≈ 66.7%); however, the latter two average a much lower number of two-pointers attempted (≈ 1.3 and ≈ 1.2, respectively).
+
+Specifically, Severini has a substantially more three-point-oriented scoring profile, as he leads in average points scored from three-pointers (≈ 5.7), followed by Barford and Visconti (≈ 5.3 and 5, respectively). However, the highest percentage of three-pointers scored belongs to Lorenzo Uglietti with ≈ 54.5% (although on a limited average number of three-pointers attempted, with ≈ 1.2), followed by Severini and Visconti with ≈ 41.5% and ≈ 34.1%, respectively.
+
 
 # Results: Rebounding Composition
 
-The bars separate offensive and defensive rebounds. In the team figures, the line shows the percentage of available offensive rebounds secured; the player figures show counts per game, not rebound percentages.
+## Teams
 
-### Team rebounding
-
-Reggiana collected 35.78 rebounds per game, fewer than either opponent group. Its 12.33 offensive rebounds were close to both groups’ averages, but it recovered a smaller share of its offensive rebounding opportunities (30.66%).
-
-Average team rebounding composition ([`07_avg_reb_lba.png`](plots_sc_reb_stocks/07_avg_reb_lba.png)); Team rebounding: Reggiana and opponent groups ([`07_avg_reb_lba_focus.csv`](tables_sc_reb_stocks/07_avg_reb_lba_focus.csv)).
+Pallacanestro Reggiana collects ≈ 35.8 rebounds per game, below the per-game average of both the teams already faced (≈ 37) and those yet to face (≈ 37.2) ([`07_avg_reb_lba_focus.csv`](tables_sc_reb_stocks/07_avg_reb_lba_focus.csv)). League-wide, it grabs the 5th-least rebounds per game, leading only Cantù, Tortona, Scafati, and Napoli (which average ≈ 35.4, 35, ≈ 34.1, and 33 rebounds per game, respectively) ([`07_avg_reb_lba.png`](plots_sc_reb_stocks/07_avg_reb_lba.png)).
 
 ![Average team rebounding composition](plots_sc_reb_stocks/07_avg_reb_lba.png)
 
@@ -180,25 +181,27 @@ Average team rebounding composition ([`07_avg_reb_lba.png`](plots_sc_reb_stocks/
 | Teams Faced | 37.01 | 12.26 | 24.75 | 33.25 |
 | Teams Yet To Face | 37.17 | 12.06 | 25.11 | 32.82 |
 
-### Opponent rebounding
+More in detail, Pallacanestro Reggiana collects ≈ 12.3 offensive rebounds (8th league-wide), and ≈ 23.4 defensive rebounds per game (the 4th-least league-wide and leading only Scafati, Varese, and Napoli, which average ≈ 23.3, ≈ 23.1, and ≈ 21.7 offensive rebounds per game, respectively). Additionally, it records REB% Off ≈ 30.7% (the 4th-lowest league-wide and leading only Scafati, Tortona, and Cantù, which record REB% Off = 30.6%, ≈ 29.4%, and ≈ 26.6%, respectively; notably, Tortona and Cantù are the only teams in the league with REB% Off < 30%).
 
-Reggiana’s opponents averaged 39.89 rebounds, including 27.89 defensive rebounds. The difference in defensive rebounds accounted for the overall gap: Reggiana actually collected slightly more offensive rebounds than its opponents (12.33 versus 12.00).
+Verona is by far the team with the highest REB% Off (≈ 40.7%) and the only LBA team recording REB% Off > 40%. Treviso records the second-highest REB% Off (35.9%, ≈ 4.8 percentage points lower than Verona). Consistently, Verona and Treviso average the most offensive rebounds per game (≈ 14.8 and 14, respectively).
 
-Average rebounding composition against each team ([`08_avg_reb_lba_opp.png`](plots_sc_reb_stocks/08_avg_reb_lba_opp.png)); Rebounding against: Reggiana and opponent groups ([`08_avg_reb_lba_opp_focus.csv`](tables_sc_reb_stocks/08_avg_reb_lba_opp_focus.csv)).
+## Opponents
+
+On average, Pallacanestro Reggiana concedes ≈ 39.9 rebounds per game, above the per-game average of both the teams already faced (≈ 37.1) and those yet to face (≈ 36.4 ([`08_avg_reb_lba_opp_focus.csv`](tables_sc_reb_stocks/08_avg_reb_lba_opp_focus.csv)). The team is tied with Treviso for the highest number of rebounds conceded to the opponents league-wide ([`08_avg_reb_lba_opp.png`](plots_sc_reb_stocks/08_avg_reb_lba_opp.png)). More in detail, Pallacanestro Reggiana concedes 12 offensive rebounds (8th league-wide, tied with Maxima Roma), and ≈ 27.9 defensive rebounds per game (the most league-wide), along with REB% Off ≈ 33.9% (7th-highest league-wide).
 
 ![Average rebounding composition against each team](plots_sc_reb_stocks/08_avg_reb_lba_opp.png)
 
 | Team | AVG REB | AVG OREB | AVG DREB | REB% |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 39.89 | 12 | 27.89 | 33.86 |
+| Pallacanestro Reggiana | 39.89 | 12.00 | 27.89 | 33.86 |
 | Teams Faced | 37.09 | 12.51 | 24.58 | 33.52 |
 | Teams Yet To Face | 36.37 | 11.74 | 24.63 | 31.73 |
 
-### Reggiana game by game
+Among LBA teams, Verona is the team conceding the lowest number of rebounds (≈ 32.3) and defensive rebounds (≈ 21.6) to the opponents, along with the third-lowest number of offensive rebounds (≈ 10.8, trailing only Udine and Scafati with ≈ 10.3 and ≈ 9.1, respectively). Udine and Scafati are indeed the teams conceding the lowest REB% Off to their respective opponents (≈ 28.9% and ≈ 28.1%, respectively), and the only ones conceding REB% Off < 30%.
 
-Reggiana’s best rebounding game came against Treviso: 53 total, including 22 offensive rebounds. Against Verona it secured just 24 total rebounds, 15 of them defensive.
+## Game-By-Game: Pallacanestro Reggiana
 
-Reggiana rebounding by game ([`09_gbg_reb_team.png`](plots_sc_reb_stocks/09_gbg_reb_team.png)); Reggiana rebounding by game and opponent rankings ([`09_gbg_reb_team.csv`](tables_sc_reb_stocks/09_gbg_reb_team.csv)).
+The barline plot ([`09_gbg_reb_team.png`](plots_sc_reb_stocks/09_gbg_reb_team.png)) and table below ([`09_gbg_reb_team.csv`](tables_sc_reb_stocks/09_gbg_reb_team.csv)) break down the game-by-game scoring composition of Pallacanestro Reggiana over the games it played so far in the season.
 
 ![Reggiana rebounding by game](plots_sc_reb_stocks/09_gbg_reb_team.png)
 
@@ -214,18 +217,18 @@ Reggiana rebounding by game ([`09_gbg_reb_team.png`](plots_sc_reb_stocks/09_gbg_
 | 8 - Varese | 27 | 8 | 9 | 7 | 18 | 7 | 27.27 | 6 |
 | 9 - Trieste | 34 | 5 | 10 | 6 | 24 | 5 | 28.57 | 4 |
 
-### Opponents game by game
+Consistent with league-wide findings, Pallacanestro Reggiana’s best and worst rebounding games came against Treviso (Round 6) and Verona (Round 4), respectively. On Round 6, Pallacanestro Reggiana collected 53 rebounds, including 22 offensive rebounds and 31 defensive rebounds, along with REB% Off ≈ 42.3%. Conversely, on Round 4, it secured just 24 total rebounds, including 9 offensive rebounds and 15 defensive rebounds, along with REB% Off ≈ 25.7% (the latter is the second-least season-long, leading only that against Tortona on Round 3, with ≈ 19.5%).
 
-Verona recovered 46.4% of its own misses against Reggiana. Tortona recovered only 20.51% in Round 3, when each team recorded eight offensive rebounds.
+## Game-By-Game: Pallacanestro Reggiana Opponents
 
-Reggiana opponents’ rebounding by game ([`10_gbg_reb_team_opp.png`](plots_sc_reb_stocks/10_gbg_reb_team_opp.png)); Reggiana opponents’ rebounding by game and opponent rankings ([`10_gbg_reb_opp.csv`](tables_sc_reb_stocks/10_gbg_reb_opp.csv)).
+The barline plot ([`10_gbg_reb_team_opp.png`](plots_sc_reb_stocks/10_gbg_reb_team_opp.png)) and table below ([`10_gbg_reb_opp.csv`](tables_sc_reb_stocks/10_gbg_reb_opp.csv)) break down the game-by-game rebounding composition of the teams Pallacanestro Reggiana faced over the games it played so far in the season.
 
 ![Reggiana opponents’ rebounding by game](plots_sc_reb_stocks/10_gbg_reb_team_opp.png)
 
 | Opponent | REB | REB Ranking | OREB | OREB Ranking | DREB | DREB Off Ranking | REB% | REB% Ranking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 - Trento | 40 | 5 | 10 | 7 | 30 | 3 | 30.30 | 7 |
-| 2 - Napoli | 37 | 7 | 12 | 4 | 25 | 7 | 40 | 3 |
+| 2 - Napoli | 37 | 7 | 12 | 4 | 25 | 7 | 40.00 | 3 |
 | 3 - Tortona | 41 | 3 | 8 | 9 | 33 | 1 | 20.51 | 9 |
 | 4 - Verona | 39 | 6 | 13 | 3 | 26 | 6 | 46.43 | 1 |
 | 5 - Cantù | 49 | 1 | 18 | 1 | 31 | 2 | 40.91 | 2 |
@@ -234,11 +237,11 @@ Reggiana opponents’ rebounding by game ([`10_gbg_reb_team_opp.png`](plots_sc_r
 | 8 - Varese | 34 | 9 | 10 | 7 | 24 | 9 | 35.71 | 5 |
 | 9 - Trieste | 36 | 8 | 11 | 5 | 25 | 7 | 31.43 | 6 |
 
-### League rebounding leaders
+Verona recovered 46.4% of its own misses against Reggiana. Conversely, Tortona recovered only 20.51% in Round 3, when each team recorded eight offensive rebounds.
 
-Verona’s Mike Tobey led with 10.44 rebounds per game, including 4.22 offensive rebounds. Lajae Jones ranked second at 9.11; he averaged more defensive rebounds than Tobey (6.56 versus 6.22).
+## LBA Leaders
 
-Rebounding profiles of the league’s leading rebounders ([`11_avg_reb_lba_players_top10.png`](plots_sc_reb_stocks/11_avg_reb_lba_players_top10.png)); League rebounding leaders ([`11_avg_reb_lba_players_top10.csv`](tables_sc_reb_stocks/11_avg_reb_lba_players_top10.csv)).
+The barline plot ([`11_avg_reb_lba_players_top10.png`](plots_sc_reb_stocks/11_avg_reb_lba_players_top10.png)) and table below ([`11_avg_reb_lba_players_top10.csv`](tables_sc_reb_stocks/11_avg_reb_lba_players_top10.csv)) break down the rebounding profiles of the league’s ten best rebounders.
 
 ![Rebounding profiles of the league’s leading rebounders](plots_sc_reb_stocks/11_avg_reb_lba_players_top10.png)
 
@@ -246,73 +249,84 @@ Rebounding profiles of the league’s leading rebounders ([`11_avg_reb_lba_playe
 | --- | --- | ---: | ---: | ---: |
 | Mike Tobey | Verona | 10.44 | 4.22 | 6.22 |
 | Lajae Jones | Trieste | 9.11 | 2.56 | 6.56 |
-| Ze'Rik Onyema | Scafati | 6.89 | 2 | 4.89 |
+| Ze'Rik Onyema | Scafati | 6.89 | 2.00 | 4.89 |
 | Skylar Spencer | Udine | 6.56 | 3.11 | 3.44 |
 | Dominik Olejniczak | Tortona | 6.33 | 2.56 | 3.78 |
 | Miro Bilan | Maxima Roma | 6.22 | 2.78 | 3.44 |
-| Jordan Bayehe | Trento | 6.12 | 2 | 4.12 |
+| Jordan Bayehe | Trento | 6.12 | 2.00 | 4.12 |
 | Brekkott Chapman | Treviso | 6.11 | 2.44 | 3.67 |
-| Mouhamet Rassoul Diouf | Bologna | 6 | 2.11 | 3.89 |
-| Ismael Kamagate | Varese | 6 | 2.67 | 3.33 |
+| Mouhamet Rassoul Diouf | Bologna | 6.00 | 2.11 | 3.89 |
+| Ismael Kamagate | Varese | 6.00 | 2.67 | 3.33 |
 
-### Reggiana rebounders
+Mike Tobey and Lajae Jones lead the league by a long shot, averaging ≈ 10.4 and ≈ 9.1 rebounds per game, respectively. Most notably, Tobey (the only LBA player averaging more than 10 rebounds per game) also leads the league in offensive rebounds per game (≈ 4.2), followed by Skylar Spencer with ≈ 3.1 (which is the 4th-best LBA rebounder, averaging ≈ 6.6 rebounds per game).
 
-Derek Ogbeide led Reggiana with 5.88 rebounds per game, 4.38 of them defensive. JT Thor ranked second at 4.00, ahead of Luca Severini at 3.78.
+As for Jones, he ranks first in terms of average defensive rebounds with ≈ 6.6, followed by Tobey with ≈ 6.2. Notably, Jones is also among the 10 best LBA scorers, ranking 5th.
 
-Rebounding profiles of Reggiana players ([`12_avg_reb_team_players.png`](plots_sc_reb_stocks/12_avg_reb_team_players.png)); Reggiana player rebounding ([`12_avg_reb_team.csv`](tables_sc_reb_stocks/12_avg_reb_team.csv)).
+## Pallacanestro Reggiana Players
+
+The barline plot ([`12_avg_reb_team_players.png`](plots_sc_reb_stocks/12_avg_reb_team_players.png)) and table below ([`12_avg_reb_team.csv`](tables_sc_reb_stocks/12_avg_reb_team.csv)) break down the rebounding profiles of Pallacanestro Reggiana players. Derek Ogbeide leads the players included in the analysis with ≈ 5.9 rebounds per game (the 12th best LBA rebounders), ahead of JT Thor and Luca Severini at 4 and ≈ 3.8, respectively.
 
 ![Rebounding profiles of Reggiana players](plots_sc_reb_stocks/12_avg_reb_team_players.png)
 
 | Player | AVG REB | AVG OREB | AVG DREB |
 | --- | ---: | ---: | ---: |
 | Derek Ogbeide | 5.88 | 1.50 | 4.38 |
-| JT Thor | 4 | 1.33 | 2.67 |
-| Luca Severini | 3.78 | 1.78 | 2 |
+| JT Thor | 4.00 | 1.33 | 2.67 |
+| Luca Severini | 3.78 | 1.78 | 2.00 |
 | Jaime Echenique | 3.75 | 0.88 | 2.88 |
-| Jaylen Barford | 3.67 | 1 | 2.67 |
+| Jaylen Barford | 3.67 | 1.00 | 2.67 |
 | Lorenzo Uglietti | 3.22 | 1.33 | 1.89 |
-| Speedy Smith | 3 | 0.20 | 2.80 |
+| Speedy Smith | 3.00 | 0.20 | 2.80 |
 | Rob Edwards | 2.75 | 0.88 | 1.88 |
 | Tomas Woldetensae | 2.20 | 0.80 | 1.40 |
 | Riccardo Visconti | 2.11 | 0.78 | 1.33 |
 
-## Steals and Blocks
+Ogbeide also leads the players included in the analysis in average defensive rebounds with ≈ 4.4, followed by Jaime Echenique (≈ 2.9) and Speedy Smith (2.8). Severini leads the players included in the analysis in average offensive rebounds with ≈ 1.8, followed by Ogbeide (1.5), Thor, and Lorenzo Uglietti (the latter two tied at ≈ 1.3).
 
-“Stocks” is the sum of steals and blocks. The team figures place this count alongside turnover ratio; a block need not produce a turnover, so stocks are not a count of possessions won.
+Please note that the contribution of Echenique (one of the team's two centers, along with Ogbeide) to the team's rebounding performance has likely been hampered by a recent injury, forcing him to play limited minutes over the last few games (and miss Round 8's game against Varese altogether).
 
-### Team stocks
 
-Reggiana averaged 10.89 stocks, including 7.89 steals and 3.00 blocks. That was more than the average of both the teams it had faced (8.59) and those still to face (9.15).
+# Results: Steals and Blocks
 
-Average team stocks composition ([`13_avg_stocks_lba.png`](plots_sc_reb_stocks/13_avg_stocks_lba.png)); Team stocks: Reggiana and opponent groups ([`13_avg_stocks_lba_focus.csv`](tables_sc_reb_stocks/13_avg_stocks_lba_focus.csv)).
+## Teams
+
+Pallacanestro Reggiana averages ≈ 10.9 stocks per game, above the per-game average of both the teams already faced (≈ 8.6) and those yet to face (≈ 9.2) ([`13_avg_stocks_lba_focus.csv`](tables_sc_reb_stocks/13_avg_stocks_lba_focus.csv)). League-wide, it averages the second-most stocks per game, trailing only Milano with ≈ 11.7 ([`13_avg_stocks_lba.png`](plots_sc_reb_stocks/13_avg_stocks_lba.png)).
 
 ![Average team stocks composition](plots_sc_reb_stocks/13_avg_stocks_lba.png)
 
 | Team | AVG STOCKS | AVG STL | AVG BLK | TO Ratio |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 10.89 | 7.89 | 3 | 17.59 |
+| Pallacanestro Reggiana | 10.89 | 7.89 | 3.00 | 17.59 |
 | Teams Faced | 8.59 | 6.12 | 2.47 | 17.28 |
 | Teams Yet To Face | 9.15 | 6.70 | 2.44 | 16.26 |
 
-### Opponent stocks
+Specifically, Pallacanestro Reggiana averages ≈ 7.9 steals (the second-most league-wide, trailing only Varese with 8) and 3 blocks per game (the 5th-most league-wide, tied with Cantù and trailing Trieste, Verona, Bologna, and Milano with ≈ 3.1, ≈ 3.3, ≈ 3.6, and ≈ 4.1, respectively).
 
-Opponents averaged 8.89 stocks against Reggiana, two fewer per game than Reggiana recorded. They also turned the ball over at a higher rate (19.57 versus 17.59).
+Besides Milano and Pallacanestro Reggiana, the only other LBA team averaging more than 10 stocks per game is Varese (≈ 10.6).
 
-Average stocks composition against each team ([`14_avg_stocks_lba_opp.png`](plots_sc_reb_stocks/14_avg_stocks_lba_opp.png)); Stocks against: Reggiana and opponent groups ([`14_avg_stocks_lba_opp_focus.csv`](tables_sc_reb_stocks/14_avg_stocks_lba_opp_focus.csv)).
+On the other side, Tortona averages the least steals and blocks combined league-wide (≈ 5.2, ≈ 2.3 less than Maxima Roma, the second-worst team with ≈ 7.6). Specifically, it averages ≈ 3.9 steals per game (the least league-wide), and ≈ 1.3 blocks per game (the second-least in the league, leading only Maxima Roma with ≈ 0.9).
+
+As for turnovers, Pallacanestro Reggiana records the 6th-highest average number of turnovers per game with ≈ 13.7 (along with the 7th-highest TO Ratio with ≈ 17.6). Trento records the most turnovers per game with ≈ 16.8 (along with the highest TO Ratio league-wide with ≈ 21.7, the only LBA team with TO Ratio > 20). To make up for its stocks-related struggles, Tortona records the lowest average number of turnovers per game with ≈ 10.3 (along with the lowest TO Ratio league-wide with 13.96, the only LBA team with TO Ratio < 14).
+
+## Opponents
+
+On average, Pallacanestro Reggiana concedes ≈ 8.9 stocks per game, above the per-game average of the teams yet to face (≈ 8.7) but below that of the teams already faced (≈ 9.1 ([`14_avg_stocks_lba_opp_focus.csv`](tables_sc_reb_stocks/14_avg_stocks_lba_opp_focus.csv)). The team is tied with Trieste for the 7th-lowest number of stocks conceded to the opponents league-wide ([`14_avg_stocks_lba_opp.png`](plots_sc_reb_stocks/14_avg_stocks_lba_opp.png)).
 
 ![Average stocks composition against each team](plots_sc_reb_stocks/14_avg_stocks_lba_opp.png)
 
 | Team | AVG STOCKS | AVG STL | AVG BLK | TO Ratio |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 8.89 | 6.89 | 2 | 19.57 |
+| Pallacanestro Reggiana | 8.89 | 6.89 | 2.00 | 19.57 |
 | Teams Faced | 9.14 | 6.58 | 2.56 | 16.49 |
 | Teams Yet To Face | 8.67 | 6.19 | 2.48 | 17.12 |
 
-### Reggiana game by game
+More in detail, Pallacanestro Reggiana concedes ≈ 6.9 steals (the 6th-most in the league) and 2 blocks per game (the third-least league-wide, tied with Maxima Roma and trailing only Bologna and Venezia with ≈ 1.7 and ≈ 1.6, respectively). Compared to opponents' averages, it concedes less steals and more blocks per game.
 
-Reggiana’s steals rose from four to six, eight, and finally 12 over rounds 6–9. Its 17 stocks against Trieste were its highest total, but it also committed 18 turnovers in that game.
+Additionally, Pallacanestro Reggiana forces ≈ 15.1 opponents' turnovers per game, the second-most league-wide (trailing only Varese with ≈ 16.3), resulting in an opponents' TO Ratio ≈ 19.6 (the third-highest league-wide, trailing only Napoli and Varese with ≈ 19.9 and 20.9, respectively; notably, Varese is the only LBA team forcing an opponents' TO Ratio > 20).
 
-Reggiana stocks by game ([`15_gbg_stocks_team.png`](plots_sc_reb_stocks/15_gbg_stocks_team.png)); Reggiana stocks and turnovers by game ([`15_gbg_stocks_team.csv`](tables_sc_reb_stocks/15_gbg_stocks_team.csv)).
+## Game-By-Game: Pallacanestro Reggiana
+
+The barline plot ([`15_gbg_stocks_team.png`](plots_sc_reb_stocks/15_gbg_stocks_team.png)) and table below ([`15_gbg_stocks_team.csv`](tables_sc_reb_stocks/15_gbg_stocks_team.csv)) break down the game-by-game stocks of Pallacanestro Reggiana over the games it played so far in the season.
 
 ![Reggiana stocks by game](plots_sc_reb_stocks/15_gbg_stocks_team.png)
 
@@ -328,11 +342,11 @@ Reggiana stocks by game ([`15_gbg_stocks_team.png`](plots_sc_reb_stocks/15_gbg_s
 | 8 - Varese | 9 | 7 | 8 | 4 | 1 | 8 | 16 | 3 | 20.68 | 3 |
 | 9 - Trieste | 17 | 1 | 12 | 1 | 5 | 1 | 18 | 2 | 22.09 | 2 |
 
-### Opponents game by game
+Pallacanestro Reggiana’s steals rose from four to six, eight, and finally 12 over Rounds 6 to 9. Its 12 steals and 5 blocks against Trieste both were the team's highest; however, it also committed 18 turnovers in that game (the team's second-highest, behind Round 1's 19 only). On the other side, on Round 3 (against Tortona), Pallacanestro Reggiana recorded just five turnovers, with a TO Ratio of just ≈ 6.5 (both season-lows). Furthermore, on Round 1 (against Trento), it managed to suffer no blocks (the only such instance so far).
 
-Trieste recorded 12 stocks against Reggiana, compared with five for Tortona. All nine of Trento’s stocks in the opening round were steals; it did not block a Reggiana shot.
+## Game-By-Game: Pallacanestro Reggiana Opponents
 
-Reggiana opponents’ stocks by game ([`16_gbg_stocks_team_opp.png`](plots_sc_reb_stocks/16_gbg_stocks_team_opp.png)); Reggiana opponents’ stocks and turnovers by game ([`16_gbg_stocks_opp.csv`](tables_sc_reb_stocks/16_gbg_stocks_opp.csv)).
+The barline plot ([`16_gbg_stocks_team_opp.png`](plots_sc_reb_stocks/16_gbg_stocks_team_opp.png)) and table below ([`16_gbg_stocks_opp.csv`](tables_sc_reb_stocks/16_gbg_stocks_opp.csv)) break down the game-by-game stocks of the teams Pallacanestro Reggiana faced over the games it played so far in the season.
 
 ![Reggiana opponents’ stocks by game](plots_sc_reb_stocks/16_gbg_stocks_team_opp.png)
 
@@ -348,46 +362,52 @@ Reggiana opponents’ stocks by game ([`16_gbg_stocks_team_opp.png`](plots_sc_re
 | 8 - Varese | 11 | 2 | 9 | 1 | 2 | 5 | 17 | 3 | 21.85 | 3 |
 | 9 - Trieste | 12 | 1 | 9 | 1 | 3 | 1 | 17 | 3 | 21.35 | 4 |
 
-### League stocks leaders
+Trieste recorded 12 stocks against Pallacanestro Reggiana, compared with five for Tortona (the most and least, respectively). Interestingly, all nine of Trento’s stocks in the opening round were steals, as it did not block a single shot.
 
-Lajae Jones led with 3.44 stocks per game, split almost evenly between steals (1.78) and blocks (1.67). JP Macura’s 2.44 stocks came mostly from steals (2.11). Ties at the ranking cutoff leave 12 players in the table.
+## LBA Leaders
 
-Stocks profiles of the league leaders ([`17_avg_stocks_lba_players_top10.png`](plots_sc_reb_stocks/17_avg_stocks_lba_players_top10.png)); League stocks leaders (ties included) ([`17_avg_stocks_lba_players_top10.csv`](tables_sc_reb_stocks/17_avg_stocks_lba_players_top10.csv)).
+The barline plot ([`17_avg_stocks_lba_players_top10.png`](plots_sc_reb_stocks/17_avg_stocks_lba_players_top10.png)) and table below ([`17_avg_stocks_lba_players_top10.csv`](tables_sc_reb_stocks/17_avg_stocks_lba_players_top10.csv)) break down the stocks profiles of the league’s ten best players for this statistic. Please note that ties at the ranking cutoff leave 12 players in the table.
 
 ![Stocks profiles of the league leaders](plots_sc_reb_stocks/17_avg_stocks_lba_players_top10.png)
 
 | Player | Team | AVG STOCKS | AVG STL | AVG BLK | AVG TOV |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Lajae Jones | Trieste | 3.44 | 1.78 | 1.67 | 1.22 |
-| Markel Brown | Napoli | 2.80 | 2 | 0.80 | 1.40 |
+| Markel Brown | Napoli | 2.80 | 2.00 | 0.80 | 1.40 |
 | JP Macura | Treviso | 2.44 | 2.11 | 0.33 | 1.33 |
 | RJ Melendez | Verona | 2.33 | 1.44 | 0.89 | 1.56 |
 | Kelly Olynyk | BC Roma | 2.17 | 1.67 | 0.50 | 2.33 |
-| JT Thor | Reggio Emilia | 1.89 | 0.89 | 1 | 2 |
+| JT Thor | Reggio Emilia | 1.89 | 0.89 | 1.00 | 2.00 |
 | Ze'Rik Onyema | Scafati | 1.89 | 0.78 | 1.11 | 1.22 |
-| Charlie Edward Moore | Scafati | 1.88 | 1.88 | 0 | 4.62 |
+| Charlie Edward Moore | Scafati | 1.88 | 1.88 | 0.00 | 4.62 |
 | Savion Flagg | Cantù | 1.78 | 1.67 | 0.11 | 2.78 |
-| John Brown | Maxima Roma | 1.78 | 1.67 | 0.11 | 1 |
-| Selom Mawugbe | Trento | 1.78 | 0.78 | 1 | 1.44 |
+| John Brown | Maxima Roma | 1.78 | 1.67 | 0.11 | 1.00 |
+| Selom Mawugbe | Trento | 1.78 | 0.78 | 1.00 | 1.44 |
 | Skylar Spencer | Udine | 1.78 | 0.67 | 1.11 | 1.33 |
 
-### Reggiana players
+Lajae Jones leads the league with ≈ 3.4 stocks per game, split almost evenly between steals (≈ 1.8, the 4th-most league-wide) and blocks (≈ 1.7, leading the league). This further confirms his impact on both ends of the court, as he ranks among the 10 best LBA players in both points and rebounds per game. On top of that, Jones records just ≈ 1.2 turnovers per game, the second-least among stocks leaders (tied with Ze'Rik Onyema) and trailing only John Brown with 1.
 
-JT Thor led the team with 1.89 stocks per game, including 1.00 block. Speedy Smith’s 1.40 stocks per game all came from steals.
+A similar impact is provided by JP Macura and Charlie Moore, both ranking among the 10 best LBA scorers and averaging ≈ 2.4 ≈ 1.9 stocks per game, respectively. Most notably, Macura leads the league in steals per game with ≈ 2.1, while Moore averages the most turnovers per game league-wide with ≈ 4.6. The latter also recorded no blocks so far in the season, the only such player among stocks leaders.
 
-Stocks profiles of Reggiana players ([`18_avg_stocks_team.png`](plots_sc_reb_stocks/18_avg_stocks_team.png)); Reggiana player stocks and turnovers ([`18_avg_stocks_team.csv`](tables_sc_reb_stocks/18_avg_stocks_team.csv)).
+Last, Ze'Rik Onyema (≈ 1.9 stocks per game, 6th league-wide and tied with JT Thor) and Skylar Spencer (≈ 1.8 stocks per game, 9th league-wide and tied with three other players) both rank among the 10 best LBA rebounders.
+
+## Pallacanestro Reggiana Players
+
+The barline plot ([`18_avg_stocks_team.png`](plots_sc_reb_stocks/18_avg_stocks_team.png)) and table below ([`18_avg_stocks_team.csv`](tables_sc_reb_stocks/18_avg_stocks_team.csv)) break down the stocks profiles of Pallacanestro Reggiana players. JT Thor leads the players included in the analysis with ≈ 1.9 stocks per game (the 6th-best LBA player in this statistical category, tied with Ze'Rik Onyema), including 1 block per game (6th league-wide and tied with other five players, among which there is his teammate Jaime Echenique).
 
 ![Stocks profiles of Reggiana players](plots_sc_reb_stocks/18_avg_stocks_team.png)
 
 | Player | AVG STOCKS | AVG STL | AVG BLK | AVG TOV |
 | --- | ---: | ---: | ---: | ---: |
-| JT Thor | 1.89 | 0.89 | 1 | 2 |
-| Speedy Smith | 1.40 | 1.40 | 0 | 0.80 |
+| JT Thor | 1.89 | 0.89 | 1.00 | 2.00 |
+| Speedy Smith | 1.40 | 1.40 | 0.00 | 0.80 |
 | Derek Ogbeide | 1.25 | 0.62 | 0.62 | 1.38 |
-| Jaime Echenique | 1.25 | 0.25 | 1 | 0.88 |
-| Luca Severini | 1.22 | 1 | 0.22 | 1 |
-| Riccardo Visconti | 1.11 | 1.11 | 0 | 0.56 |
+| Jaime Echenique | 1.25 | 0.25 | 1.00 | 0.88 |
+| Luca Severini | 1.22 | 1.00 | 0.22 | 1.00 |
+| Riccardo Visconti | 1.11 | 1.11 | 0.00 | 0.56 |
 | Jaylen Barford | 0.89 | 0.78 | 0.11 | 1.44 |
-| Lorenzo Uglietti | 0.89 | 0.89 | 0 | 2.11 |
+| Lorenzo Uglietti | 0.89 | 0.89 | 0.00 | 2.11 |
 | Tomas Woldetensae | 0.80 | 0.60 | 0.20 | 0.80 |
-| Rob Edwards | 0.50 | 0.50 | 0 | 2 |
+| Rob Edwards | 0.50 | 0.50 | 0.00 | 2.00 |
+
+Speedy Smith leads the team in average steals per game with 1.4 (however, it is worth noting he played just five out of nine possible games because of multiple injuries). Notably, he is one out of the four Pallacanestro Reggiana players who recorded no blocks so far in the season (along with Riccardo Visconti, Lorenzo Uglietti, and Rob Edwards), consistent with the point-/scoring-guard roles of these players.
