@@ -66,46 +66,7 @@ path_plot <- c(
   "path/to/r_for_basketball_analytics/06_patterns/plots_patterns/07_3_team_similarity_stats.png")
 
 
-# Introduction: Correlation ####################################################
-
-# Correlation is a linear relationship between two numerical variables.
-# Specifically, correlation analysis is based on concordance indices that are
-# positive when the highest (lowest) values of one variable are associated with
-# the highest (lowest) values of the other variable, and negative when, on the
-# contrary, the highest (lowest) values of one variable are associated with the
-# (lowest) highest values of the other variable.
-
-# The most widely used concordance index is Pearson's correlation coefficient,
-# which is designed to measure both intensity and direction of a linear
-# relationship between the two variables.
-# Given two (numeric) variables X and Y, the value of Pearson's correlation
-# coefficient (p) ranges from –1 to 1, with the extremes representing perfect
-# (negative and positive, respectively) correlation, and values near 0 denoting
-# absence of linear correlation (but not necessarily absence of any kind of
-# association).
-
-# It is worth mentioning that correlation analysis measures the degree of
-# association between numerical variables while preserving the information
-# available in them.
-# In contrast, statistical dependence or mean dependence methods degrade both
-# variables (in the case of statistical dependence) or one of them (in the case
-# of mean dependence) to fill the role of categorical variables.
-
-# When investigating correlation between more than two variables, one can
-# compute all Pearson's correlation coefficients between each pair of variables
-# and collect them in a correlation matrix.
-# This is a squared matrix whose dimension is given by the number of variables.
-# It is worth mentioning that a correlation matrix is symmetric, hence only the
-# upper (or lower) triangle is usually shown.
-
-
 # 1. ANALYZING PAIRWISE LINEAR CORRELATION AMONG VARIABLES #####################
-
-# Pairwise linear correlation analyzes all pairs of variables in a given set.
-# Specifically, the term "pairwise" indicates that, even if more than two
-# variables are jointly analyzed (...) the linear correlation coefficient
-# remains a measure of bivariate association, as it evaluates direction and
-# intensity of the linear relationship between all possible pairs of variables.
 
 
 # 1.1 PLAYER-LEVEL PER-GAME TRADITIONAL STATISTICS #############################
@@ -198,49 +159,6 @@ list_plot[[1]] <- corrpanels_game$corrplot +
 rm(corrmatrix_game, corrpanels_game, lba_ranking, pbox_lba_fd, pbox_lba_ranking)
 
 
-# 1.1.1 Interpretation Of The Correlation Matrix And Network ###################
-
-# The top panel provides a graphical description of the correlation matrix.
-# The lower triangle of the grid lists the values of the Pearson correlation
-# coefficients.
-# The upper triangle displays stylized ellipses to provide a rough idea of the
-# shape of the relationship corresponding to each coefficient.
-# A colored blue-red scale is used and displayed on the right, where blue and
-# red denote negative and positive correlation, respectively, with intensity
-# proportional to the correlation strength.
-# Additionally, since corranalysis() automatically performs a statistical test
-# on the null hypothesis (p = 0; with significance level 1 - a = 95%), all the
-# coefficients that turn out to be not significantly different from zero are
-# marked with a cross.
-# In other words, a cross means that the correlation coefficient between the two
-# corresponding variables cannot be considered statistically different from zero
-# (while others can).
-
-# The bottom panel shows the correlation network, where the pairs of variables
-# whose Pearson's correlation coefficient is significant are joined by a blue or
-# red edge (depending on whether the correlation is negative or positive,
-# respectively), with color intensity proportional to the absolute value of the
-# correlation coefficient.
-
-# As for per-game averages of the analyzed player-level statistics, there are
-# strong positive correlations between free throws made and personal fouls drawn
-# (FTM-FD, 0.87), offensive rebounds and blocks (OREB-BLK, 0.54), and assists
-# and turnovers (AST-TOV, 0.6).
-# Interestingly, there are also strong positive correlation between FTM and TOV
-# (0.54) and TOV and FD (0.61).
-# Additionally, there are moderately positive correlations between 2-pointers
-# made and offensive rebounds (P2M-OREB, 0.42), P2M and FD (0.47), FTM and AST
-# (0.46), offensive and defensive rebounds (OREB-DREB, 0.47), and DREB and BLK
-# (0.42).
-# Moderately negative correlations also exist between 3-pointers made and
-# offensive rebounds (P3M-OREB, –0.37), P3M and BLK (–0.26), OREB and AST (–0.4)
-# and AST and BLK (–0.35).
-# However, the correlation levels between these pairs of variables is below the
-# correlation threshold.
-# Last, steals do not exhibit any kind of linear correlation with the other
-# variables included in this analysis.
-
-
 # 1.2 SCATTER PLOT MATRIX OF PLAYER-LEVEL STATISTICS ###########################
 
 # When scatterplot() is given three or more variables as input, it produces a
@@ -252,27 +170,6 @@ list_plot[[2]] <- scatterplot(
   pbox_lba_per_game, data.var = 1:10, z.var = "Playoff",
   title = "Scatter Plot Matrix Of Selected Player-Level Statistics (Per-Game Averages)",
   diag = list(continuous = "blankDiag"))
-
-
-# 1.2.1 Interpretation Of The Scatter Plot Matrix ##############################
-
-# In the resulting scatter plot matrix, the scatter plots are displayed in place
-# of the stylized ellipses.
-# In the scatter plots, each point is a player, color-coded based on whether his
-# team qualified for the playoffs or not.
-# Additionally, a categorical grouping variable can be added in order to analyze
-# within-group correlations (in this case, players are discriminated based on
-# whether their respective team qualified for the playoffs or not).
-# Last, no significance analysis is performed.
-
-# The last two rows and the last column display univariate analysis of the game
-# variables: histograms (separately for the two variables) and boxplots
-
-# It is worth noting that when there is a positive correlation between a pair of
-# variables, this is almost always higher for players whose team qualified for
-# the playoffs, and vice versa for negative correlation.
-# It seems that players in the best performing teams tend to strengthen the
-# positive synergies between their game variables.
 
 
 # 1.3 TEAM-LEVEL PER-GAME STATISTICS ###########################################
@@ -333,25 +230,6 @@ corrpanels_game <- plot(corrmatrix_game, horizontal = FALSE)
 list_plot[[3]] <- corrpanels_game$corrplot +
   labs(title = "Correlation Matrix Of Selected Team-Level Statistics (Per-Game Averages)")
 
-# Instead of listing every single pair of variables showing strong linear
-# correlation between each other, I think it is more appropriate to highlight
-# the most "interesting" ones.
-# Strong positive correlations exist between P3M and AST (0.72), P3M and PACE
-# (0.62), FTM and NRtg (0.61), AST and ORtg (0.82), AST and NRtg (0.74), and AST
-# and eFG% Off (0.89).
-# Strong negative correlations exist between P2M and TO Ratio Off (–0.59), FTM
-# and TO Ratio Off (–0.52), FTM and REB% Def (–0.61), TOV and ORtg (–0.63), and
-# FT Rate Off and REB% Def (–0.54).
-# Blocks do not exhibit any kind of strong linear correlation with the analyzed
-# variables.
-
-# Among the pairs of variables exhibiting strong linear correlation between each
-# other at player-level, FTM and FD (0.8) and FTM and TOV (–0.5) do at
-# team-level as well.
-# On the other hand, OREB and BLK, AST and TOV, and TOV and FD don't.
-# Strangely, the linear correlation between FTM and TOV is positive at
-# player-level, but negative at team-level.
-
 # Optional cleanup
 rm(cor_mtx_trunc_game, corrmatrix_game, corrpanels_game, lba_FF, tbox_lba_fd,
    tbox_lba_ff)
@@ -359,26 +237,8 @@ rm(cor_mtx_trunc_game, corrmatrix_game, corrpanels_game, lba_FF, tbox_lba_fd,
 
 # 2. VISUALIZING SIMILARITIES ACROSS INDIVIDUALS ###############################
 
-# To visualize similarities across individuals, multivariate data analysis
-# methods are used.
-# Among them, Multidimensional Scaling (MDS) is a nonlinear dimensionality
-# reduction method that plots a map visualizing the level of similarity of
-# individual cases of a dataset.
-# In MDS, the starting point is a dissimilarity matrix (∆); dissimilarities are
-# distance-like quantities that can be obtained in several ways.
-# When a distance metric is used, ∆ is a distance matrix and is usually denoted
-# by D^p.
-# The MDS algorithm aims to display each case in a q-dimensional space (q << p)
-# such that the distance matrix D^q of the obtained configuration fits as
-# closely as possible the dissimilarity matrix ∆ or the distance matrix D^p.
 
 # 2.1 PLAYER-LEVEL PER-GAME TRADITIONAL STATISTICS #############################
-
-# BasketballAnalyzeR::MDSmap() is based on Kruskal's nonmetric approach, which
-# is one of the many approaches proposed for MDS.
-# This approach requires to minimize the so-called stress index S, a measure of
-# how good is the match between the resulting matrix D^q and the input matrix ∆.
-# The stress index should ideally be lower than 20%.
 
 # Consider players who played at least 120 minutes during the 2026/2027 LBA
 # regular season, and investigate the similarity in their achievements in a set
@@ -398,15 +258,6 @@ list_plot[[4]] <- plot(
   title =
     "Similarity Of LBA Players Based On Selected Statistics (Per-Game Averages)",
   labels = pbox_lba_per_game$Player, subset = player_sel, col.subset="#000080")
-
-# In the resulting scatter plot, players are displayed according to their
-# similarity in the selected variables.
-# Players close to each other have similar achievements, while those being at a
-# higher distance show more peculiar characteristics.
-# The latter are generally among the best players in one or more of the analyzed
-# variables (e.g., Mike Tobey is the best rebounder league-wide; Lajae Jones is
-# among the 10 best LBA players in terms of average points, rebounds, and
-# assists per game; Colbey Ross and Charlie Moore are among the best assistmen).
 
 # Define a character vector storing the names of the variables to be visualized
 # via MDS plots
@@ -434,19 +285,6 @@ list_plot[[7]] <- plot_grid(plotlist = list_plot_mds_player[c(4, 5)], nrow = 2)
 # Optional cleanup
 rm(list_plot_mds_player, pbox_lba_mds, pbox_lba_per_game, player_sel,
    sel_var_player, sel_var_player_titles)
-
-
-# 2.1.1 Interpretation Of The Color-Coded Scatter Plots ########################
-
-# Generally speaking, the value of the analyzed variables tends to increase when
-# moving from right to left (apart from blocks and rebounds, which do not show
-# such a trend) and from bottom to top (apart from 3-pointers made and [to some
-# extent] assists).
-# Consequently, players positioned in the left quadrant of the map are quite
-# quite good on all these achievements but blocks and rebounds (best-performing
-# players in the latter statistics are located in the top-right quadrant).
-# In contrast, the bottom-right quadrant generally denotes low performance in
-# the analyzed variables.
 
 
 # 2.2 TEAM-LEVEL PER-GAME STATISTICS ###########################################
