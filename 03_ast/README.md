@@ -26,7 +26,7 @@ The analysis requires the [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv),
 
 Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
 
-> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, and the selected-team colour mapping.
+> ⚠️ If you switch the focus team, update `team_analyzed` and `team_analyzed_title`.
 
 
 # Results
