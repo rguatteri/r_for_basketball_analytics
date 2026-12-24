@@ -36,12 +36,12 @@ list_tables <- list()
 
 # Output: tables (replace these paths with real ones)
 path_tables <- c(
-  "path/to/r_for_basketball_analytics/00_data/tbox_lba_full.csv",
-  "path/to/r_for_basketball_analytics/00_data/tbox_lba.csv",
-  "path/to/r_for_basketball_analytics/00_data/obox_lba_full.csv",
-  "path/to/r_for_basketball_analytics/00_data/obox_lba.csv",
-  "path/to/r_for_basketball_analytics/00_data/pbox_lba_full.csv",
-  "path/to/r_for_basketball_analytics/00_data/pbox_lba.csv")
+  "path/to/r_for_basketball_analytics/00_data/tables_data/tbox_lba_full.csv",
+  "path/to/r_for_basketball_analytics/00_data/tables_data/tbox_lba.csv",
+  "path/to/r_for_basketball_analytics/00_data/tables_data/obox_lba_full.csv",
+  "path/to/r_for_basketball_analytics/00_data/tables_data/obox_lba.csv",
+  "path/to/r_for_basketball_analytics/00_data/tables_data/pbox_lba_full.csv",
+  "path/to/r_for_basketball_analytics/00_data/tables_data/pbox_lba.csv")
 
 
 # 1. CREATE THE TBOX-LIKE DATA FRAME ###########################################
