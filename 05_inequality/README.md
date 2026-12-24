@@ -16,13 +16,13 @@ This analysis uses `BasketballAnalyzeR::inequality()` to measure how concentrate
 
 ## Dependencies and Input Data
 
-[`05_inequality.R`](05_inequality.R) requires `BasketballAnalyzeR`, `dplyr`, `cowplot`, `ggnetwork`, and `ggplotify`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
+The `05_inequality.R` script requires `BasketballAnalyzeR`, `dplyr`, `cowplot`, `ggnetwork`, and `ggplotify`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), and [`pbox_lba.csv`](../00_data/pbox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), [`pbox_lba.csv`](../00_data/tables_data/pbox_lba.csv), and [`tbox_lba_full.csv`](../00_data/tables_data/tbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
-- **Compare Like-Sized Groups Within Each Statistic:** take the eight highest contributors on each team for points and rebounds, and the five highest for assists; read the Lorenz curves from the lowest to the highest contributor among the selected players; compare Pallacanestro Reggiana with its opponent groups.
+- **Compare Like-Sized Groups Within Each Statistic:** take the eight highest contributors on each team for points and rebounds, and the five highest for assists; read the Lorenz curves from the lowest to the highest contributor among the selected players; compare Pallacanestro Reggiana with its opponent groups and the league-wide average.
 - **Compare Team Totals and Efficiency:** plot each Gini index against the corresponding team total: in the scoring, rebounding, and assist plots, colour team labels by Offensive Effective Field Goal Percentage (eFG% Off), Offensive Rebounding Percentage (REB% Off), and Offensive Turnovers per Possession (TO Ratio Off), respectively.
 - **Inspect the Extremes:** upon ranking teams by Gini index, show cumulative player contributions for the lowest- and highest-inequality teams in each category.
 
@@ -30,7 +30,7 @@ The analysis requires [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`obox_lba.csv`
 
 Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
 
-> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, the `teams_faced` vector, and the selected-team colour mapping. Please note that in the `teams_faced` vector, teams must be listed based on the order they were faced by the analyzed team according to the official LBA schedule.
+> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, and the selected-team colour mapping.
 
 # Results
 
