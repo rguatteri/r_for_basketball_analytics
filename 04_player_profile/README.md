@@ -1,6 +1,6 @@
 # Player Profiles
 
-This analysis uses `BasketballAnalyzeR::radialprofile()` to compare the profiles of league-wide statistical leaders and Pallacanestro Reggiana players. The plots use ten per-game measures spanning shooting (2-pointers, 3-pointers, and free throws made), rebounding (offensive and defensive rebounds), playmaking (assists), defence (turnovers, steals, and blocks), and fouls drawn.
+This analysis uses `BasketballAnalyzeR::radialprofile()` to compare the profiles of league-wide statistical leaders and Pallacanestro Reggiana players. The plots use ten per-40-minute measures spanning shooting (2-pointers, 3-pointers, and free throws made), rebounding (offensive and defensive rebounds), playmaking (assists), defence (turnovers, steals, and blocks), and fouls drawn.
 
 > ⚠️ Although radial plots enable a quick comparison of different profiles, they must be interpreted carefully. Most notably, all axes have the same scale, which ranges from the absolute minimum to the absolute maximum of all variables analyzed (the midpoint between them is marked with a dashed blue line). Consequently, one should select variables having about the same scale, otherwise some of them would be shrinked on axes set with a scale that is too wide for them. Furthermore, it is advisable to preliminarily standardize variables (i.e., manipulate so as to have mean = 0 and standard deviation = 1) by setting `std = TRUE` inside the `radialprofile()` call (on the other side, standardization should be avoided when analyzing less than 5-6 players).
 
@@ -14,14 +14,14 @@ This analysis uses `BasketballAnalyzeR::radialprofile()` to compare the profiles
 
 ## Dependencies and Input Data
 
-[`04_player_profile.R`](04_player_profile.R) requires `BasketballAnalyzeR`, `dplyr`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
+The `04_player_profile.R` script requires `BasketballAnalyzeR`, `dplyr`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires [`pbox_lba.csv`](../00_data/pbox_lba.csv) and [`pbox_lba_full.csv`](../00_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires [`pbox_lba.csv`](../00_data/tables_data/pbox_lba.csv) and [`pbox_lba_full.csv`](../00_data/tables_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
-- **Prepare Player Inputs:** aggregate personal fouls drawn from the player-game data, match the result to the player summary, and keep players with at least five appearances.
-- **Select Comparison Groups:** rank players separately by average points, rebounds, assists, and stocks per game, then retain the 10-highest ranked players for each variable (including ties).
+- **Prepare Player Inputs:** aggregate personal fouls drawn from the player-game data, match the result to the player summary, and keep players with at least 150 minutes played.
+- **Select Comparison Groups:** rank players separately by average points, rebounds, assists, and stocks per 40 minutes, then retain the 10-highest ranked players for each variable (including ties).
 - **Compare profiles:** produce players' profiles based on selected game variables; set `std = TRUE` inside the `radialprofile()` call so that each measure is centred and scaled within the comparison group.
 - **Focus on Pallacanestro Reggiana:** produce a separate panel for eligible Pallacanestro Reggiana players.
 
