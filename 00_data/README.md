@@ -1,24 +1,22 @@
 # Data Preparation and Input Datasets
 
-This folder contains six analysis-ready CSVs that follow `BasketballAnalyzeR`’s `Tbox`, `Obox`, and `Pbox` conventions. These data sets were constructed via the [`00_data_preparation.R`](00_data_preparation/00_data_preparation.R) preparation script, starting from the box scores of all games played over the first nine rounds of the 2026/2027 regular season of the Lega Basket Serie A (LBA) championship.
+The [`tables_data`](tables_data/) folder contains six analysis-ready CSVs that follow `BasketballAnalyzeR`’s `Tbox`, `Obox`, and `Pbox` conventions. These data sets were constructed via the `00_data.R` script, starting from the box scores of all games played over the first 12 rounds of the 2026/2027 regular season of the Lega Basket Serie A (LBA) championship.
 
-> ⚠️ [`00_data_preparation.R`](00_data_preparation/00_data_preparation.R) is designed for LBA box score CSVs imported to Excel using the acquisition procedure described under the "Input Data and Workflow" section below. It is not a general-purpose parser for arbitrary basketball box scores.
+> ⚠️ `00_data.R` is designed for LBA box score CSVs imported to Excel using the acquisition procedure described under the "Input Data and Workflow" section below. It is not a general-purpose parser for arbitrary basketball box scores.
 
-> ⚠️ The data preparation script is provided for documentation purposes mainly: the analysis scripts can use the six prepared CSVs without rerunning [`00_data_preparation.R`](00_data_preparation/00_data_preparation.R). In those scripts, replace each `read.csv()` placeholder with the real local path to its CSV.
+> ⚠️ The data preparation script is provided for documentation purposes mainly: the analysis scripts can use the six prepared CSVs without rerunning `00_data.R`. In those scripts, replace each `read.csv()` placeholder with the real local path to its CSV.
 
 ## Contents
 
 | File/Group | Purpose |
 |---|---|
-| [`00_data_preparation.R`](00_data_preparation/00_data_preparation.R) | Cleans raw box scores and creates the six data frames |
-| `tbox_lba.csv`, `obox_lba.csv`, `pbox_lba.csv` | Team, opponent, and player totals across the nine rounds |
-| `tbox_lba_full.csv`, `obox_lba_full.csv`, `pbox_lba_full.csv` | Team-game, paired team-game, and player-game records |
+| [`00_data.R`](00_data.R) | Cleans raw box scores and creates the six data frames |
+| [`tbox_lba.csv`](tables_data/tbox_lba.csv), [`obox_lba.csv`](tables_data/obox_lba.csv), [`pbox_lba.csv`](tables_data/pbox_lba.csv) | Team, opponent, and player totals across the 12 rounds |
+| [`tbox_lba_full.csv`](tables_data/tbox_lba_full.csv), [`obox_lba_full.csv`](tables_data/obox_lba_full.csv), [`pbox_lba_full.csv`](tables_data/pbox_lba_full.csv) | Team-game, paired team-game, and player-game records |
 
 ## Dependencies and Usage
 
-[`00_data_preparation.R`](00_data_preparation/00_data_preparation.R) requires `dplyr` and `stringr`. To rebuild the data, supply your own box score CSVs (imported to Excel using the acquisition procedure described under the "Input Data and Workflow" section below) and pass their local directory to `list.files(path = ...)`; the raw box-score folder is not distributed here.
-
-> ⚠️ The script creates six R objects but does not write them to disk, so export each object separately with `write.csv(..., row.names = FALSE)` if you rebuild the CSVs.
+The `00_data.R` script requires `dplyr` and `stringr`. To rebuild the data, supply your own box score CSVs (imported to Excel using the acquisition procedure described under the "Input Data and Workflow" section below) and pass their local directory to `list.files(path = ...)`; the raw box-score folder is not distributed here.
 
 ## Input Data and Workflow
 
@@ -38,7 +36,7 @@ Each imported box score CSV is supposed to be named using the `RO_G_YYYYMMDD_SID
 1. `RO` is the two-digit Round number (e.g., `01`, `02`, `03`, etc.);
 2. `G` indicates the game number within a given round, based on the official LBA calendar; for instance, the first scheduled game of Round 1 is indicated as `01_1`, the second scheduled game of the same round is indicated as `01_2`, and so on; please note that `G` is an identifier assigned within the round and shared by both teams’ files;
 3. `YYYYMMDD` indicates the game date in year-month-day format, without separators (e.g., Septmeber 26, 2026 becomes `20260926`);
-4. `SIDE` indicates the team side i.e., whether the team is playing at home (`home`) or away (`away`);
+4. `SIDE` indicates the team side i.e., whether the team is playing at home (`Home`) or away (`Away`);
 5. `TEAM` is a consistent, lowercase team label, without underscores (the latter are used to separate the five file name components).
 
 ### Storing the Imported Box Score CSVs
@@ -109,7 +107,7 @@ Briefly, this function drops the first two category-label rows, renames columns 
 
 ## Creating the Data Sets
 
-To create team-, opponent-, and player-level tables, different approaches are used in [`00_data_preparation.R`](00_data_preparation/00_data_preparation.R). Briefly, the preparation of team- and opponent-level tables encompasses the following steps for each box score:
+To create team-, opponent-, and player-level tables, different approaches are used in `00_data.R`. Briefly, the preparation of team- and opponent-level tables encompasses the following steps for each box score:
 1. Read and clean the file via `box_score_cleanup()`;
 2. Extract the `TOTALI` row;
 3. Split the file name into its components;
@@ -134,7 +132,7 @@ The six tables below define every column in the corresponding CSV, in file order
 
 ### `tbox_lba.csv`: Team Totals
 
-One row per team (16 rows). The counting statistics are totals across Rounds 1–9.
+One row per team (16 rows). The counting statistics are totals across Rounds 1–12.
 
 | Column | Description |
 |---|---|
@@ -194,7 +192,7 @@ One row per focal team (16 rows). Counts and shooting percentages describe its o
 
 ### `pbox_lba.csv`: Player Totals by Club
 
-One row per `Team`–`Player` combination (244 rows). If a player appears for two clubs, their contributions are kept separate. `GP` counts games with positive recorded minutes. Zero-attempt shooting percentages are set to zero.
+One row per `Team`–`Player` combination. If a player appears for two clubs, their contributions are kept separate. `GP` counts games with positive recorded minutes. Zero-attempt shooting percentages are set to zero.
 
 | Column | Description |
 |---|---|
@@ -223,16 +221,16 @@ One row per `Team`–`Player` combination (244 rows). If a player appears for tw
 
 ### `tbox_lba_full.csv`: Team-Game Box Scores
 
-One row per team per fixture (144 rows). Each fixture contributes two `TOTALI` rows, and `Round` plus `Game` identifies the fixture.
+One row per team per fixture. Each fixture contributes two `TOTALI` rows, and `Round` plus `Game` identifies the fixture.
 
 | Column | Description | Original LBA label |
 |---|---|---|
-| `Round` | Two-digit regular-season round identifier (`01`–`09` in the CSV) | (derived) |
+| `Round` | Two-digit regular-season round identifier (`01`–`12` in the CSV) | (derived) |
 | `Game` | Scheduled fixture identifier within the round, shared by its two teams | (derived) |
 | `Date` | Game date in `YYYY-MM-DD` format | (derived) |
 | `Side` | Home or away side for the team in this row (`Home` or `Away`) | (derived) |
 | `Team` | Standardised name of the team in this row | (derived) |
-| `PTS` | Points scored. | `Pun` |
+| `PTS` | Points scored | `Pun` |
 | `OppPTS` | Points scored by the opposing team in the fixture | (derived) |
 | `Margin` | Focal team’s points scored minus points allowed, computed as `PTS − OppPTS` | (derived) |
 | `Outcome` | Focal team’s result (`W` for win or `L` for loss) | (derived) |
@@ -264,11 +262,11 @@ One row per team per fixture (144 rows). Each fixture contributes two `TOTALI` r
 
 ### `obox_lba_full.csv`: Paired Team-Game Box Scores
 
-One row per focal team per fixture (144 rows). Unprefixed stats describe the team in `Team`; `Opp` columns describe its opponent from the other row in the same fixture.
+One row per focal team per fixture. Unprefixed stats describe the team in `Team`; `Opp` columns describe its opponent from the other row in the same fixture.
 
 | Column | Description | Original LBA label |
 |---|---|---|
-| `Round` | Two-digit regular-season round identifier (`01`–`09` in the CSV) | (derived) |
+| `Round` | Two-digit regular-season round identifier (`01`–`12` in the CSV) | (derived) |
 | `Game` | Scheduled fixture identifier within the round, shared by its two teams | (derived) |
 | `Date` | Game date in `YYYY-MM-DD` format | (derived) |
 | `Side` | Home or away side for the team in this row (`Home` or `Away`) | (derived) |
@@ -323,13 +321,13 @@ One row per focal team per fixture (144 rows). Unprefixed stats describe the tea
 
 ### `pbox_lba_full.csv`: Player-Game Box Scores
 
-One row per listed player per team per fixture (1,697 rows). Zero-minute player entries are retained, but the `Squadra` and `TOTALI` rows are excluded.
+One row per listed player per team per fixture. Zero-minute player entries are retained, but the `Squadra` and `TOTALI` rows are excluded.
 
 | Column | Description | Original LBA label |
 |---|---|---|
 | `Player` | Cleaned player name, with jersey-number prefixes and trailing foul markers removed | `Giocatore` |
 | `Team` | Standardised name of the team in this row | (derived) |
-| `Round` | Two-digit regular-season round identifier (`01`–`09` in the CSV) | (derived) |
+| `Round` | Two-digit regular-season round identifier (`01`–`12` in the CSV) | (derived) |
 | `Game` | Scheduled fixture identifier within the round, shared by its two teams | (derived) |
 | `Date` | Game date in `YYYY-MM-DD` format | (derived) |
 | `Side` | Home or away side for the team in this row (`Home` or `Away`) | (derived) |
