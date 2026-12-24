@@ -14,7 +14,7 @@ This analysis uses `BasketballAnalyzeR::fourfactors()` to compare pace, ratings,
 
 The `01_pace_rtgs_ff.R` requires `BasketballAnalyzeR`, `dplyr`, `gridExtra`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires the [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv) and [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires the [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), and [`tbox_lba_full.csv`](../00_data/tables_data/tbox_lba_full.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
