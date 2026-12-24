@@ -24,22 +24,22 @@ barline(data = pbox_reggio, id = "Player", bars = c("P2p", "P3p", "FTp"),
 
 ## Dependencies and Input Data
 
-[`02_sc_reb_stocks.R`](02_sc_reb_stocks.R) requires `BasketballAnalyzeR`, `dplyr`, and `gridExtra`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
+The `02_sc_reb_stocks.R` script requires `BasketballAnalyzeR`, `dplyr`, and `gridExtra`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires the [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`obox_lba_full.csv`](../00_data/obox_lba_full.csv), and [`pbox_lba.csv`](../00_data/pbox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires the [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`tbox_lba_full.csv`](../00_data/tables_data/tbox_lba_full.csv), [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), [`obox_lba_full.csv`](../00_data/tables_data/obox_lba_full.csv), and [`pbox_lba.csv`](../00_data/tables_data/pbox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
 - **Scoring Composition:** break down points scored into points from two-pointers (2 × makes), three-pointers (3 × makes), and free throws to investigate which is the main point source of a given team and/or player.; the scoring composition is read alongside Offensive Effective Field Goal Percentage (eFG% Off), which accounts for three-pointers being worth more than two-pointers.
 - **Rebounding Composition:** split total rebounds into offensive and defensive rebounds; the rebounding composition is read alongside Offensive Rebounding Percentage (REB% Off), which puts offensive rebounds in the context of available opportunities.
 - **STOCKS Composition:** steals and blocks are combined as stocks; their composition is read alongside Offensive Turnovers per Possession (TO Ratio Off) for team and opponent comparisons, and turnovers per game for player comparisons.
-- **Focus on Pallacanestro Reggiana:** compare Reggio Emilia with the mean of each opponent group; in the focus plots, red identifies Pallacanestro Reggiana, black marks teams already faced, and grey marks teams yet to face.
+- **Focus on Pallacanestro Reggiana:** compare Reggio Emilia with the mean of each opponent group and the league-wide average; in the focus plots, red identifies Pallacanestro Reggiana, black marks teams already faced, and grey marks teams yet to face.
 
 ## How to Run the Analysis
 
 Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
 
-> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, the `teams_faced` vector, and the selected-team colour mapping. Please note that in the `teams_faced` vector, teams must be listed based on the order they were faced by the analyzed team according to the official LBA schedule. 
+> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, and the selected-team colour mapping.
 
 
 # Results: Scoring Composition
