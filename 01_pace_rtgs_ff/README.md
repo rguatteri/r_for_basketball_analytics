@@ -1,40 +1,40 @@
 # Pace, Ratings, and Four Factors
 
-This analysis uses `BasketballAnalyzeR::fourfactors()` to compare pace, ratings, and the Four Factors across the 16 LBA teams. It then compares Pallacanestro Reggiana with the average profiles of the teams it already faced and those yet to face.
+This analysis uses `BasketballAnalyzeR::fourfactors()` to compare pace, ratings, and the Four Factors across the 16 LBA teams. It then compares Pallacanestro Reggiana with the average profiles of the teams it already faced and those yet to face, as well as the league-wide averages.
 
 ## Contents
 
 | File/Directory | Purpose |
 |---|---|
 | [`01_pace_rtgs_ff.R`](01_pace_rtgs_ff.R) | R script containing the complete analysis |
-| [`plots_pace_rtgs_ff/`](plots_pace_rtgs_ff/) | 10 result PNG figures |
+| [`plots_pace_rtgs_ff/`](plots_pace_rtgs_ff/) | 9 result PNG figures |
 | [`tables_pace_rtgs_ff/`](tables_pace_rtgs_ff/) | 8 CSV result tables |
 
 ## Dependencies and Input Data
 
-[`01_pace_rtgs_ff.R`](01_pace_rtgs_ff.R) requires `BasketballAnalyzeR`, `dplyr`, `gridExtra`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
+The `01_pace_rtgs_ff.R` requires `BasketballAnalyzeR`, `dplyr`, `gridExtra`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires the [`tbox_lba.csv`](../00_data/tbox_lba.csv) and [`obox_lba.csv`](../00_data/obox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires the [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv) and [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
 - **Pace and Ratings:** estimate Possessions played by each team, and rank LBA teams based on Offensive and Defensive Pace (i.e., possessions per minute); compare Offensive Rating (ORtg, points scored per 100 possessions), Defensive Rating (DRtg, points allowed per 100 possessions), and Net rating (NRtg = ORtg − DRtg).
 - **Four Factors:** rank LBA teams based on Effective Field Goal Percentage (eFG%), Turnover per possession (TO Ratio), Rebounding percentages (REB%), and Free Throw Rate (FT Rate) on both offensive and defensive sides; Four Factors bar charts show how far each team is from the league average for that factor; Four Factors (as well as pace and ratings) are computed according to Kubatko et al., 2007 (*A starting point for analyzing basketball statistics*).
-- **Focus on Pallacanestro Reggiana:** compare Reggio Emilia with the mean of each opponent group; in the focus plots, red identifies Pallacanestro Reggiana, black marks teams already faced, and grey marks teams yet to face.
+- **Focus on Pallacanestro Reggiana:** compare Reggio Emilia with the mean of each opponent group and the league-wide average; in the focus plots, red identifies Pallacanestro Reggiana, black marks teams already faced, and grey marks teams yet to face.
 
 ## How to Run the Analysis
 
 Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
 
-> ⚠️ The team and opponent summaries use the same team order. If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, the `teams_faced` vector, and the selected-team colour mapping. Please note that in the `teams_faced` vector, teams must be listed based on the order they were faced by the analyzed team according to the official LBA schedule.
+> ⚠️ The team and opponent summaries use the same team order. If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, and the selected-team colour mapping.
 
 # Results
 
 ## Pace
 
-The results of the Pace analysis are visualized in the scatter plot ([`04_pace.png`](plots_pace_rtgs_ff/04_pace.png)) and summarized in the table below ([`01_lba_pace.csv`](tables_pace_rtgs_ff/01_lba_pace.csv)). Teams were ranked based on decreasing `PACE Off` and increasing `PACE Def` values, respectively.
+The results of the Pace analysis are visualized in the scatter plot ([`01_pace.png`](plots_pace_rtgs_ff/01_pace.png)) and summarized in the table below ([`01_lba_pace.csv`](tables_pace_rtgs_ff/01_lba_pace.csv)). Teams were ranked based on decreasing `PACE Off` and increasing `PACE Def` values, respectively.
 
-![Offensive versus Defensive Pace](plots_pace_rtgs_ff/04_pace.png)
+![Offensive Vs. Defensive Pace](plots_pace_rtgs_ff/01_pace.png)
 
 | Team | PACE Off | PACE Off Ranking | PACE Def | PACE Def Ranking |
 | --- | ---: | ---: | ---: | ---: |
@@ -72,11 +72,11 @@ Last, Pallacanestro Reggiana ranks 3rd on PACE Off (≈ 1.94) and 10th on PACE D
 
 ## Offensive, Defensive, and Net Ratings
 
-The results of the Ratings analysis are visualized in the scatter plots ([`05_rtgs.png`](plots_pace_rtgs_ff/05_rtgs.png), [`06_nrtg.png`](plots_pace_rtgs_ff/06_nrtg.png)) and summarized in the table below ([`02_lba_rtgs.csv`](tables_pace_rtgs_ff/02_lba_rtgs.csv)). Teams were ranked based on decreasing values of Offensive Rating (`ORtg`) and Net Rating (`NRtg`), and increasing values of Defensive Rating (`DRtg`).
+The results of the Ratings analysis are visualized in the scatter plots ([`02_rtgs.png`](plots_pace_rtgs_ff/02_rtgs.png), [`03_nrtg.png`](plots_pace_rtgs_ff/03_nrtg.png)) and summarized in the table below ([`02_lba_rtgs.csv`](tables_pace_rtgs_ff/02_lba_rtgs.csv)). Teams were ranked based on decreasing values of Offensive Rating (`ORtg`) and Net Rating (`NRtg`), and increasing values of Defensive Rating (`DRtg`).
 
-![Offensive versus defensive rating](plots_pace_rtgs_ff/05_rtgs.png)
+![Offensive versus defensive rating](plots_pace_rtgs_ff/02_rtgs.png)
 
-![Net rating by team](plots_pace_rtgs_ff/06_nrtg.png)
+![Net rating by team](plots_pace_rtgs_ff/03_nrtg.png)
 
 | Team | ORtg | ORtg Ranking | DRtg | DRtg Ranking | NRtg | NRtg Ranking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -124,9 +124,9 @@ Last but not least, Pallacanestro Reggiana ranks 13th in both Offensive Rating (
 
 ## Offensive Four Factors
 
-The results of the Offensive Four Factors analysis are visualized in the bar charts ([`02_off.png`](plots_pace_rtgs_ff/02_off.png)) and summarized in the table below ([`03_lba_off.csv`](tables_pace_rtgs_ff/03_lba_off.csv)). Teams were ranked based on decreasing values of Effective Field Goal Percentage (`eFG% Off`), Rebounding Percentage (`REB% Off`), and Free Throw Rate (`FT Rate Off`), and increasing values of Turnovers per Possession (`TO Ratio Off`).
+The results of the Offensive Four Factors analysis are visualized in the bar charts ([`08_off.png`](plots_pace_rtgs_ff/08_off.png)) and summarized in the table below ([`03_lba_off.csv`](tables_pace_rtgs_ff/03_lba_off.csv)). Teams were ranked based on decreasing values of Effective Field Goal Percentage (`eFG% Off`), Rebounding Percentage (`REB% Off`), and Free Throw Rate (`FT Rate Off`), and increasing values of Turnovers per Possession (`TO Ratio Off`).
 
-![Offensive Four Factors: league-wide and Reggiana focus](plots_pace_rtgs_ff/02_off.png)
+![Offensive Four Factors: league-wide and Reggiana focus](plots_pace_rtgs_ff/08_off.png)
 
 | Team | eFG% Off | eFG% Off Ranking | eFG% Off Diff | TO Ratio Off | TO Ratio Off Ranking | TO Ratio Off Diff | REB% Off | REB% Off Ranking | REB% Off Diff | FT Rate Off | FT Rate Off Ranking | FT Rate Off Diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -172,9 +172,9 @@ Generally speaking, all Pallacanestro Reggiana Offensive Four Factor values are 
 
 ## Defensive Four Factors
 
-The results of the Defensive Four Factors analysis are visualized in the bar charts ([`03_dff.png`](plots_pace_rtgs_ff/03_dff.png)) and summarized in the table below ([`04_lba_dff.csv`](tables_pace_rtgs_ff/04_lba_dff.csv)). Teams were ranked based on increasing values of Effective Field Goal Percentage (`eFG% Def`) and Free Throw Rate (`FT Rate Def`), and decreasing values of Turnovers per Possession (`TO Ratio Def`) and Rebounding Percentage (`REB% Def`).
+The results of the Defensive Four Factors analysis are visualized in the bar charts ([`09_dff.png`](plots_pace_rtgs_ff/09_dff.png)) and summarized in the table below ([`04_lba_dff.csv`](tables_pace_rtgs_ff/04_lba_dff.csv)). Teams were ranked based on increasing values of Effective Field Goal Percentage (`eFG% Def`) and Free Throw Rate (`FT Rate Def`), and decreasing values of Turnovers per Possession (`TO Ratio Def`) and Rebounding Percentage (`REB% Def`).
 
-![Defensive Four Factors: league-wide and Reggiana focus](plots_pace_rtgs_ff/03_dff.png)
+![Defensive Four Factors: league-wide and Reggiana focus](plots_pace_rtgs_ff/09_dff.png)
 
 | Team | eFG% Def | eFG% Def Ranking | eFG% Def Diff | TO Ratio Def | TO Ratio Def Ranking | TO Ratio Def Diff | REB% Def | REB% Def Ranking | REB% Def Diff | FT Rate Def | FT Rate Def Ranking | FT Rate Def Diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
