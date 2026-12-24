@@ -1,0 +1,983 @@
+# This script leverages the BasketballAnalyzeR::barline() function to compute
+# and graphically represent meaningful compositions for all teams competing in
+# the 2026/2027 Lega Basket Serie A (LBA) regular season.
+# Specifically, the analysis conducted here focuses on scoring, rebounding, and
+# steals and blocks (the latter two's composition is sometimes referred to as
+# "stocks").
+
+
+# Setup ########################################################################
+
+# Load the required packages
+library(BasketballAnalyzeR)
+library(dplyr)
+library(gridExtra)
+
+# Load the required data sets (replace these paths with real ones)
+obox_lba <- read.csv("path/to/r_for_basketball_analytics/00_data/tables_data/obox_lba.csv")
+obox_lba_full <- read.csv("path/to/r_for_basketball_analytics/00_data/tables_data/obox_lba_full.csv",
+                          check.names = FALSE)
+pbox_lba <- read.csv("path/to/r_for_basketball_analytics/00_data/tables_data/pbox_lba.csv")
+tbox_lba <- read.csv("path/to/r_for_basketball_analytics/00_data/tables_data/tbox_lba.csv")
+tbox_lba_full <- read.csv("path/to/r_for_basketball_analytics/00_data/tables_data/tbox_lba_full.csv",
+                          check.names = FALSE)
+
+# Define a character vector storing the name of the team of interest
+team_analyzed <- "Reggio Emilia"
+
+# One can also define an alternative team name (other than that stored in
+# team_analyzed) to be featured in tables and/or plots' titles
+team_analyzed_title <- "Pallacanestro Reggiana"
+
+# Filter tbox_lba_full so as to only retain Round and Game values of games
+# played by the team of interest.
+# This is required to subsequently retrieve the names of the teams already faced
+# by the team of interest so far during the 2026/2027 LBA regular season.
+team_round_game <- tbox_lba_full %>%
+  filter(Team == team_analyzed) %>%
+  select(Round, Game)
+
+# Define a character vector storing the names of the teams already faced by the
+# team of interest so far during the 2026/2027 LBA regular season.
+# The filtering join function semi_join() filters rows from tbox_lba_full.
+# This way, teams are listed based on the (chronological) order they were faced
+# by the analyzed team.
+teams_faced <- tbox_lba_full %>%
+  semi_join(team_round_game, by = c("Round", "Game")) %>%
+  filter(Team != team_analyzed) %>%
+  arrange(Date, Round, Game) %>%
+  pull(Team) %>%
+  as.character()
+
+# Optional cleanup
+rm(team_round_game)
+
+# Define a character vector storing the names of the teams yet to be faced by
+# the team of interest
+teams_toface <- setdiff(tbox_lba$Team, c(team_analyzed, teams_faced))
+
+# Initialize an empty list to store all plots
+list_plot <- list()
+
+# Initialize an empty list to store all tables
+list_tables <- list()
+
+team <- c(team_analyzed_title, "Teams Faced", "Teams Yet To Face",
+          "League Average")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# league-wide average scoring composition.
+# This palette applies a red-based scale to the bar related to the team of
+# interest, a dark-grey-based scale to those related to the teams it already
+# faced, and a light-grey-based scale to those related to the teams it still
+# has to face.
+palette_sc_lba_sel <- c("AVG FTS | Analyzed" = "#F4A3A3",
+                        "AVG P3S | Analyzed" = "#8B0000",
+                        "AVG P2S | Analyzed" = "#FF0000",
+                        "AVG FTS | Faced" = "#737373",
+                        "AVG P3S | Faced" = "#000000",
+                        "AVG P2S | Faced" = "#404040",
+                        "AVG FTS | To face" = "#E5E5E5",
+                        "AVG P3S | To face" = "#A6A6A6",
+                        "AVG P2S | To face" = "#CCCCCC")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# game-by-game scoring composition of the analyzed team
+palette_sc_team_gbg <- c(FTM = "#F4A3A3", P3S = "#8B0000", P2S = "#FF0000")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# scoring composition of the 10 best LBA players by per-game points
+palette_sc_players_lba <- c(`AVG FTS` = "#737373", `AVG P3S` = "#000000",
+                            `AVG P2S` = "#404040")
+
+# Create a custom palette to be used for the barline plot visualizing team-level
+# scoring compositions
+palette_sc_players_team <- c(`AVG FTS` = "#F4A3A3", `AVG P3S` = "#8B0000",
+                             `AVG P2S` = "#FF0000")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# league-wide average rebounding composition.
+# This palette applies a red-based scale to the bar related to the team of
+# interest, a dark-grey-based scale to those related to the teams it already
+# faced, and a light-grey-based scale to those related to the teams it still
+# has to face.
+palette_reb_lba_sel <- c("AVG OREB | Analyzed" = "#8B0000",
+                         "AVG DREB | Analyzed" = "#FF0000",
+                         "AVG OREB | Faced" = "#000000",
+                         "AVG DREB | Faced" = "#737373",
+                         "AVG OREB | To face" = "#A6A6A6",
+                         "AVG DREB | To face" = "#E5E5E5")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# game-by-game rebounding composition of the analyzed team
+palette_reb_team_gbg <- c(OREB = "#8B0000", DREB = "#FF0000")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# rebounding composition of the 10 best LBA players by per-game rebounds
+palette_reb_players_lba <- c(`AVG OREB` = "#000000", `AVG DREB` = "#737373")
+
+# Create a custom palette to be used for the barline plot visualizing team-level
+# rebounding compositions
+palette_reb_players_team <- c(`AVG OREB` = "#8B0000", `AVG DREB` = "#FF0000")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# league-wide average stocks.
+# This palette applies a red-based scale to the bar related to the team of
+# interest, a dark-grey-based scale to those related to the teams it already
+# faced, and a light-grey-based scale to those related to the teams it still
+# has to face.
+palette_stocks_lba_sel <- c("AVG BLK | Analyzed" = "#8B0000",
+                            "AVG STL | Analyzed" = "#FF0000",
+                            "AVG BLK | Faced" = "#000000",
+                            "AVG STL | Faced" = "#737373",
+                            "AVG BLK | To face" = "#A6A6A6",
+                            "AVG STL | To face" = "#E5E5E5")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# game-by-game stocks of the analyzed team
+palette_stocks_team_gbg <- c(BLK = "#8B0000", STL = "#FF0000")
+
+# Create a custom palette to be used for the barline plot visualizing the
+# rebounding composition of the 10 best LBA players by per-game rebounds
+palette_stocks_players_lba <- c(`AVG BLK` = "#000000", `AVG STL` = "#737373")
+
+# Create a custom palette to be used for the barline plot visualizing team-level
+# stocks
+palette_stocks_players_team <- c(`AVG BLK` = "#8B0000", `AVG STL` = "#FF0000")
+
+# Output: barline plots (replace these paths with real ones)
+path_plot <- c(
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/01_avg_sc_lba.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/02_avg_sc_lba_opp.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/03_gbg_sc_team.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/04_gbg_sc_team_opp.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/05_avg_sc_lba_players_top10.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/06_avg_sc_team_players.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/07_avg_reb_lba.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/08_avg_reb_lba_opp.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/09_gbg_reb_team.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/10_gbg_reb_team_opp.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/11_avg_reb_lba_players_top10.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/12_avg_reb_team_players.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/13_avg_stocks_lba.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/14_avg_stocks_lba_opp.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/15_gbg_stocks_team.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/16_gbg_stocks_team_opp.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/17_avg_stocks_lba_players_top10.png",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/plots_sc_reb_stocks/18_avg_stocks_team.png")
+
+# Output: tables (replace these paths with real ones)
+path_table <- c(
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/01_avg_sc_lba_focus.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/02_avg_sc_lba_opp_focus.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/03_gbg_sc_team.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/04_gbg_sc_opp.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/05_avg_sc_lba_players_top10.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/06_avg_sc_team.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/07_avg_reb_lba_focus.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/08_avg_reb_lba_opp_focus.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/09_gbg_reb_team.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/10_gbg_reb_opp.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/11_avg_reb_lba_players_top10.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/12_avg_reb_team.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/13_avg_stocks_lba_focus.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/14_avg_stocks_lba_opp_focus.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/15_gbg_stocks_team.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/16_gbg_stocks_opp.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/17_avg_stocks_lba_players_top10.csv",
+  "path/to/r_for_basketball_analytics/02_sc_reb_stocks/tables_sc_reb_stocks/18_avg_stocks_team.csv")
+
+
+# 1. SCORING COMPOSITION ANALYSIS ##############################################
+
+
+# 1.1 AVERAGE SCORING COMPOSITION ANALYSIS OF LBA TEAMS ########################
+
+# Define a function to compute and rank the average scoring composition for
+# all teams and their opponents; also include eFG%-related information
+avg_sc <- function(box_lba) {
+  avg_sc_df <- box_lba %>%
+    select(Team, GP, PTS, P2M, P2A, P2p, P3M, P3A, P3p, FTM, FTA, FTp) %>%
+    mutate(`AVG PTS` = (PTS / GP),
+           `AVG PTS Ranking` = rank(desc(`AVG PTS`), ties.method = "min"),
+           `AVG P2S` = (P2M * 2) / GP,
+           `AVG P2S Ranking` = rank(desc(`AVG P2S`), ties.method = "min"),
+           `AVG P2A` = P2A / GP,
+           `AVG P2A Ranking` = rank(desc(`AVG P2A`), ties.method = "min"),
+           `P2% Ranking` = rank(desc(P2p), ties.method = "min"),
+           `AVG P3S` = (P3M * 3) / GP,
+           `AVG P3S Ranking` = rank(desc(`AVG P3S`), ties.method = "min"),
+           `AVG P3A` = P3A / GP,
+           `AVG P3A Ranking` = rank(desc(`AVG P3A`), ties.method = "min"),
+           `P3% Ranking` = rank(desc(P3p), ties.method = "min"),
+           `AVG FTS` = FTM / GP,
+           `AVG FTS Ranking` = rank(desc(`AVG FTS`), ties.method = "min"),
+           `AVG FTA` = FTA / GP,
+           `AVG FTA Ranking` = rank(desc(`AVG FTA`), ties.method = "min"),
+           `FT% Ranking` = rank(desc(FTp), ties.method = "min"),
+           `eFG%` = ((P2M + (P3M * 1.5)) / (P2A + P3A)) * 100,
+           `eFG% Ranking` = rank(desc(`eFG%`), ties.method = "min")) %>%
+    rename(`P2%` = P2p, `P3%` = P3p, `FT%` = FTp) %>%
+    relocate(`AVG PTS`, `AVG PTS Ranking`, .after = PTS) %>%
+    relocate(`AVG P2S`, `AVG P2S Ranking`, .after = P2M) %>%
+    relocate(`AVG P2A`, `AVG P2A Ranking`, .after = P2A) %>%
+    relocate(`P2% Ranking`, .after = `P2%`) %>%
+    relocate(`AVG P3S`, `AVG P3S Ranking`, .after = P3M) %>%
+    relocate(`AVG P3A`, `AVG P3A Ranking`, .after = P3A) %>%
+    relocate(`P3% Ranking`, .after = `P3%`) %>%
+    relocate(`AVG FTS`, `AVG FTS Ranking`, .after = FTM) %>%
+    relocate(`AVG FTA`, `AVG FTA Ranking`, .after = FTA) %>%
+    relocate(`FT% Ranking`, .after = `FT%`)
+  return(avg_sc_df)
+}
+
+avg_sc_lba <- avg_sc(tbox_lba)
+
+avg_sc_lba_opp <- avg_sc(obox_lba)
+
+# Define a function to create a barline plot of the average scoring composition
+# for all teams and their opponents, highlighting the team of interest, the
+# teams it already faced, and those yet to be faced.
+# Bars are sorted (in decreasing order) according to the average points scored.
+# The gray line indicates the eFG% of each team (whose scale is on the right
+# vertical axis).
+barline_avg_sc <- function(avg_sc_df) {
+  barline(data=avg_sc_df, id="Team", bars = c("AVG FTS", "AVG P3S", "AVG P2S"),
+          line = "eFG%", order.by = "AVG PTS",
+          title = "Average Scoring Composition of LBA Teams") +
+    # This aes() call overrides the default color mapping.
+    # case_when() keeps the analysed team separate from both opponent categories
+    # interaction() produces names matching the palette (e.g.,"AVG FTS | Faced")
+    aes(fill=interaction(Variables, case_when(ID == team_analyzed ~ "Analyzed",
+                                                ID %in% teams_faced ~ "Faced",
+                                                TRUE ~ "To face"), sep = " | "),
+        group = Variables) +
+    scale_fill_manual(
+      values = palette_sc_lba_sel, breaks = names(palette_sc_lba_sel),
+      labels = c(paste0(team_analyzed_title, ": Free Throws"),
+                 paste0(team_analyzed_title, ": 3-Pointers"),
+                 paste0(team_analyzed_title, ": 2-Pointers"),
+                 "Teams Faced: Free Throws", "Teams Faced: 3-Pointers",
+                 "Teams Faced: 2-Pointers", "Teams Yet To Face: Free Throws",
+                 "Teams Yet To Face: 3-Pointers","Teams Yet To Face: 2-Pointers"
+                 ), name = "Average Points Scored From") +
+    guides(x = guide_axis(angle = 45),
+           y = guide_axis(title = "Average Points Scored"),
+           fill = guide_legend(ncol = 3, byrow = TRUE))
+}
+
+list_plot[[1]] <- barline_avg_sc(avg_sc_lba)
+
+list_plot[[2]] <- barline_avg_sc(avg_sc_lba_opp)
+
+# N.B. The source code of BasketballAnalyzeR::barline() explicitly sets the name
+# of the y-axis to "Variables" (via 'scale_y_continuous(name = "Variables")').
+# Consequently, using e.g., 'labs(y = "Average Points Scored")' (as I initially
+# did) does not override that explicitly assigned scale name.
+# To address this issue and assign a more meaningful label to the y-axis, one
+# can specify the axis title via guides().
+
+# Define a function to compute averages of selected statistics for the team of
+# interest, the teams it already faced, and those yet to be faced
+avg_sc_stats <- function(avg_sc_df, team_tofilter = NULL) {
+  # By setting the default value of 'team_tofilter' to NULL, the 'if' block
+  # below filters avg_sc_df for the team(s) to filter by only if the
+  # 'team_tofilter' argument is actually provided with the names of those teams
+  # (i.e., if 'team_tofilter' is NOT NULL)
+  if (!is.null(team_tofilter)) {
+    avg_sc_df <- avg_sc_df %>%
+      filter(Team %in% .env$team_tofilter)
+  }
+  avg_sc_df_stats <- avg_sc_df %>%
+    select(`AVG PTS`, `AVG P2S`, `AVG P2A`, `P2%`, `AVG P3S`, `AVG P3A`, `P3%`,
+           `AVG FTS`, `AVG FTA`, `FT%`, `eFG%`) %>%
+    summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) %>%
+    mutate(across(everything(), ~ round(.x, digits = 2)))
+  return(avg_sc_df_stats)
+}
+
+list_tables[[1]] <- cbind(
+  data.frame(Team = team),
+  rbind(avg_sc_stats(avg_sc_lba, team_analyzed),
+        avg_sc_stats(avg_sc_lba, teams_faced),
+        avg_sc_stats(avg_sc_lba, teams_toface),
+        avg_sc_stats(avg_sc_lba)))
+
+list_tables[[2]] <- cbind(
+  data.frame(Team = team),
+  rbind(avg_sc_stats(avg_sc_lba_opp, team_analyzed),
+        avg_sc_stats(avg_sc_lba_opp, teams_faced),
+        avg_sc_stats(avg_sc_lba_opp, teams_toface),
+        avg_sc_stats(avg_sc_lba_opp)))
+
+# Optional cleanup
+rm(avg_sc_lba, avg_sc_lba_opp, palette_sc_lba_sel, avg_sc_stats, barline_avg_sc)
+
+
+# 1.2 GAME-BY-GAME SCORING COMPOSITION ANALYSIS: FOCUS ON A SELECTED TEAM ######
+
+# Compute the game-by-game scoring composition of both the team of interest and
+# its opponents for all games played by the team of interest during the
+# 2026/2027 LBA regular season so far
+
+tbox_team_full <- tbox_lba_full %>%
+  subset(Team == team_analyzed) %>%
+  rename(P2M = FG2M, P2A = FG2A, P2p = `FG2%`, P3p = `P3%`, FTp = `FT%`) %>%
+  mutate(GP = 1L, .before = 1)
+
+obox_team_full <- obox_lba_full %>%
+  subset(Team == team_analyzed) %>%
+  select(-c(PTS, P3M, P3A, `P3%`, FTM, FTA, `FT%`)) %>%
+  rename(PTS = OppPTS, P2M = OppP2M, P2A = OppP2A, P2p = OppP2p, P3M = OppP3M,
+         P3A = OppP3A, P3p = OppP3p, FTM = OppFTM, FTA = OppFTA, FTp=OppFTp) %>%
+  mutate(GP = 1L, .before = 1)
+
+gbg_sc <- function(box_team_full) {
+  gbg_sc_df <- box_team_full %>%
+    avg_sc() %>%
+    mutate(Opponent = paste(tbox_team_full$Round, teams_faced, sep = " - "),
+           `eFG%` = round(`eFG%`, 1)) %>%
+    select(-c(Team, GP, `AVG PTS`, `AVG PTS Ranking`, `AVG P2A`, `AVG P3A`,
+              `AVG FTS`, `AVG FTA`)) %>%
+    rename(P2S = `AVG P2S`, `P2S Ranking` = `AVG P2S Ranking`,
+           `P2A Ranking` = `AVG P2A Ranking`, P3S = `AVG P3S`,
+           `P3S Ranking` = `AVG P3S Ranking`, `P3A Ranking` = `AVG P3A Ranking`,
+           `FTS Ranking`=`AVG FTS Ranking`, `FTA Ranking`=`AVG FTA Ranking`) %>%
+    relocate(Opponent, .before = 1)
+  return(gbg_sc_df)
+}
+
+gbg_sc_team <- gbg_sc(tbox_team_full)
+
+gbg_sc_opp <- gbg_sc(obox_team_full)
+
+# Define a function to create a barline plot of the scoring composition of both
+# the team of interest and its opponents for all games played by the team of
+# interest during the 2026/2027 LBA regular season
+barline_gbg_sc <- function(gbg_sc_df) {
+  barline(data = gbg_sc_df, id = "Opponent", bars = c("FTM", "P3S", "P2S"),
+          line = "eFG%", order.by = "Opponent", decreasing = FALSE,
+          title = paste0("Game-By-Game Scoring Composition of ",
+                         team_analyzed_title)) +
+    scale_fill_manual(values = palette_sc_team_gbg,
+                      breaks = c("FTM", "P3S", "P2S"),
+                      labels = c("Free throws", "3-pointers", "2-pointers"),
+                      name = "Points Scored From") +
+    guides(x = guide_axis(angle = 45), y = guide_axis(title = "Points Scored"))
+}
+
+list_plot[[3]] <- barline_gbg_sc(gbg_sc_team)
+
+list_plot[[4]] <- barline_gbg_sc(gbg_sc_opp)
+
+# Retain selected statistics for the team of interest and the teams it faced
+list_tables[[3]] <- gbg_sc_team %>%
+  select(Opponent, PTS, P2S, P2A, `P2%`, P3S, P3A, `P3%`, FTM, FTA,`FT%`,`eFG%`)
+
+list_tables[[4]] <- gbg_sc_opp %>%
+  select(Opponent, PTS, P2S, P2A, `P2%`, P3S, P3A, `P3%`, FTM, FTA,`FT%`,`eFG%`)
+
+# Optional cleanup
+rm(gbg_sc_opp, gbg_sc_team, obox_team_full, tbox_team_full, palette_sc_team_gbg,
+   barline_gbg_sc, gbg_sc)
+
+
+# 1.3 PLAYER AVERAGE SCORING COMPOSITION ANALYSIS: 10 BEST LBA SCORERS (PPG)####
+
+# Compute the average scoring composition for players who played at least 150
+# minutes over the 2026/2027 LBA regular season so far, and retain the 10 best
+# LBA scorers (i.e., scoring the most points-per-game)
+
+pbox_lba_sc <- pbox_lba %>%
+  subset(MIN >= 150)
+
+avg_sc_lba_players_top10 <- pbox_lba_sc %>%
+  avg_sc() %>%
+  mutate(Player = pbox_lba_sc$Player, .before = 1) %>%
+  filter(`AVG PTS Ranking` %in% c(1:10))
+
+# Define a function to create a barline plot of the scoring composition for the
+# 10 best LBA scorers
+barline_player_sc <- function(player_sc_df, palette_sc) {
+  barline(data = player_sc_df, id = "Player",
+          bars = c("AVG FTS", "AVG P3S", "AVG P2S"), line = "eFG%",
+          order.by="AVG PTS", labels.bars = c("AVG FTS", "AVG P3S", "AVG P2S"),
+          title = "Average Scoring Composition Of The 10 Best LBA Scorers") +
+    scale_fill_manual(values = palette_sc,
+                      breaks = c("AVG FTS", "AVG P3S", "AVG P2S"),
+                      labels = c("Free throws", "3-pointers", "2-pointers"),
+                      name = "Average Points Scored From") +
+    guides(x = guide_axis(angle = 45),
+           y = guide_axis(title = "Average Points Scored"))
+}
+
+list_plot[[5]] <- barline_player_sc(avg_sc_lba_players_top10,
+                                    palette_sc_players_lba)
+
+# Retain selected statistics for the 10 best LBA scorers
+list_tables[[5]] <- avg_sc_lba_players_top10 %>%
+  select(Player, Team, GP, `AVG PTS`, `AVG P2S`, `AVG P2A`, `P2%`, `AVG P3S`,
+         `AVG P3A`, `P3%`, `AVG FTS`, `AVG FTA`, `FT%`, `eFG%`) %>%
+  mutate(across(c(-Player, -Team, -GP), ~ round(.x, digits = 2))) %>%
+  arrange(desc(`AVG PTS`))
+
+# Optional cleanup
+rm(avg_sc_lba_players_top10, pbox_lba_sc, palette_sc_players_lba)
+
+
+# 1.4 PLAYER AVERAGE SCORING COMPOSITION ANALYSIS: FOCUS ON A SELECTED TEAM ####
+
+# Compute the average scoring composition for all players of the team of
+# interest who played at least 150 minutes over the 2026/2027 LBA regular season
+
+pbox_team_sc <- pbox_lba %>%
+  subset(Team == team_analyzed & MIN >= 150)
+
+avg_sc_team <- pbox_team_sc %>%
+  avg_sc() %>%
+  select(-Team) %>%
+  mutate(Player = pbox_team_sc$Player, .before = 1)
+
+# Create a barline plot of the scoring composition for all players of the team
+# of interest
+list_plot[[6]] <- barline_player_sc(avg_sc_team, palette_sc_players_team) +
+  labs(title = paste0("Average Scoring Composition For Players Of ",
+                      team_analyzed_title))
+
+# Retain selected statistics
+list_tables[[6]] <- avg_sc_team %>%
+  select(Player, GP, `AVG PTS`, `AVG P2S`, `AVG P2A`, `P2%`, `AVG P3S`,
+         `AVG P3A`, `P3%`, `AVG FTS`, `AVG FTA`, `FT%`, `eFG%`) %>%
+  mutate(across(c(-Player, -GP), ~ round(.x, digits = 2))) %>%
+  arrange(desc(`AVG PTS`))
+
+# Optional cleanup
+rm(avg_sc_team, pbox_team_sc, palette_sc_players_team, avg_sc, barline_player_sc)
+
+
+# 2. REBOUNDING COMPOSITION ANALYSIS ###########################################
+
+
+# 2.1 AVERAGE REBOUNDING COMPOSITION ANALYSIS OF LBA TEAMS #####################
+
+# Define a function to compute and rank the average rebounding composition for
+# all teams
+avg_reb <- function(box_lba) {
+  avg_reb_df <- box_lba %>%
+    select(Team, GP, OREB, DREB) %>%
+    mutate(REB = OREB + DREB,
+           `AVG REB` = REB / GP,
+           `AVG REB Ranking` = rank(desc(`AVG REB`), ties.method = "min"),
+           `AVG OREB` = OREB / GP,
+           `AVG OREB Ranking` = rank(desc(`AVG OREB`), ties.method = "min"),
+           `AVG DREB` = DREB / GP,
+           `AVG DREB Ranking` = rank(desc(`AVG DREB`), ties.method = "min")) %>%
+    relocate(OREB, .before = `AVG OREB`) %>%
+    relocate(DREB, .before = `AVG DREB`)
+  return(avg_reb_df)
+}
+
+avg_reb_lba <- avg_reb(tbox_lba)
+
+avg_reb_lba_opp <- avg_reb(obox_lba)
+
+# Compute Possessions, PACE, ORtg/DRtg, and Four Factors for all teams
+lba_FF <- fourfactors(tbox_lba, obox_lba)
+
+# Include REB%-Off-related information
+avg_reb_lba <- avg_reb_lba %>%
+  mutate(`REB%` = lba_FF$F3.Off,
+         `REB% Ranking` = rank(desc(`REB%`), ties.method = "min"))
+
+avg_reb_lba_opp <- avg_reb_lba_opp %>%
+  mutate(`REB%` = 100 - lba_FF$F3.Def,
+         `REB% Ranking` = rank(desc(`REB%`), ties.method = "min"))
+
+# Define a function to create a barline plot of the average rebounding
+# composition for all teams and their opponents, highlighting the team of
+# interest, the teams it already faced, and those yet to be faced.
+# Bars are sorted (in decreasing order) according to the average number of total
+# rebounds.
+# The gray line indicates the REB% of each team (whose scale is on the right
+# vertical axis).
+barline_avg_reb <- function(avg_reb_df) {
+  barline(data = avg_reb_df, id = "Team", bars = c("AVG OREB", "AVG DREB"),
+          line = "REB%", order.by = "AVG REB",
+          title = "Average Rebounding Composition of LBA Teams") +
+    aes(fill=interaction(Variables, case_when(ID == team_analyzed ~ "Analyzed",
+                                                ID %in% teams_faced ~ "Faced",
+                                                TRUE ~ "To face"), sep = " | "),
+        group = Variables) +
+    scale_fill_manual(
+      values = palette_reb_lba_sel, breaks = names(palette_reb_lba_sel),
+      labels = c(paste0(team_analyzed_title, ": Offensive Rebounds"),
+                 paste0(team_analyzed_title, ": Defensive Rebounds"),
+                 "Teams Faced: Offensive Rebounds",
+                 "Teams Faced: Defensive Rebounds",
+                 "Teams Yet To Face: Offensive Rebounds",
+                 "Teams Yet To Face: Defensive Rebounds"),
+      name = "Average Number Of") +
+    guides(x = guide_axis(angle = 45), y = guide_axis(title="Average Rebounds"),
+           fill = guide_legend(ncol = 2, byrow = TRUE))
+}
+
+list_plot[[7]] <- barline_avg_reb(avg_reb_lba)
+
+list_plot[[8]] <- barline_avg_reb(avg_reb_lba_opp)
+
+# Define a function to compute averages of selected statistics for the team of
+# interest, the teams it already faced, and those yet to be faced
+avg_reb_stats <- function(avg_reb_df, team_tofilter = NULL) {
+  if (!is.null(team_tofilter)) {
+    avg_reb_df <- avg_reb_df %>%
+      filter(Team %in% .env$team_tofilter)
+  }
+  avg_reb_df_stats <- avg_reb_df %>%
+    select(`AVG REB`, `AVG OREB`, `AVG DREB`, `REB%`) %>%
+    summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) %>%
+    mutate(across(everything(), ~ round(.x, digits = 2)))
+  return(avg_reb_df_stats)
+}
+
+list_tables[[7]] <- cbind(
+  data.frame(Team = team),
+  rbind(avg_reb_stats(avg_reb_lba, team_analyzed),
+        avg_reb_stats(avg_reb_lba, teams_faced),
+        avg_reb_stats(avg_reb_lba, teams_toface),
+        avg_reb_stats(avg_reb_lba)))
+
+list_tables[[8]] <- cbind(
+  data.frame(Team = team),
+  rbind(avg_reb_stats(avg_reb_lba_opp, team_analyzed),
+        avg_reb_stats(avg_reb_lba_opp, teams_faced),
+        avg_reb_stats(avg_reb_lba_opp, teams_toface),
+        avg_reb_stats(avg_reb_lba_opp)))
+
+# Optional cleanup
+rm(avg_reb_lba, avg_reb_lba_opp, palette_reb_lba_sel, avg_reb_stats,
+   barline_avg_reb)
+
+
+# 2.2 GAME-BY-GAME REBOUNDING COMPOSITION: FOCUS ON A SELECTED TEAM ############
+
+# Retrieve opponents' and teams' DREB (needed to compute game-level REB% Off and
+#REB% Def, respectively) and store them in a numeric vector
+dreb_opp <- obox_lba_full$OppDREB[which(obox_lba_full$Team == team_analyzed)]
+dreb_team <- tbox_lba_full$DREB[which(tbox_lba_full$Team == team_analyzed)]
+
+# Compute the rebounding composition for all games played by a team of interest
+# during the 2026/2027 LBA regular season so far
+
+tbox_team_full <- tbox_lba_full %>%
+  subset(Team == team_analyzed) %>%
+  mutate(GP = 1L, .before = 1)
+
+obox_team_full <- obox_lba_full %>%
+  subset(Team == team_analyzed) %>%
+  select(-c(OREB, DREB)) %>%
+  rename(OREB = OppOREB, DREB = OppDREB) %>%
+  mutate(GP = 1L, .before = 1)
+
+gbg_reb <- function(box_team_full) {
+  gbg_reb_df <- box_team_full %>%
+    avg_reb() %>%
+    mutate(Opponent = paste(tbox_team_full$Round, teams_faced, sep = " - "),
+           `REB%` = (OREB / (OREB + dreb_opp)) * 100,
+           `REB% Ranking` = rank(desc(`REB%`), ties.method = "min")) %>%
+    mutate(`REB%` = round(`REB%`, 2)) %>%
+    select(-c(Team, GP, `AVG REB`, `AVG OREB`, `AVG DREB`)) %>%
+    rename(`REB Ranking` = `AVG REB Ranking`,
+           `OREB Ranking` = `AVG OREB Ranking`,
+           `DREB Off Ranking` = `AVG DREB Ranking`) %>%
+    relocate(Opponent, .before = 1)
+}
+
+# Retain selected statistics for the team of interest and the teams it faced
+
+list_tables[[9]] <- gbg_reb(tbox_team_full)
+
+list_tables[[10]] <- obox_team_full %>%
+  gbg_reb() %>%
+  mutate(`REB%` = round((OREB / (OREB + dreb_team)) * 100, 2),
+         `REB% Ranking` = rank(desc(`REB%`), ties.method = "min"))
+
+# Define a function to create a barline plot of the rebounding composition of
+# both the team of interest and its opponents for all games played by the team
+# of interest during the 2026/2027 LBA regular season
+barline_gbg_reb <- function(gbg_reb_df) {
+  barline(data = gbg_reb_df, id = "Opponent", bars = c("OREB", "DREB"),
+          line = "REB%", order.by = "Opponent", decreasing = FALSE,
+          title = paste0("Game-By-Game Rebounding Composition of ",
+                         team_analyzed_title)) +
+    scale_fill_manual(values = palette_reb_team_gbg, breaks = c("OREB", "DREB"),
+                      labels = c("Offensive Rebounds", "Defensive Rebounds"),
+                      name = "Number of") +
+    guides(x = guide_axis(angle = 45), y = guide_axis(title = "Rebounds"))
+}
+
+list_plot[[9]] <- barline_gbg_reb(list_tables[[9]])
+
+list_plot[[10]] <- barline_gbg_reb(list_tables[[10]])
+
+# Optional cleanup
+rm(obox_team_full, tbox_team_full, dreb_opp, dreb_team, palette_reb_team_gbg,
+   barline_gbg_reb, gbg_reb)
+
+
+# 2.3 PLAYER AVERAGE REBOUNDING COMPOSITION ANALYSIS: 10 BEST LBA REBOUNDERS (RPG)####
+
+# Compute the average rebounding composition for players who played at least
+# 150 minutes over the 2026/2027 LBA regular season so far, and retain the 10
+# best LBA rebounders (i.e., averaging the most rebounds-per-game)
+
+pbox_lba_reb <- pbox_lba %>%
+  subset(MIN >= 150)
+
+avg_reb_lba_players_top10 <- pbox_lba_reb %>%
+  avg_reb() %>%
+  mutate(Player = pbox_lba_reb$Player, .before = 1) %>%
+  filter(`AVG REB Ranking` %in% c(1:10))
+
+# Define a function to create a barline plot of the rebounding composition for
+# the 10 best LBA rebounders
+barline_player_reb <- function(player_reb_df, palette_reb) {
+  barline(data = player_reb_df, id = "Player", bars = c("AVG OREB", "AVG DREB"),
+          line = "AVG REB", order.by = "AVG REB",
+          labels.bars = c("AVG OREB", "AVG DREB"), label.line = "",
+          title="Average Rebounding Composition Of The 10 Best LBA Rebounders")+
+    scale_fill_manual(
+      values = palette_reb, breaks = c("AVG OREB", "AVG DREB"),
+      labels = c("Offensive Rebounds", "Defensive Rebounds"),
+      name = "Average Number Of") +
+    guides(x = guide_axis(angle = 45), y = guide_axis(title="Average Rebounds"))
+}
+# N.B. In this analysis, REB% Off is not computed at player-level
+
+list_plot[[11]] <- barline_player_reb(avg_reb_lba_players_top10,
+                                      palette_reb_players_lba)
+
+# Retain selected statistics for the 10 best LBA rebounders
+list_tables[[11]] <- avg_reb_lba_players_top10 %>%
+  select(Player, Team, `AVG REB`, `AVG OREB`, `AVG DREB`) %>%
+  mutate(across(c(-Player, -Team), ~ round(.x, digits = 2))) %>%
+  arrange(desc(`AVG REB`))
+
+# Optional cleanup
+rm(avg_reb_lba_players_top10, pbox_lba_reb, palette_reb_players_lba)
+
+
+# 2.4 PLAYER AVERAGE REBOUNDING COMPOSITION ANALYSIS: FOCUS ON A SELECTED TEAM ####
+
+# Compute the average rebounding composition for all players of the team of
+# interest who played at least 150 minutes over the 2026/2027 LBA regular season
+
+pbox_team_reb <- pbox_lba %>%
+  subset(Team == team_analyzed & MIN >= 150)
+
+avg_reb_team <- pbox_team_reb %>%
+  avg_reb() %>%
+  select(-Team) %>%
+  mutate(Player = pbox_team_reb$Player, .before = 1)
+
+# Create a barline plot of the rebounding composition for all players of the
+# team of interest
+list_plot[[12]] <- barline_player_reb(avg_reb_team, palette_reb_players_team) +
+  labs(title = paste0("Average Rebounding Composition For Players Of ",
+                      team_analyzed_title))
+
+# Retain selected statistics
+list_tables[[12]] <- avg_reb_team %>%
+  select(Player, `AVG REB`, `AVG OREB`, `AVG DREB`) %>%
+  mutate(across(-Player, ~ round(.x, digits = 2))) %>%
+  arrange(desc(`AVG REB`))
+
+# Optional cleanup
+rm(avg_reb_team, pbox_team_reb, palette_reb_players_team, avg_reb,
+   barline_player_reb)
+
+
+# 3. STEALS AND BLOCKS COMPOSITION ("STOCKS") ANALYSIS #########################
+
+
+# 3.1 AVERAGE STOCKS ANALYSIS OF LBA TEAMS #####################################
+
+# Define a function to compute and rank the average stocks for all teams
+avg_stocks <- function(box_lba) {
+  avg_stocks_df <- box_lba %>%
+    select(Team, GP, STL, BLK, TOV) %>%
+    mutate(STOCKS = STL + BLK,
+           `AVG STOCKS` = STOCKS / GP,
+           `AVG STOCKS Ranking` = rank(desc(`AVG STOCKS`), ties.method = "min"),
+           `AVG STL` = STL / GP,
+           `AVG STL Ranking` = rank(desc(`AVG STL`), ties.method = "min"),
+           `AVG BLK` = BLK / GP,
+           `AVG BLK Ranking` = rank(desc(`AVG BLK`), ties.method = "min"),
+           `AVG TOV` = TOV / GP,
+           `AVG TOV Ranking` = rank(desc(`AVG TOV`), ties.method = "min")) %>%
+    relocate(STL, .before = `AVG STL`) %>%
+    relocate(BLK, .before = `AVG BLK`) %>%
+    relocate(TOV, .before = `AVG TOV`)
+  return(avg_stocks_df)
+}
+
+avg_stocks_lba <- avg_stocks(tbox_lba)
+
+avg_stocks_lba_opp <- avg_stocks(obox_lba)
+
+# Include information related to the TO Ratio
+avg_stocks_lba <- avg_stocks_lba %>%
+  mutate(`TO Ratio` = lba_FF$F2.Off,
+         `TO Ratio Ranking` = rank(desc(`TO Ratio`), ties.method = "min"))
+
+avg_stocks_lba_opp <- avg_stocks_lba_opp %>%
+  mutate(`TO Ratio` = lba_FF$F2.Def,
+         `TO Ratio Ranking` = rank(desc(`TO Ratio`), ties.method = "min"))
+
+# Define a function to create a barline plot of the average stocks composition
+# for all teams and their opponents, highlighting the team of interest, the
+# teams it already faced, and those yet to be faced.
+# Bars are sorted (in decreasing order) according to the average number of
+# stocks.
+# The gray line indicates the TO Ratio of each team (whose scale is on the right
+# vertical axis).
+barline_avg_stocks <- function(avg_stocks_df) {
+  barline(data = avg_stocks_df, id = "Team", bars = c("AVG BLK", "AVG STL"),
+          line = "TO Ratio", order.by = "AVG STOCKS",
+          title = "Average STOCKS (Steals + Blocks) of LBA Teams") +
+    aes(fill=interaction(Variables, case_when(ID == team_analyzed ~ "Analyzed",
+                                                ID %in% teams_faced ~ "Faced",
+                                                TRUE ~ "To face"), sep = " | "),
+        group = Variables) +
+    scale_fill_manual(
+      values = palette_stocks_lba_sel, breaks = names(palette_stocks_lba_sel),
+      labels = c(paste0(team_analyzed_title, ": Blocks"),
+                 paste0(team_analyzed_title, ": Steals"),
+                 "Teams Faced: Blocks", "Teams Faced: Steals",
+                 "Teams Yet To Face: Blocks", "Teams Yet To Face: Steals"),
+      name = "Average Number Of") +
+    guides(x = guide_axis(angle = 45), y = guide_axis(title = "Average STOCKS"),
+           fill = guide_legend(ncol = 2, byrow = TRUE))
+}
+
+list_plot[[13]] <- barline_avg_stocks(avg_stocks_lba)
+
+list_plot[[14]] <- barline_avg_stocks(avg_stocks_lba_opp)
+
+# Define a function to compute averages of selected statistics for the team of
+# interest, the teams it already faced, and those yet to be faced
+avg_stocks_stats <- function(avg_stocks_df, team_tofilter = NULL) {
+  if (!is.null(team_tofilter)) {
+    avg_stocks_df <- avg_stocks_df %>%
+      filter(Team %in% .env$team_tofilter)
+  }
+  avg_stocks_df_stats <- avg_stocks_df %>%
+    select(`AVG STOCKS`, `AVG STL`, `AVG BLK`, `TO Ratio`) %>%
+    summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) %>%
+    mutate(across(everything(), ~ round(.x, digits = 2)))
+  return(avg_stocks_df_stats)
+}
+
+list_tables[[13]] <- cbind(
+  data.frame(Team = team),
+  rbind(avg_stocks_stats(avg_stocks_lba, team_analyzed),
+        avg_stocks_stats(avg_stocks_lba, teams_faced),
+        avg_stocks_stats(avg_stocks_lba, teams_toface),
+        avg_stocks_stats(avg_stocks_lba)))
+
+list_tables[[14]] <- cbind(
+  data.frame(Team = team),
+  rbind(avg_stocks_stats(avg_stocks_lba_opp, team_analyzed),
+        avg_stocks_stats(avg_stocks_lba_opp, teams_faced),
+        avg_stocks_stats(avg_stocks_lba_opp, teams_toface),
+        avg_stocks_stats(avg_stocks_lba_opp)))
+
+# Optional cleanup
+rm(avg_stocks_lba, avg_stocks_lba_opp, lba_FF, palette_stocks_lba_sel, team,
+   avg_stocks_stats, barline_avg_stocks)
+
+
+# 3.2 GAME-BY-GAME STOCKS ANALYSIS: FOCUS ON A SELECTED TEAM ###################
+
+tbox_team_full <- tbox_lba_full %>%
+  subset(Team == team_analyzed) %>%
+  mutate(GP = 1L, .before = 1)
+
+obox_team_full <- obox_lba_full %>%
+  subset(Team == team_analyzed) %>%
+  select(-c(BLK, TOV, STL)) %>%
+  rename(BLK = OppBLK, TOV = OppTOV, STL = OppSTL) %>%
+  mutate(GP = 1L, .before = 1)
+
+# Retrieve the number of team and opponents' TOV for each game played by the
+# team of interest (needed to compute game-level TO Ratio Off) and store them in
+# a numeric vector
+tov_team <- tbox_team_full$TOV
+tov_opp <- obox_team_full$TOV
+
+# Compute the number of possessions both for the team of interest and the teams
+# it faced (needed to compute game-level TO Ratio Off and TO Ratio Def,
+# respectively) for each game played by the team of interest, and store them in
+# a numeric vector
+poss_team <- (tbox_team_full$FG2A + tbox_team_full$P3A) +
+  (tbox_team_full$FTA * 0.44) - tbox_team_full$OREB + tbox_team_full$TOV
+
+poss_opp <- (obox_team_full$OppP2A + obox_team_full$OppP3A) +
+  (obox_team_full$OppFTA * 0.44) - obox_team_full$OppOREB + obox_team_full$TOV
+
+# Define a function to compute stocks for all games played by a team of interest
+# during the 2026/2027 LBA regular season so far
+gbg_stocks <- function(box_team_full) {
+  gbg_stocks_df <- box_team_full  %>%
+    avg_stocks() %>%
+    mutate(Opponent = paste(tbox_team_full$Round, teams_faced, sep = " - "),
+           `TO Ratio` = (tov_team / poss_team) * 100,
+           `TO Ratio Ranking` = rank(desc(`TO Ratio`),
+                                         ties.method = "min")) %>%
+    mutate(`TO Ratio` = round(`TO Ratio`, 2)) %>%
+    select(-c(Team, GP, `AVG STOCKS`, `AVG STL`, `AVG BLK`, `AVG TOV`)) %>%
+    rename(`STOCKS Ranking`=`AVG STOCKS Ranking`, `STL Ranking`=`AVG STL Ranking`,
+           `BLK Ranking`=`AVG BLK Ranking`, `TOV Ranking`=`AVG TOV Ranking`) %>%
+    relocate(Opponent, .before = 1)
+  return(gbg_stocks_df)
+}
+
+list_tables[[15]] <- gbg_stocks(tbox_team_full)
+
+list_tables[[16]] <- gbg_stocks(obox_team_full) %>%
+  mutate(`TO Ratio` = (tov_opp / poss_opp) * 100,
+         `TO Ratio Ranking` = rank(desc(`TO Ratio`),
+                                   ties.method = "min")) %>%
+  mutate(`TO Ratio` = round(`TO Ratio`, 2))
+
+# Create a barline plot of the stocks for all games played by the team of
+# interest during the 2026/2027 LBA regular season so far
+barline_gbg_stocks <- function(gbg_stocks_df) {
+  barline(data = gbg_stocks_df, id = "Opponent", bars = c("BLK", "STL"),
+          line = "TO Ratio", order.by = "Opponent", decreasing = FALSE,
+          title = paste0("Game-By-Game STOCKS (Steals + Blocks) of ",
+                         team_analyzed_title)) +
+    scale_fill_manual(values = palette_stocks_team_gbg, breaks=c("BLK", "STL"),
+                      labels = c("Blocks", "Steals"), name = "Number of") +
+    guides(x = guide_axis(angle = 45), y = guide_axis(title = "STOCKS"))
+}
+
+list_plot[[15]] <- barline_gbg_stocks(list_tables[[15]])
+
+list_plot[[16]] <- barline_gbg_stocks(list_tables[[16]])
+
+# Optional cleanup
+rm(obox_team_full, tbox_team_full, palette_stocks_team_gbg, poss_opp, poss_team,
+   tov_opp, tov_team, barline_gbg_stocks, gbg_stocks)
+
+
+# 3.3 PLAYER AVERAGE STOCKS ANALYSIS: 10 BEST LBA PLAYERS ######################
+
+# Compute the average stocks for players who played at least 150 minutes over
+# the 2026/2027 LBA regular season so far, and retain the 10 best LBA players by
+# average stocks (i.e., averaging the highest sum of per-game steals and blocks)
+
+pbox_lba_stocks <- pbox_lba %>%
+  subset(MIN >= 150)
+
+avg_stocks_lba_players_top10 <- pbox_lba_stocks %>%
+  avg_stocks() %>%
+  mutate(Player = pbox_lba_stocks$Player, .before = 1) %>%
+  filter(`AVG STOCKS Ranking` %in% c(1:10))
+
+# Define a function to create a barline plot of the rebounding composition for
+# the 10 best LBA rebounders; also include TOV-related information
+barline_player_stocks <- function(player_stocks_df, palette_stocks) {
+  barline(data = player_stocks_df, id = "Player", bars = c("AVG BLK","AVG STL"),
+          line = "AVG TOV", order.by = "AVG STOCKS",
+          labels.bars = c("AVG BLK", "AVG STL"),
+          title = "Best LBA Players By Average STOCKS (Steals + Blocks)") +
+    scale_fill_manual(
+      values = palette_stocks, breaks = c("AVG BLK", "AVG STL"),
+      labels = c("Blocks", "Steals"), name = "Average Number Of") +
+    guides(x = guide_axis(angle = 45), y = guide_axis(title = "Average STOCKS"))
+}
+# N.B. In this analysis, TO Ratio is not computed at player-level
+
+list_plot[[17]] <- barline_player_stocks(avg_stocks_lba_players_top10,
+                                         palette_stocks_players_lba)
+
+# Retain selected statistics for the 10 best LBA scorers
+list_tables[[17]] <- avg_stocks_lba_players_top10 %>%
+  select(Player, Team, `AVG STOCKS`, `AVG STL`, `AVG BLK`, `AVG TOV`) %>%
+  mutate(across(c(-Player, -Team), ~ round(.x, digits = 2))) %>%
+  arrange(desc(`AVG STOCKS`))
+
+# Optional cleanup
+rm(avg_stocks_lba_players_top10, pbox_lba_stocks, palette_stocks_players_lba)
+
+
+# 3.4 PLAYER AVERAGE STOCKS ANALYSIS: FOCUS ON A SELECTED TEAM #################
+
+# Compute the average stocks for all players of the team of interest who played
+# at least 150 minutes over the 2026/2027 LBA regular season
+
+pbox_team_stocks <- pbox_lba %>%
+  subset(Team == team_analyzed & MIN >= 150)
+
+avg_stocks_team <- pbox_team_stocks %>%
+  avg_stocks() %>%
+  select(-Team) %>%
+  mutate(Player = pbox_team_stocks$Player, .before = 1)
+
+# Create a barline plot of the average stocks for all players of the team of
+# interest; also include TOV-related information
+list_plot[[18]] <- barline_player_stocks(avg_stocks_team,
+                                         palette_stocks_players_team) +
+  labs(title = paste0("Average STOCKS (Steals + Blocks) For Players Of ",
+                      team_analyzed_title))
+
+# Retain selected statistics
+list_tables[[18]] <- avg_stocks_team %>%
+  select(Player, `AVG STOCKS`, `AVG STL`, `AVG BLK`, `AVG TOV`) %>%
+  mutate(across(-Player, ~ round(.x, digits = 2))) %>%
+  arrange(desc(`AVG STOCKS`))
+
+# Optional cleanup
+rm(avg_stocks_team, pbox_team_stocks, palette_stocks_players_team, avg_stocks,
+   barline_player_stocks)
+
+
+# SAVE PLOTS AS PNGs, AND TABLES AS CSVs #######################################
+
+# Change the line colour to blue
+for (i in 1:length(list_plot)) {
+  list_plot[[i]]$layers[[2]]$aes_params$colour <- "#63B8FF"
+  rm(i)
+}
+
+# Modify the title of selected barline plots
+for (i in c(2, 4, 8, 10, 14, 16)) {
+  list_plot[[i]] <- list_plot[[i]] +
+    labs(title = paste0(list_plot[[i]]$labels$title, " (Opponents)"))
+  rm(i)
+}
+
+# Hide the line and its secondary axis in both player-rebounding plots
+for (i in c(11, 12)) {
+  list_plot[[i]]$layers[[2]]$aes_params$alpha <- 0
+  list_plot[[i]] <- list_plot[[i]] +
+    guides(y.sec = "none")
+  rm(i)
+}
+
+# Save plots as PNGs
+for (i in 1:length(list_plot)) {
+  ggsave(filename = path_plot[i], plot = list_plot[[i]], width = 12, height = 6,
+         units = "in", dpi = 300)
+  rm(i)
+}
+
+# Save tables as CSVs
+for (i in 1:length(list_tables)) {
+  write.csv(list_tables[[i]], path_table[i], row.names = FALSE)
+  rm(i)
+}
+
+# Optional cleanup
+rm(list_plot, list_tables, path_plot, path_table, team_analyzed,
+   team_analyzed_title, teams_faced, teams_toface)
