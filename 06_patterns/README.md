@@ -15,14 +15,14 @@ This analysis uses `BasketballAnalyzeR::corranalysis()` and `BasketballAnalyzeR:
 
 ## Dependencies and Input Data
 
-[`06_patterns.R`](06_patterns.R) requires `BasketballAnalyzeR`, `dplyr`, `ggnetwork`, `ggplotify`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
+The `06_patterns.R` script requires `BasketballAnalyzeR`, `dplyr`, `ggnetwork`, `ggplotify`, and `cowplot`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`pbox_lba.csv`](../00_data/pbox_lba.csv), and [`pbox_lba_full.csv`](../00_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`tbox_lba_full.csv`](../00_data/tables_data/tbox_lba_full.csv), [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), [`pbox_lba.csv`](../00_data/tables_data/pbox_lba.csv), and [`pbox_lba_full.csv`](../00_data/tables_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
-- **Player-Level Relationships:** compute ten per-game statistics for players with at least 120 recorded minutes; use Pearson correlations and a scatterplot matrix to examine the relationships.
-- **Team-Level Relationships:** combine team-level, per-game measures with pace, ratings, and Offensive and Defensive Four Factors; the correlation workflow uses a threshold of 0.50 for the truncated correlation output.
+- **Player-Level Relationships:** compute ten per-40-minute statistics for players with at least 150 recorded minutes; use Pearson correlations and a scatterplot matrix to examine the relationships.
+- **Team-Level Relationships:** combine team-level, per-40-minute measures with Pace, Ratings, and Offensive and Defensive Four Factors; the correlation workflow uses a threshold of 0.50 for the truncated correlation output.
 - **Similarity Maps:** use nonmetric multidimensional scaling (MDS) to place similar player or team profiles near one another in two dimensions; colour-code the same maps one statistic at a time to see which measures help explain the positions.
 
 ## How to Run the Analysis
@@ -39,7 +39,7 @@ The picture below displays a graphical representation of the correlation matrix 
 
 ![Player-level correlation matrix and network](plots_patterns/01_player_corr_matrix.png)
 
-Among players with at least 120 minutes, free throws made and personal fouls drawn show the strongest of the highlighted relationships (*r* = 0.87). Assists and turnovers also rise together (*r* = 0.60), as do offensive rebounds and blocks (*r* = 0.54). Additionally, turnovers are positively correlated with personal fouls drawn (*r* = 0.61) and free throws made (*r* = 0.54). On the other side, steals seem to exhibit no linear correlation with any other variable included in this analysis.
+Among players with at least 150 minutes, free throws made and personal fouls drawn show the strongest of the highlighted relationships (*r* = 0.87). Assists and turnovers also rise together (*r* = 0.60), as do offensive rebounds and blocks (*r* = 0.54). Additionally, turnovers are positively correlated with personal fouls drawn (*r* = 0.61) and free throws made (*r* = 0.54). On the other side, steals seem to exhibit no linear correlation with any other variable included in this analysis.
 
 ### Player-Level Scatter Plot Matrix
 
