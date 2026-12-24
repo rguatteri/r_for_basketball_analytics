@@ -258,6 +258,8 @@ The barline plot ([`11_avg_reb_lba_players_top10.png`](plots_sc_reb_stocks/11_av
 | Mouhamet Rassoul Diouf | Bologna | 6.00 | 2.11 | 3.89 |
 | Ismael Kamagate | Varese | 6.00 | 2.67 | 3.33 |
 
+> ⚠️ Figures related to Ze'Rik Onyema (which moved from Scafati to Milano after Round 9) don't match those featured on the official LBA website. The reason is, `pbox_lba` discriminates between player’s performances for different clubs. By aggregating Onyema's rebounding data for both clubs, he collected 72 rebounds over 12 games (specifically, he collected 22 offensive rebounds and 50 defensive rebounds), therefore averaging 6 rebounds per game (10th league-wide), including ≈ 1.8 offensive rebounds and ≈ 4.2 defensive rebounds per game.
+
 Mike Tobey and Lajae Jones lead the league by a long shot, averaging ≈ 10.4 and ≈ 9.1 rebounds per game, respectively. Most notably, Tobey (the only LBA player averaging more than 10 rebounds per game) also leads the league in offensive rebounds per game (≈ 4.2), followed by Skylar Spencer with ≈ 3.1 (which is the 4th-best LBA rebounder, averaging ≈ 6.6 rebounds per game).
 
 As for Jones, he ranks first in terms of average defensive rebounds with ≈ 6.6, followed by Tobey with ≈ 6.2. Notably, Jones is also among the 10 best LBA scorers, ranking 5th.
