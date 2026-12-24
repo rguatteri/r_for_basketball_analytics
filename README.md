@@ -23,17 +23,20 @@ The project use methods from [Paola Zuccolotto and Marica Manisera’s Basketbal
 | [`04_player_profile`](04_player_profile/) | Player Profiles | Standardised radial plots for league leaders and Pallacanestro Reggiana players |
 | [`05_inequality`](05_inequality/) | Within-Team Inequality | Lorenz curves and Gini coefficients for scoring, rebounding, and assists, with cumulative contributions at the extremes |
 | [`06_patterns`](06_patterns/) | Correlation and Similarity | Correlation matrices, a scatterplot matrix, and player and team similarity maps using nonmetric multidimensional scaling |
+| [`07_cluster_analysis`](07_cluster_analysis/) | Cluster Analysis | K-means clustering of teams based on the Four Factors, and agglomerative hierarchical clustering of players based on per-40-minute statistics |
 
 ## Dependencies
 
 | R package | Used in |
 |---|---|
-| `BasketballAnalyzeR` | All six analysis scripts |
-| `dplyr` | [`00_data_preparation.R`](00_data/00_data_preparation/00_data_preparation.R) and all six analyses scripts |
-| `stringr` | [`00_data_preparation.R`](00_data/00_data_preparation/00_data_preparation.R) |
+| `BasketballAnalyzeR` | All seven analysis scripts |
+| `dplyr` | [`00_data.R`](00_data/00_data.R) and all seven analysis scripts |
+| `stringr` | [`00_data.R`](00_data/00_data.R) |
 | `gridExtra` | [`01_pace_rtgs_ff.R`](01_pace_rtgs_ff/01_pace_rtgs_ff.R); [`02_sc_reb_stocks.R`](02_sc_reb_stocks/02_sc_reb_stocks.R) |
 | `cowplot` | [`01_pace_rtgs_ff.R`](01_pace_rtgs_ff/01_pace_rtgs_ff.R); [`04_player_profile.R`](04_player_profile/04_player_profile.R); [`05_inequality.R`](05_inequality/05_inequality.R); [`06_patterns.R`](06_patterns/06_patterns.R) |
-| `ggnetwork`, `ggplotify` | [`05_inequality.R`](05_inequality/05_inequality.R); [`06_patterns.R`](06_patterns/06_patterns.R) |
+| `ggnetwork` | [`05_inequality.R`](05_inequality/05_inequality.R); [`06_patterns.R`](06_patterns/06_patterns.R) |
+| `ggplotify` | [`05_inequality.R`](05_inequality/05_inequality.R); [`06_patterns.R`](06_patterns/06_patterns.R); [`07_cluster_analysis.R`](07_cluster_analysis/07_cluster_analysis.R) |
+| `dendextend` | [`07_cluster_analysis.R`](07_cluster_analysis/07_cluster_analysis.R) |
 
 > **N.B.** `ggplot2` functions are used through BasketballAnalyzeR’s dependency on `ggplot2`.
 
@@ -42,7 +45,7 @@ The project use methods from [Paola Zuccolotto and Marica Manisera’s Basketbal
 ```r
 install.packages(c(
   "BasketballAnalyzeR", "dplyr", "stringr", "gridExtra",
-  "cowplot", "ggnetwork", "ggplotify"
+  "cowplot", "ggnetwork", "ggplotify", "dendextend"
 ))
 ```
 

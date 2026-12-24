@@ -56,9 +56,10 @@ The average scoring composition of each LBA team is visualized in the barline pl
 
 | Team | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 83.33 | 39.78 | 36.89 | 53.92 | 28.33 | 30.00 | 31.48 | 15.22 | 21.56 | 70.62 | 50.91 |
-| Teams Faced | 87.48 | 40.07 | 37.09 | 54.01 | 29.44 | 28.30 | 34.53 | 17.96 | 24.28 | 74.07 | 53.15 |
-| Teams Yet To Face | 89.76 | 42.59 | 38.80 | 54.88 | 30.22 | 28.06 | 36.08 | 16.94 | 22.37 | 75.87 | 54.38 |
+| Pallacanestro Reggiana | 81.75 | 38.17 | 37.33 | 51.12 | 29.75 | 30.75 | 32.25 | 13.83 | 20.17 | 68.60 | 49.88 |
+| Teams Faced | 89.26 | 41.29 | 37.63 | 54.89 | 29.71 | 28.37 | 34.86 | 18.26 | 24.39 | 74.96 | 53.76 |
+| Teams Yet To Face | 86.53 | 41.67 | 38.33 | 54.47 | 29.92 | 29.17 | 34.15 | 14.94 | 19.81 | 75.72 | 52.97 |
+| League Average | 88.28 | 41.17 | 37.74 | 54.57 | 29.75 | 28.67 | 34.56 | 17.36 | 23.27 | 74.70 | 53.37 |
 
 It is worth noting that on average, Pallacanestro Reggiana attempts 30 threes per game (the 6th-most league-wide), yet it only shoots with ≈ 31.5% from the 3-point line (the second-least league-wide and leading only Udine, which is shooting with ≈ 29.3% from the 3-point line). Additionally, it only averages ≈ 21.6 free throw attempts per game (the 4th-least league-wide, tied with Napoli and leading only BC Roma and Udine with ≈ 19.2 and 18.9, respectively), converting them with FT% ≈ 70.6% (third-least league-wide and leading only Varese and Scafati, shooting with ≈ 70.5% and 65.5%, respectively, from the free throw line).
 
@@ -72,9 +73,10 @@ On average, opponents scored 86 points per game against Pallacanestro Reggiana, 
 
 | Team | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 86.00 | 33.78 | 31.44 | 53.71 | 31.33 | 30.67 | 34.06 | 20.89 | 27.22 | 76.73 | 52.42 |
-| Teams Faced | 88.64 | 42.17 | 38.60 | 54.66 | 29.33 | 28.05 | 34.98 | 17.14 | 23.26 | 73.38 | 53.67 |
-| Teams Yet To Face | 87.57 | 40.44 | 37.43 | 54.00 | 29.89 | 28.31 | 35.13 | 17.24 | 22.96 | 75.11 | 53.46 |
+| Pallacanestro Reggiana | 87.50 | 34.50 | 31.83 | 54.19 | 32.00 | 30.75 | 34.69 | 21.00 | 27.42 | 76.60 | 53.13 |
+| Teams Faced | 88.04 | 41.75 | 38.42 | 54.30 | 29.00 | 28.47 | 34.02 | 17.29 | 23.19 | 74.45 | 52.88 |
+| Teams Yet To Face | 89.50 | 41.06 | 37.03 | 55.35 | 32.00 | 28.75 | 36.98 | 16.44 | 22.19 | 73.95 | 55.44 |
+| League Average | 88.28 | 41.17 | 37.74 | 54.49 | 29.75 | 28.67 | 34.61 | 17.36 | 23.27 | 74.49 | 53.37 |
 
 Most notably, Pallacanestro Reggiana concedes the second-least 2-point attempts per game (≈ 31.4; only Napoli allows less, with ≈ 30.2), yet it allows its opponents the third-most 3-point attempts per game (≈ 30.7; only BC Roma and Treviso concede more, with ≈ 30.9 and 32.8, respectively). Additionally, it concedes the third-most free throw attempts per game (≈ 27.2; only BC Roma and Napoli concede more, with ≈ 27.9 and ≈ 31.3, respectively), and the third-highest free throw percentage (≈ 76.7%; only Maxima Roma and Napoli concede more, with ≈ 80.3% and ≈ 80.5%, respectively).
 
@@ -86,15 +88,18 @@ The barline plot ([`03_gbg_sc_team.png`](plots_sc_reb_stocks/03_gbg_sc_team.png)
 
 | Opponent | PTS | P2S | P2A | P2% | P3S | P3A | P3% | FTM | FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 - Trento | 78 | 30 | 32 | 46.90 | 39 | 36 | 36.10 | 9 | 14 | 64.30 | 50.70 |
-| 2 - Napoli | 93 | 26 | 29 | 44.80 | 39 | 32 | 40.60 | 28 | 38 | 73.70 | 53.30 |
-| 3 - Tortona | 93 | 46 | 38 | 60.50 | 24 | 29 | 27.60 | 23 | 30 | 76.70 | 52.20 |
-| 4 - Verona | 81 | 40 | 35 | 57.10 | 30 | 30 | 33.30 | 11 | 16 | 68.80 | 53.80 |
-| 5 - Cantù | 81 | 36 | 41 | 43.90 | 33 | 28 | 39.30 | 12 | 18 | 66.70 | 50.00 |
-| 6 - Treviso | 68 | 36 | 39 | 46.20 | 15 | 33 | 15.20 | 17 | 27 | 63.00 | 35.40 |
-| 7 - Venezia | 78 | 54 | 42 | 64.30 | 12 | 30 | 13.30 | 12 | 15 | 80.00 | 45.80 |
-| 8 - Varese | 84 | 48 | 38 | 63.20 | 24 | 24 | 33.30 | 12 | 19 | 63.20 | 58.10 |
-| 9 - Trieste | 94 | 42 | 38 | 55.30 | 39 | 28 | 46.40 | 13 | 17 | 76.50 | 61.40 |
+| 01 - Trento | 78 | 30 | 32 | 46.90 | 39 | 36 | 36.10 | 9 | 14 | 64.30 | 50.70 |
+| 02 - Napoli | 93 | 26 | 29 | 44.80 | 39 | 32 | 40.60 | 28 | 38 | 73.70 | 53.30 |
+| 03 - Tortona | 93 | 46 | 38 | 60.50 | 24 | 29 | 27.60 | 23 | 30 | 76.70 | 52.20 |
+| 04 - Verona | 81 | 40 | 35 | 57.10 | 30 | 30 | 33.30 | 11 | 16 | 68.80 | 53.80 |
+| 05 - Cantù | 81 | 36 | 41 | 43.90 | 33 | 28 | 39.30 | 12 | 18 | 66.70 | 50.00 |
+| 06 - Treviso | 68 | 36 | 39 | 46.20 | 15 | 33 | 15.20 | 17 | 27 | 63.00 | 35.40 |
+| 07 - Venezia | 78 | 54 | 42 | 64.30 | 12 | 30 | 13.30 | 12 | 15 | 80.00 | 45.80 |
+| 08 - Varese | 84 | 48 | 38 | 63.20 | 24 | 24 | 33.30 | 12 | 19 | 63.20 | 58.10 |
+| 09 - Trieste | 94 | 42 | 38 | 55.30 | 39 | 28 | 46.40 | 13 | 17 | 76.50 | 61.40 |
+| 10 - Maxima Roma | 89 | 40 | 36 | 55.60 | 42 | 38 | 36.80 | 7 | 11 | 63.60 | 55.40 |
+| 11 - Milano | 64 | 26 | 38 | 34.20 | 27 | 32 | 28.10 | 11 | 16 | 68.80 | 37.90 |
+| 12 - Bologna | 78 | 34 | 42 | 40.50 | 33 | 29 | 37.90 | 11 | 21 | 52.40 | 47.20 |
 
 The most efficient shooting performance of Pallacanestro Reggiana came against Trieste on Round 9 (eFG% Off ≈ 61.4%), following that against Varese on Round 8 (eFG% Off ≈ 58.1%, the second-most efficient). Interestingly, these two shooting performances came right after the two worst ones, which occurred on Round 6 (eFG% Off ≈ 35.4%) and 7 (eFG% Off ≈ 45.8%) against Treviso and Venezia, respectively. Over these four games, Pallacanestro Reggiana indeed scored increasingly more points (68, 78, 84, and 94); more in detail, over Rounds 7, 8, and 9, the number of points scored from 2-pointers kept decreasing (54, 48, and 42, respectively; first, second-, and 4th-best, respectively), while those scored from 3-pointers kept increasing (12, 24, and 39, respectively; worst, 6th, and best, respectively).
 
@@ -106,15 +111,18 @@ The barline plot ([`04_gbg_sc_team_opp.png`](plots_sc_reb_stocks/04_gbg_sc_team_
 
 | Opponent | PTS | P2S | P2A | P2% | P3S | P3A | P3% | FTM | FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 - Trento | 83 | 24 | 22 | 54.55 | 36 | 38 | 31.58 | 23 | 27 | 85.19 | 50 |
-| 2 - Napoli | 99 | 38 | 31 | 61.29 | 30 | 27 | 37.04 | 31 | 36 | 86.11 | 58.60 |
-| 3 - Tortona | 86 | 40 | 40 | 50.00 | 30 | 25 | 40.00 | 16 | 22 | 72.73 | 53.80 |
-| 4 - Verona | 94 | 38 | 29 | 65.52 | 33 | 33 | 33.33 | 23 | 29 | 79.31 | 57.30 |
-| 5 - Cantù | 60 | 36 | 39 | 46.15 | 15 | 25 | 20.00 | 9 | 19 | 47.37 | 39.80 |
-| 6 - Treviso | 81 | 28 | 35 | 40.00 | 30 | 30 | 33.33 | 23 | 30 | 76.67 | 44.60 |
-| 7 - Venezia | 83 | 30 | 31 | 48.39 | 30 | 32 | 31.25 | 23 | 31 | 74.19 | 47.60 |
-| 8 - Varese | 99 | 44 | 30 | 73.33 | 42 | 32 | 43.75 | 13 | 20 | 65.00 | 69.40 |
-| 9 - Trieste | 89 | 26 | 26 | 50.00 | 36 | 34 | 35.29 | 27 | 31 | 87.10 | 51.70 |
+| 01 - Trento | 83 | 24 | 22 | 54.55 | 36 | 38 | 31.58 | 23 | 27 | 85.19 | 50.00 |
+| 02 - Napoli | 99 | 38 | 31 | 61.29 | 30 | 27 | 37.04 | 31 | 36 | 86.11 | 58.60 |
+| 03 - Tortona | 86 | 40 | 40 | 50.00 | 30 | 25 | 40.00 | 16 | 22 | 72.73 | 53.80 |
+| 04 - Verona | 94 | 38 | 29 | 65.52 | 33 | 33 | 33.33 | 23 | 29 | 79.31 | 57.30 |
+| 05 - Cantù | 60 | 36 | 39 | 46.15 | 15 | 25 | 20.00 | 9 | 19 | 47.37 | 39.80 |
+| 06 - Treviso | 81 | 28 | 35 | 40.00 | 30 | 30 | 33.33 | 23 | 30 | 76.67 | 44.60 |
+| 07 - Venezia | 83 | 30 | 31 | 48.39 | 30 | 32 | 31.25 | 23 | 31 | 74.19 | 47.60 |
+| 08 - Varese | 99 | 44 | 30 | 73.33 | 42 | 32 | 43.75 | 13 | 20 | 65.00 | 69.40 |
+| 09 - Trieste | 89 | 26 | 26 | 50.00 | 36 | 34 | 35.29 | 27 | 31 | 87.10 | 51.70 |
+| 10 - Maxima Roma | 90 | 44 | 39 | 56.41 | 18 | 25 | 24.00 | 28 | 40 | 70.00 | 48.40 |
+| 11 - Milano | 79 | 30 | 29 | 51.72 | 27 | 26 | 34.62 | 22 | 23 | 95.65 | 51.80 |
+| 12 - Bologna | 107 | 36 | 31 | 58.06 | 57 | 42 | 45.24 | 14 | 21 | 66.67 | 63.70 |
 
 Between Round 5 and Round 8, Pallacanestro Reggiana conceded an increasingly higher eFG% (≈ 39.8%, ≈ 44.6%, ≈ 47.6%, and ≈ 69.4%, against Cantù, Treviso, Venezia, and Varese, respectively). Additionally, Varese and Napoli each scored 99 points, but in different ways: Varese scored 42 points from beyond the arc; Napoli scored 31 at the free throw line.
 
@@ -126,16 +134,16 @@ The barline plot ([`05_avg_sc_lba_players_top10.png`](plots_sc_reb_stocks/05_avg
 
 | Player | Team | GP | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Quincy Olivari | Trento | 9 | 21.56 | 5.56 | 5.89 | 47.17 | 12.00 | 9.33 | 42.86 | 4.00 | 4.89 | 81.82 | 57.66 |
-| Hunter Hale | Varese | 9 | 21.22 | 5.11 | 6.00 | 42.59 | 12.00 | 10.33 | 38.71 | 4.11 | 4.78 | 86.05 | 52.38 |
-| DeWayne Russell | Treviso | 9 | 18.89 | 9.78 | 9.11 | 53.66 | 5.33 | 5.22 | 34.04 | 3.78 | 4.22 | 89.47 | 52.71 |
-| JP Macura | Treviso | 9 | 18.22 | 8.00 | 7.33 | 54.55 | 7.00 | 6.89 | 33.87 | 3.22 | 4.00 | 80.56 | 52.73 |
-| Lajae Jones | Trieste | 9 | 18.22 | 6.00 | 6.56 | 45.76 | 8.67 | 8.22 | 35.14 | 3.56 | 4.67 | 76.19 | 49.62 |
-| Jahmi'us Ramsey | Napoli | 7 | 17.71 | 6.57 | 6.14 | 53.49 | 7.71 | 5.86 | 43.90 | 3.43 | 3.86 | 88.89 | 59.52 |
-| Niccolò Mannion | BC Roma | 9 | 17.67 | 6.89 | 5.67 | 60.78 | 7.33 | 6.67 | 36.67 | 3.44 | 3.89 | 88.57 | 57.66 |
-| Raequan Battle | Udine | 9 | 17.33 | 7.11 | 6.33 | 56.14 | 6.33 | 7.67 | 27.54 | 3.89 | 4.33 | 89.74 | 48.02 |
-| Langston Galloway | Trieste | 9 | 16.78 | 3.78 | 4.78 | 39.53 | 10.00 | 8.00 | 41.67 | 3.00 | 3.44 | 87.10 | 53.91 |
-| Charlie Edward Moore | Scafati | 8 | 16.62 | 6.50 | 6.38 | 50.98 | 6.75 | 4.75 | 47.37 | 3.38 | 5.00 | 67.50 | 59.55 |
+| Hunter Hale | Varese | 12 | 22.08 | 5.50 | 5.75 | 47.83 | 12.50 | 10.58 | 39.37 | 4.08 | 4.58 | 89.09 | 55.10 |
+| Quincy Olivari | Trento | 12 | 19.33 | 5.17 | 5.42 | 47.69 | 10.00 | 8.92 | 37.38 | 4.17 | 5.17 | 80.65 | 52.91 |
+| DeWayne Russell | Treviso | 12 | 19.00 | 9.67 | 9.58 | 50.43 | 4.50 | 5.08 | 29.51 | 4.83 | 5.50 | 87.88 | 48.30 |
+| Raequan Battle | Udine | 12 | 18.50 | 7.33 | 6.58 | 55.70 | 7.50 | 7.50 | 33.33 | 3.67 | 4.08 | 89.80 | 52.66 |
+| Lajae Jones | Trieste | 12 | 18.33 | 6.50 | 6.75 | 48.15 | 8.00 | 8.00 | 33.33 | 3.83 | 4.92 | 77.97 | 49.15 |
+| Charlie Edward Moore | Scafati | 11 | 17.91 | 7.09 | 6.73 | 52.70 | 6.27 | 5.18 | 40.35 | 4.55 | 5.82 | 78.12 | 56.11 |
+| Niccolò Mannion | BC Roma | 12 | 17.50 | 7.00 | 6.08 | 57.53 | 7.00 | 6.33 | 36.84 | 3.50 | 3.92 | 89.36 | 56.38 |
+| JP Macura | Treviso | 10 | 17.20 | 7.60 | 7.30 | 52.05 | 6.60 | 6.60 | 33.33 | 3.00 | 3.80 | 78.95 | 51.08 |
+| Colbey Ross | Trieste | 12 | 16.75 | 7.00 | 5.92 | 59.15 | 4.00 | 4.67 | 28.57 | 5.75 | 7.00 | 82.14 | 51.97 |
+| Jaylen Barford | Reggio Emilia | 12 | 16.50 | 8.17 | 8.75 | 46.67 | 6.00 | 7.08 | 28.24 | 2.33 | 3.08 | 75.68 | 44.74 |
 
 Quincy Olivari and Hunter Hale each average 12 points from three-pointers (the most league-wide) on ≈ 9.3 and ≈ 10.3 attempts per game, respectively (second-most and the most league-wide, respectively), helping them lead the league at ≈ 21.6 and ≈ 21.2 points per game, respectively. Notably, Olivari shoots with eFG% ≈ 57.7%, the third-highest among the 10 best LBA scorers and trailing only Jahmi'us Ramsey and Charlie Moore (which are shooting with eFG% ≈ 59.6% and ≈ 59.5%, respectively).
 
@@ -149,16 +157,16 @@ The barline plot ([`06_avg_sc_team_players.png`](plots_sc_reb_stocks/06_avg_sc_t
 
 | Player | GP | AVG PTS | AVG P2S | AVG P2A | P2% | AVG P3S | AVG P3A | P3% | AVG FTS | AVG FTA | FT% | eFG% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Jaylen Barford | 9 | 16.00 | 8.22 | 8.78 | 46.84 | 5.33 | 6.89 | 25.81 | 2.44 | 3.22 | 75.86 | 43.26 |
-| Riccardo Visconti | 9 | 11.00 | 3.33 | 2.78 | 60.00 | 5.00 | 4.89 | 34.09 | 2.67 | 2.78 | 96.00 | 54.35 |
-| Jaime Echenique | 8 | 8.75 | 7.75 | 5.75 | 67.39 | 0.00 | 0.00 | 0.00 | 1.00 | 2.38 | 42.11 | 67.39 |
-| Luca Severini | 9 | 8.33 | 1.78 | 1.33 | 66.67 | 5.67 | 4.56 | 41.46 | 0.89 | 1.22 | 72.73 | 63.21 |
+| Jaylen Barford | 12 | 16.50 | 8.17 | 8.75 | 46.67 | 6.00 | 7.08 | 28.24 | 2.33 | 3.08 | 75.68 | 44.74 |
+| Troy Caupain | 6 | 12.50 | 5.00 | 5.50 | 45.45 | 5.50 | 5.50 | 33.33 | 2.00 | 2.67 | 75.00 | 47.73 |
+| Riccardo Visconti | 12 | 9.92 | 3.33 | 2.92 | 57.14 | 4.25 | 4.50 | 31.48 | 2.33 | 2.75 | 84.85 | 51.12 |
 | Rob Edwards | 8 | 8.00 | 3.50 | 4.50 | 38.89 | 2.62 | 3.00 | 29.17 | 1.88 | 2.38 | 78.95 | 40.83 |
-| Derek Ogbeide | 8 | 7.25 | 5.25 | 4.12 | 63.64 | 0.00 | 0.00 | 0.00 | 2.00 | 3.25 | 61.54 | 63.64 |
-| Speedy Smith | 5 | 7.00 | 1.60 | 1.60 | 50.00 | 2.40 | 3.40 | 23.53 | 3.00 | 4.00 | 75.00 | 40.00 |
-| JT Thor | 9 | 6.33 | 4.00 | 4.11 | 48.65 | 1.67 | 2.89 | 19.23 | 0.67 | 1.33 | 50.00 | 40.48 |
-| Lorenzo Uglietti | 9 | 5.89 | 2.89 | 2.78 | 52.00 | 2.00 | 1.22 | 54.55 | 1.00 | 1.78 | 56.25 | 61.11 |
-| Tomas Woldetensae | 5 | 2.80 | 1.60 | 1.20 | 66.67 | 1.20 | 2.80 | 14.29 | 0.00 | 0.40 | 0.00 | 35.00 |
+| Jaime Echenique | 11 | 7.91 | 6.91 | 5.55 | 62.30 | 0.00 | 0.00 | 0.00 | 1.00 | 2.00 | 50.00 | 62.30 |
+| Speedy Smith | 8 | 7.75 | 1.25 | 1.38 | 45.45 | 4.12 | 3.88 | 35.48 | 2.38 | 3.25 | 73.08 | 51.19 |
+| Luca Severini | 11 | 7.55 | 1.64 | 1.36 | 60.00 | 5.18 | 4.45 | 38.78 | 0.73 | 1.18 | 61.54 | 58.59 |
+| Derek Ogbeide | 11 | 6.91 | 5.09 | 4.36 | 58.33 | 0.00 | 0.00 | 0.00 | 1.82 | 3.00 | 60.61 | 58.33 |
+| JT Thor | 12 | 6.42 | 4.17 | 4.17 | 50.00 | 1.75 | 2.67 | 21.88 | 0.50 | 1.00 | 50.00 | 43.29 |
+| Lorenzo Uglietti | 12 | 5.67 | 2.83 | 2.83 | 50.00 | 2.00 | 1.42 | 47.06 | 0.83 | 1.50 | 55.56 | 56.86 |
 
 Barford also leads in average points scored from two-pointers with ≈ 8.2, followed by Jaime Echenique with ≈ 7.8 (whose scoring is predominantly from two-pointers). The same goes for average two-pointers attempted (≈ 8.8 and ≈ 5.8, respectively).
 
@@ -177,9 +185,10 @@ Pallacanestro Reggiana collects ≈ 35.8 rebounds per game, below the per-game a
 
 | Team | AVG REB | AVG OREB | AVG DREB | REB% |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 35.78 | 12.33 | 23.44 | 30.66 |
-| Teams Faced | 37.01 | 12.26 | 24.75 | 33.25 |
-| Teams Yet To Face | 37.17 | 12.06 | 25.11 | 32.82 |
+| Pallacanestro Reggiana | 36.17 | 12.83 | 23.33 | 30.86 |
+| Teams Faced | 37.49 | 12.07 | 25.42 | 32.62 |
+| Teams Yet To Face | 37.33 | 11.92 | 25.42 | 31.76 |
+| League Average | 37.38 | 12.09 | 25.29 | 32.35 |
 
 More in detail, Pallacanestro Reggiana collects ≈ 12.3 offensive rebounds (8th league-wide), and ≈ 23.4 defensive rebounds per game (the 4th-least league-wide and leading only Scafati, Varese, and Napoli, which average ≈ 23.3, ≈ 23.1, and ≈ 21.7 offensive rebounds per game, respectively). Additionally, it records REB% Off ≈ 30.7% (the 4th-lowest league-wide and leading only Scafati, Tortona, and Cantù, which record REB% Off = 30.6%, ≈ 29.4%, and ≈ 26.6%, respectively; notably, Tortona and Cantù are the only teams in the league with REB% Off < 30%).
 
@@ -193,9 +202,10 @@ On average, Pallacanestro Reggiana concedes ≈ 39.9 rebounds per game, above th
 
 | Team | AVG REB | AVG OREB | AVG DREB | REB% |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 39.89 | 12.00 | 27.89 | 33.86 |
-| Teams Faced | 37.09 | 12.51 | 24.58 | 33.52 |
-| Teams Yet To Face | 36.37 | 11.74 | 24.63 | 31.73 |
+| Pallacanestro Reggiana | 41.00 | 12.25 | 28.75 | 34.43 |
+| Teams Faced | 37.27 | 12.34 | 24.93 | 32.62 |
+| Teams Yet To Face | 36.61 | 11.03 | 25.58 | 30.22 |
+| League Average | 37.38 | 12.09 | 25.29 | 32.28 |
 
 Among LBA teams, Verona is the team conceding the lowest number of rebounds (≈ 32.3) and defensive rebounds (≈ 21.6) to the opponents, along with the third-lowest number of offensive rebounds (≈ 10.8, trailing only Udine and Scafati with ≈ 10.3 and ≈ 9.1, respectively). Udine and Scafati are indeed the teams conceding the lowest REB% Off to their respective opponents (≈ 28.9% and ≈ 28.1%, respectively), and the only ones conceding REB% Off < 30%.
 
@@ -207,15 +217,18 @@ The barline plot ([`09_gbg_reb_team.png`](plots_sc_reb_stocks/09_gbg_reb_team.pn
 
 | Opponent | REB | REB Ranking | OREB | OREB Ranking | DREB | DREB Off Ranking | REB% | REB% Ranking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 - Trento | 34 | 5 | 11 | 5 | 23 | 6 | 26.83 | 7 |
-| 2 - Napoli | 34 | 5 | 16 | 2 | 18 | 7 | 39.02 | 2 |
-| 3 - Tortona | 39 | 2 | 8 | 9 | 31 | 1 | 19.51 | 9 |
-| 4 - Verona | 24 | 9 | 9 | 7 | 15 | 9 | 25.71 | 8 |
-| 5 - Cantù | 38 | 4 | 12 | 4 | 26 | 3 | 27.91 | 5 |
-| 6 - Treviso | 53 | 1 | 22 | 1 | 31 | 1 | 42.31 | 1 |
-| 7 - Venezia | 39 | 2 | 14 | 3 | 25 | 4 | 34.15 | 3 |
-| 8 - Varese | 27 | 8 | 9 | 7 | 18 | 7 | 27.27 | 6 |
-| 9 - Trieste | 34 | 5 | 10 | 6 | 24 | 5 | 28.57 | 4 |
+| 01 - Trento | 34 | 8 | 11 | 7 | 23 | 8 | 26.83 | 10 |
+| 02 - Napoli | 34 | 8 | 16 | 3 | 18 | 10 | 39.02 | 2 |
+| 03 - Tortona | 39 | 2 | 8 | 12 | 31 | 1 | 19.51 | 12 |
+| 04 - Verona | 24 | 12 | 9 | 10 | 15 | 12 | 25.71 | 11 |
+| 05 - Cantù | 38 | 4 | 12 | 6 | 26 | 3 | 27.91 | 7 |
+| 06 - Treviso | 53 | 1 | 22 | 1 | 31 | 1 | 42.31 | 1 |
+| 07 - Venezia | 39 | 2 | 14 | 4 | 25 | 4 | 34.15 | 4 |
+| 08 - Varese | 27 | 11 | 9 | 10 | 18 | 10 | 27.27 | 9 |
+| 09 - Trieste | 34 | 8 | 10 | 9 | 24 | 6 | 28.57 | 5 |
+| 10 - Maxima Roma | 36 | 7 | 11 | 7 | 25 | 4 | 27.50 | 8 |
+| 11 - Milano | 38 | 4 | 14 | 4 | 24 | 6 | 28.57 | 5 |
+| 12 - Bologna | 38 | 4 | 18 | 2 | 20 | 9 | 37.50 | 3 |
 
 Consistent with league-wide findings, Pallacanestro Reggiana’s best and worst rebounding games came against Treviso (Round 6) and Verona (Round 4), respectively. On Round 6, Pallacanestro Reggiana collected 53 rebounds, including 22 offensive rebounds and 31 defensive rebounds, along with REB% Off ≈ 42.3%. Conversely, on Round 4, it secured just 24 total rebounds, including 9 offensive rebounds and 15 defensive rebounds, along with REB% Off ≈ 25.7% (the latter is the second-least season-long, leading only that against Tortona on Round 3, with ≈ 19.5%).
 
@@ -227,15 +240,18 @@ The barline plot ([`10_gbg_reb_team_opp.png`](plots_sc_reb_stocks/10_gbg_reb_tea
 
 | Opponent | REB | REB Ranking | OREB | OREB Ranking | DREB | DREB Off Ranking | REB% | REB% Ranking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 - Trento | 40 | 5 | 10 | 7 | 30 | 3 | 30.30 | 7 |
-| 2 - Napoli | 37 | 7 | 12 | 4 | 25 | 7 | 40.00 | 3 |
-| 3 - Tortona | 41 | 3 | 8 | 9 | 33 | 1 | 20.51 | 9 |
-| 4 - Verona | 39 | 6 | 13 | 3 | 26 | 6 | 46.43 | 1 |
-| 5 - Cantù | 49 | 1 | 18 | 1 | 31 | 2 | 40.91 | 2 |
-| 6 - Treviso | 41 | 3 | 11 | 5 | 30 | 3 | 26.19 | 8 |
-| 7 - Venezia | 42 | 2 | 15 | 2 | 27 | 5 | 37.50 | 4 |
-| 8 - Varese | 34 | 9 | 10 | 7 | 24 | 9 | 35.71 | 5 |
-| 9 - Trieste | 36 | 8 | 11 | 5 | 25 | 7 | 31.43 | 6 |
+| 01 - Trento | 40 | 8 | 10 | 9 | 30 | 4 | 30.30 | 9 |
+| 02 - Napoli | 37 | 10 | 12 | 6 | 25 | 10 | 40.00 | 4 |
+| 03 - Tortona | 41 | 6 | 8 | 11 | 33 | 2 | 20.51 | 12 |
+| 04 - Verona | 39 | 9 | 13 | 5 | 26 | 9 | 46.43 | 1 |
+| 05 - Cantù | 49 | 1 | 18 | 1 | 31 | 3 | 40.91 | 3 |
+| 06 - Treviso | 41 | 6 | 11 | 7 | 30 | 4 | 26.19 | 10 |
+| 07 - Venezia | 42 | 4 | 15 | 4 | 27 | 8 | 37.50 | 6 |
+| 08 - Varese | 34 | 12 | 10 | 9 | 24 | 12 | 35.71 | 7 |
+| 09 - Trieste | 36 | 11 | 11 | 7 | 25 | 10 | 31.43 | 8 |
+| 10 - Maxima Roma | 45 | 3 | 16 | 2 | 29 | 7 | 39.02 | 5 |
+| 11 - Milano | 42 | 4 | 7 | 12 | 35 | 1 | 22.58 | 11 |
+| 12 - Bologna | 46 | 2 | 16 | 2 | 30 | 4 | 44.44 | 2 |
 
 Verona recovered 46.4% of its own misses against Reggiana. Conversely, Tortona recovered only 20.51% in Round 3, when each team recorded eight offensive rebounds.
 
@@ -247,16 +263,16 @@ The barline plot ([`11_avg_reb_lba_players_top10.png`](plots_sc_reb_stocks/11_av
 
 | Player | Team | AVG REB | AVG OREB | AVG DREB |
 | --- | --- | ---: | ---: | ---: |
-| Mike Tobey | Verona | 10.44 | 4.22 | 6.22 |
-| Lajae Jones | Trieste | 9.11 | 2.56 | 6.56 |
-| Ze'Rik Onyema | Scafati | 6.89 | 2.00 | 4.89 |
-| Skylar Spencer | Udine | 6.56 | 3.11 | 3.44 |
-| Dominik Olejniczak | Tortona | 6.33 | 2.56 | 3.78 |
-| Miro Bilan | Maxima Roma | 6.22 | 2.78 | 3.44 |
-| Jordan Bayehe | Trento | 6.12 | 2.00 | 4.12 |
-| Brekkott Chapman | Treviso | 6.11 | 2.44 | 3.67 |
-| Mouhamet Rassoul Diouf | Bologna | 6.00 | 2.11 | 3.89 |
-| Ismael Kamagate | Varese | 6.00 | 2.67 | 3.33 |
+| Mike Tobey | Verona | 9.64 | 3.91 | 5.73 |
+| Lajae Jones | Trieste | 8.75 | 2.33 | 6.42 |
+| Miro Bilan | Maxima Roma | 7.17 | 2.92 | 4.25 |
+| Ze'Rik Onyema | Scafati | 7.11 | 2.00 | 5.11 |
+| Brekkott Chapman | Treviso | 6.67 | 2.25 | 4.42 |
+| Dominik Olejniczak | Tortona | 6.42 | 2.58 | 3.83 |
+| Mouhamet Rassoul Diouf | Bologna | 6.33 | 2.33 | 4.00 |
+| Skylar Spencer | Udine | 6.25 | 2.75 | 3.50 |
+| Ismael Kamagate | Varese | 6.08 | 2.75 | 3.33 |
+| Jordan Bayehe | Trento | 6.00 | 2.00 | 4.00 |
 
 > ⚠️ Figures related to Ze'Rik Onyema (which moved from Scafati to Milano after Round 9) don't match those featured on the official LBA website. The reason is, `pbox_lba` discriminates between player’s performances for different clubs. By aggregating Onyema's rebounding data for both clubs, he collected 72 rebounds over 12 games (specifically, he collected 22 offensive rebounds and 50 defensive rebounds), therefore averaging 6 rebounds per game (10th league-wide), including ≈ 1.8 offensive rebounds and ≈ 4.2 defensive rebounds per game.
 
@@ -272,16 +288,16 @@ The barline plot ([`12_avg_reb_team_players.png`](plots_sc_reb_stocks/12_avg_reb
 
 | Player | AVG REB | AVG OREB | AVG DREB |
 | --- | ---: | ---: | ---: |
-| Derek Ogbeide | 5.88 | 1.50 | 4.38 |
-| JT Thor | 4.00 | 1.33 | 2.67 |
-| Luca Severini | 3.78 | 1.78 | 2.00 |
-| Jaime Echenique | 3.75 | 0.88 | 2.88 |
-| Jaylen Barford | 3.67 | 1.00 | 2.67 |
-| Lorenzo Uglietti | 3.22 | 1.33 | 1.89 |
-| Speedy Smith | 3.00 | 0.20 | 2.80 |
+| Derek Ogbeide | 5.55 | 1.73 | 3.82 |
+| JT Thor | 4.25 | 1.67 | 2.58 |
+| Luca Severini | 3.82 | 1.64 | 2.18 |
+| Jaylen Barford | 3.75 | 0.83 | 2.92 |
+| Troy Caupain | 3.67 | 1.00 | 2.67 |
+| Jaime Echenique | 3.45 | 1.09 | 2.36 |
+| Lorenzo Uglietti | 3.33 | 1.33 | 2.00 |
 | Rob Edwards | 2.75 | 0.88 | 1.88 |
-| Tomas Woldetensae | 2.20 | 0.80 | 1.40 |
-| Riccardo Visconti | 2.11 | 0.78 | 1.33 |
+| Speedy Smith | 2.62 | 0.62 | 2.00 |
+| Riccardo Visconti | 2.08 | 0.92 | 1.17 |
 
 Ogbeide also leads the players included in the analysis in average defensive rebounds with ≈ 4.4, followed by Jaime Echenique (≈ 2.9) and Speedy Smith (2.8). Severini leads the players included in the analysis in average offensive rebounds with ≈ 1.8, followed by Ogbeide (1.5), Thor, and Lorenzo Uglietti (the latter two tied at ≈ 1.3).
 
@@ -298,9 +314,10 @@ Pallacanestro Reggiana averages ≈ 10.9 stocks per game, above the per-game ave
 
 | Team | AVG STOCKS | AVG STL | AVG BLK | TO Ratio |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 10.89 | 7.89 | 3.00 | 17.59 |
-| Teams Faced | 8.59 | 6.12 | 2.47 | 17.28 |
-| Teams Yet To Face | 9.15 | 6.70 | 2.44 | 16.26 |
+| Pallacanestro Reggiana | 10.58 | 7.50 | 3.08 | 17.21 |
+| Teams Faced | 9.03 | 6.51 | 2.51 | 16.80 |
+| Teams Yet To Face | 8.69 | 6.56 | 2.14 | 17.69 |
+| League Average | 9.06 | 6.58 | 2.48 | 17.00 |
 
 Specifically, Pallacanestro Reggiana averages ≈ 7.9 steals (the second-most league-wide, trailing only Varese with 8) and 3 blocks per game (the 5th-most league-wide, tied with Cantù and trailing Trieste, Verona, Bologna, and Milano with ≈ 3.1, ≈ 3.3, ≈ 3.6, and ≈ 4.1, respectively).
 
@@ -318,9 +335,10 @@ On average, Pallacanestro Reggiana concedes ≈ 8.9 stocks per game, above the p
 
 | Team | AVG STOCKS | AVG STL | AVG BLK | TO Ratio |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 8.89 | 6.89 | 2.00 | 19.57 |
-| Teams Faced | 9.14 | 6.58 | 2.56 | 16.49 |
-| Teams Yet To Face | 8.67 | 6.19 | 2.48 | 17.12 |
+| Pallacanestro Reggiana | 9.08 | 6.75 | 2.33 | 18.94 |
+| Teams Faced | 8.85 | 6.48 | 2.38 | 16.84 |
+| Teams Yet To Face | 9.89 | 6.94 | 2.94 | 16.91 |
+| League Average | 9.06 | 6.58 | 2.48 | 16.99 |
 
 More in detail, Pallacanestro Reggiana concedes ≈ 6.9 steals (the 6th-most in the league) and 2 blocks per game (the third-least league-wide, tied with Maxima Roma and trailing only Bologna and Venezia with ≈ 1.7 and ≈ 1.6, respectively). Compared to opponents' averages, it concedes less steals and more blocks per game.
 
@@ -334,15 +352,18 @@ The barline plot ([`15_gbg_stocks_team.png`](plots_sc_reb_stocks/15_gbg_stocks_t
 
 | Opponent | STOCKS | STOCKS Ranking | STL | STL Ranking | BLK | BLK Ranking | TOV | TOV Ranking | TO Ratio | TO Ratio Ranking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 - Trento | 11 | 3 | 10 | 3 | 1 | 8 | 19 | 1 | 23.13 | 1 |
-| 2 - Napoli | 10 | 5 | 8 | 4 | 2 | 5 | 16 | 3 | 20.59 | 4 |
-| 3 - Tortona | 11 | 3 | 6 | 6 | 5 | 1 | 5 | 9 | 6.48 | 9 |
-| 4 - Verona | 8 | 9 | 6 | 6 | 2 | 5 | 14 | 6 | 18.17 | 6 |
-| 5 - Cantù | 13 | 2 | 11 | 2 | 2 | 5 | 12 | 7 | 15.60 | 7 |
-| 6 - Treviso | 9 | 7 | 4 | 9 | 5 | 1 | 15 | 5 | 19.51 | 5 |
-| 7 - Venezia | 10 | 5 | 6 | 6 | 4 | 4 | 8 | 8 | 11.02 | 8 |
-| 8 - Varese | 9 | 7 | 8 | 4 | 1 | 8 | 16 | 3 | 20.68 | 3 |
-| 9 - Trieste | 17 | 1 | 12 | 1 | 5 | 1 | 18 | 2 | 22.09 | 2 |
+| 01 - Trento | 11 | 4 | 10 | 4 | 1 | 10 | 19 | 1 | 23.13 | 1 |
+| 02 - Napoli | 10 | 6 | 8 | 5 | 2 | 7 | 16 | 4 | 20.59 | 5 |
+| 03 - Tortona | 11 | 4 | 6 | 7 | 5 | 1 | 5 | 12 | 6.48 | 12 |
+| 04 - Verona | 8 | 11 | 6 | 7 | 2 | 7 | 14 | 7 | 18.17 | 7 |
+| 05 - Cantù | 13 | 3 | 11 | 2 | 2 | 7 | 12 | 8 | 15.60 | 8 |
+| 06 - Treviso | 9 | 8 | 4 | 11 | 5 | 1 | 15 | 6 | 19.51 | 6 |
+| 07 - Venezia | 10 | 6 | 6 | 7 | 4 | 5 | 8 | 11 | 11.02 | 11 |
+| 08 - Varese | 9 | 8 | 8 | 5 | 1 | 10 | 16 | 4 | 20.68 | 4 |
+| 09 - Trieste | 17 | 1 | 12 | 1 | 5 | 1 | 18 | 2 | 22.09 | 3 |
+| 10 - Maxima Roma | 4 | 12 | 3 | 12 | 1 | 10 | 10 | 9 | 12.85 | 9 |
+| 11 - Milano | 16 | 2 | 11 | 2 | 5 | 1 | 18 | 2 | 22.21 | 2 |
+| 12 - Bologna | 9 | 8 | 5 | 10 | 4 | 5 | 9 | 10 | 12.63 | 10 |
 
 Pallacanestro Reggiana’s steals rose from four to six, eight, and finally 12 over Rounds 6 to 9. Its 12 steals and 5 blocks against Trieste both were the team's highest; however, it also committed 18 turnovers in that game (the team's second-highest, behind Round 1's 19 only). On the other side, on Round 3 (against Tortona), Pallacanestro Reggiana recorded just five turnovers, with a TO Ratio of just ≈ 6.5 (both season-lows). Furthermore, on Round 1 (against Trento), it managed to suffer no blocks (the only such instance so far).
 
@@ -354,15 +375,18 @@ The barline plot ([`16_gbg_stocks_team_opp.png`](plots_sc_reb_stocks/16_gbg_stoc
 
 | Opponent | STOCKS | STOCKS Ranking | STL | STL Ranking | BLK | BLK Ranking | TOV | TOV Ranking | TO Ratio | TO Ratio Ranking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 - Trento | 9 | 5 | 9 | 1 | 0 | 9 | 21 | 1 | 25.34 | 2 |
-| 2 - Napoli | 10 | 4 | 9 | 1 | 1 | 7 | 14 | 5 | 18.46 | 5 |
-| 3 - Tortona | 5 | 9 | 4 | 8 | 1 | 7 | 14 | 5 | 17.35 | 6 |
-| 4 - Verona | 7 | 7 | 4 | 8 | 3 | 1 | 11 | 8 | 15.12 | 8 |
-| 5 - Cantù | 8 | 6 | 5 | 6 | 3 | 1 | 19 | 2 | 25.90 | 1 |
-| 6 - Treviso | 11 | 2 | 8 | 5 | 3 | 1 | 11 | 8 | 14.07 | 9 |
-| 7 - Venezia | 7 | 7 | 5 | 6 | 2 | 5 | 12 | 7 | 16.30 | 7 |
-| 8 - Varese | 11 | 2 | 9 | 1 | 2 | 5 | 17 | 3 | 21.85 | 3 |
-| 9 - Trieste | 12 | 1 | 9 | 1 | 3 | 1 | 17 | 3 | 21.35 | 4 |
+| 01 - Trento | 9 | 7 | 9 | 1 | 0 | 12 | 21 | 1 | 25.34 | 3 |
+| 02 - Napoli | 10 | 5 | 9 | 1 | 1 | 9 | 14 | 6 | 18.46 | 6 |
+| 03 - Tortona | 5 | 12 | 4 | 11 | 1 | 9 | 14 | 6 | 17.35 | 7 |
+| 04 - Verona | 7 | 9 | 4 | 11 | 3 | 3 | 11 | 9 | 15.12 | 9 |
+| 05 - Cantù | 8 | 8 | 5 | 8 | 3 | 3 | 19 | 3 | 25.90 | 1 |
+| 06 - Treviso | 11 | 3 | 8 | 5 | 3 | 3 | 11 | 9 | 14.07 | 10 |
+| 07 - Venezia | 7 | 9 | 5 | 8 | 2 | 7 | 12 | 8 | 16.30 | 8 |
+| 08 - Varese | 11 | 3 | 9 | 1 | 2 | 7 | 17 | 4 | 21.85 | 4 |
+| 09 - Trieste | 12 | 1 | 9 | 1 | 3 | 3 | 17 | 4 | 21.35 | 5 |
+| 10 - Maxima Roma | 7 | 9 | 6 | 7 | 1 | 9 | 10 | 11 | 13.23 | 11 |
+| 11 - Milano | 12 | 1 | 8 | 5 | 4 | 2 | 20 | 2 | 25.60 | 2 |
+| 12 - Bologna | 10 | 5 | 5 | 8 | 5 | 1 | 9 | 12 | 11.96 | 12 |
 
 Trieste recorded 12 stocks against Pallacanestro Reggiana, compared with five for Tortona (the most and least, respectively). Interestingly, all nine of Trento’s stocks in the opening round were steals, as it did not block a single shot.
 
@@ -374,18 +398,16 @@ The barline plot ([`17_avg_stocks_lba_players_top10.png`](plots_sc_reb_stocks/17
 
 | Player | Team | AVG STOCKS | AVG STL | AVG BLK | AVG TOV |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Lajae Jones | Trieste | 3.44 | 1.78 | 1.67 | 1.22 |
-| Markel Brown | Napoli | 2.80 | 2.00 | 0.80 | 1.40 |
-| JP Macura | Treviso | 2.44 | 2.11 | 0.33 | 1.33 |
-| RJ Melendez | Verona | 2.33 | 1.44 | 0.89 | 1.56 |
-| Kelly Olynyk | BC Roma | 2.17 | 1.67 | 0.50 | 2.33 |
-| JT Thor | Reggio Emilia | 1.89 | 0.89 | 1.00 | 2.00 |
-| Ze'Rik Onyema | Scafati | 1.89 | 0.78 | 1.11 | 1.22 |
-| Charlie Edward Moore | Scafati | 1.88 | 1.88 | 0.00 | 4.62 |
-| Savion Flagg | Cantù | 1.78 | 1.67 | 0.11 | 2.78 |
-| John Brown | Maxima Roma | 1.78 | 1.67 | 0.11 | 1.00 |
-| Selom Mawugbe | Trento | 1.78 | 0.78 | 1.00 | 1.44 |
-| Skylar Spencer | Udine | 1.78 | 0.67 | 1.11 | 1.33 |
+| Lajae Jones | Trieste | 3.33 | 2.00 | 1.33 | 1.33 |
+| RJ Melendez | Verona | 2.27 | 1.45 | 0.82 | 1.82 |
+| JP Macura | Treviso | 2.20 | 1.90 | 0.30 | 1.30 |
+| Skylar Spencer | Udine | 1.92 | 0.67 | 1.25 | 1.25 |
+| Charlie Edward Moore | Scafati | 1.91 | 1.91 | 0.00 | 4.18 |
+| Ze'Rik Onyema | Scafati | 1.89 | 0.78 | 1.11 | 1.33 |
+| Mouhamet Rassoul Diouf | Bologna | 1.83 | 1.00 | 0.83 | 1.17 |
+| JT Thor | Reggio Emilia | 1.83 | 0.67 | 1.17 | 1.67 |
+| David Duke | Varese | 1.83 | 1.58 | 0.25 | 2.92 |
+| Erik Stevenson | BC Roma | 1.82 | 1.36 | 0.45 | 1.27 |
 
 Lajae Jones leads the league with ≈ 3.4 stocks per game, split almost evenly between steals (≈ 1.8, the 4th-most league-wide) and blocks (≈ 1.7, leading the league). This further confirms his impact on both ends of the court, as he ranks among the 10 best LBA players in both points and rebounds per game. On top of that, Jones records just ≈ 1.2 turnovers per game, the second-least among stocks leaders (tied with Ze'Rik Onyema) and trailing only John Brown with 1.
 
@@ -401,15 +423,15 @@ The barline plot ([`18_avg_stocks_team.png`](plots_sc_reb_stocks/18_avg_stocks_t
 
 | Player | AVG STOCKS | AVG STL | AVG BLK | AVG TOV |
 | --- | ---: | ---: | ---: | ---: |
-| JT Thor | 1.89 | 0.89 | 1.00 | 2.00 |
-| Speedy Smith | 1.40 | 1.40 | 0.00 | 0.80 |
-| Derek Ogbeide | 1.25 | 0.62 | 0.62 | 1.38 |
-| Jaime Echenique | 1.25 | 0.25 | 1.00 | 0.88 |
-| Luca Severini | 1.22 | 1.00 | 0.22 | 1.00 |
-| Riccardo Visconti | 1.11 | 1.11 | 0.00 | 0.56 |
-| Jaylen Barford | 0.89 | 0.78 | 0.11 | 1.44 |
-| Lorenzo Uglietti | 0.89 | 0.89 | 0.00 | 2.11 |
-| Tomas Woldetensae | 0.80 | 0.60 | 0.20 | 0.80 |
+| JT Thor | 1.83 | 0.67 | 1.17 | 1.67 |
+| Luca Severini | 1.55 | 1.36 | 0.18 | 1.09 |
+| Troy Caupain | 1.50 | 1.33 | 0.17 | 1.83 |
+| Jaylen Barford | 1.17 | 1.00 | 0.17 | 1.42 |
+| Jaime Echenique | 1.09 | 0.18 | 0.91 | 0.73 |
+| Derek Ogbeide | 1.00 | 0.45 | 0.55 | 1.73 |
+| Speedy Smith | 1.00 | 1.00 | 0.00 | 1.50 |
+| Riccardo Visconti | 0.92 | 0.83 | 0.08 | 0.50 |
+| Lorenzo Uglietti | 0.75 | 0.75 | 0.00 | 1.92 |
 | Rob Edwards | 0.50 | 0.50 | 0.00 | 2.00 |
 
 Speedy Smith leads the team in average steals per game with 1.4 (however, it is worth noting he played just five out of nine possible games because of multiple injuries). Notably, he is one out of the four Pallacanestro Reggiana players who recorded no blocks so far in the season (along with Riccardo Visconti, Lorenzo Uglietti, and Rob Edwards), consistent with the point-/scoring-guard roles of these players.

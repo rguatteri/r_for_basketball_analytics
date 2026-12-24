@@ -44,30 +44,31 @@ Among each club’s eight leading scorers, Milano is the team with the lowest sc
 
 | Team | Gini Index (%) | Scoring Inequality Ranking |
 | --- | ---: | ---: |
-| BC Roma | 14.94 | 2 |
-| Bologna | 17.86 | 6 |
-| Cantù | 20.40 | 8 |
-| Maxima Roma | 20.46 | 9 |
-| Milano | 14.06 | 1 |
-| Napoli | 16.32 | 3 |
-| Reggio Emilia | 20.83 | 10 |
-| Scafati | 22.94 | 11 |
-| Tortona | 16.80 | 5 |
-| Trento | 31.75 | 15 |
-| Treviso | 34.45 | 16 |
-| Trieste | 28.04 | 14 |
-| Udine | 24.77 | 12 |
-| Varese | 27.78 | 13 |
-| Venezia | 16.57 | 4 |
-| Verona | 20.33 | 7 |
+| BC Roma | 18.28 | 7 |
+| Bologna | 15.32 | 3 |
+| Cantù | 20.38 | 8 |
+| Maxima Roma | 18.08 | 6 |
+| Milano | 13.26 | 1 |
+| Napoli | 20.45 | 9 |
+| Reggio Emilia | 21.33 | 10 |
+| Scafati | 22.89 | 11 |
+| Tortona | 13.96 | 2 |
+| Trento | 32.34 | 16 |
+| Treviso | 29.03 | 14 |
+| Trieste | 24.88 | 12 |
+| Udine | 29.41 | 15 |
+| Varese | 27.89 | 13 |
+| Venezia | 17.96 | 5 |
+| Verona | 16.52 | 4 |
 
 Pallacanestro Reggiana ranked tenth at ≈ 20.8%, below the average scoring inequality of teams already faced (23.6%) but above that of teams still to face (≈ 19.2%) ([`02_ineq_pts_focus.csv`](tables_inequality/02_ineq_pts_focus.csv)).
 
 | Team | AVG Scoring Inequality (%) |
 | --- | ---: |
-| Pallacanestro Reggiana | 20.83 |
-| Teams Faced | 23.60 |
-| Teams Yet To Face | 19.17 |
+| Pallacanestro Reggiana | 21.33 |
+| Teams Faced | 20.84 |
+| Teams Yet To Face | 23.53 |
+| League Average | 21.37 |
 
 ### Team Totals and Efficiency
 
@@ -87,27 +88,27 @@ More in detail, when taking into account only the eight leading scorers, ≈ 48%
 
 | Player | PTS | CPL | CPTS | CPL% | CPTS% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Marko Guduric | 61 | 1 | 61 | 12.50 | 9.73 |
-| Giampaolo Ricci | 62 | 2 | 123 | 25.00 | 19.62 |
-| Darius Thompson | 64 | 3 | 187 | 37.50 | 29.82 |
-| Leandro Bolmaro | 68 | 4 | 255 | 50.00 | 40.67 |
-| Ousmane Diop | 73 | 5 | 328 | 62.50 | 52.31 |
-| Jason Burnell | 85 | 6 | 413 | 75.00 | 65.87 |
-| Moses Wright | 106 | 7 | 519 | 87.50 | 82.78 |
-| R.J. Cole | 108 | 8 | 627 | 100.0 | 100.0 |
+| Devon Hall | 73 | 1 | 73 | 12.50 | 9.02 |
+| Giampaolo Ricci | 79 | 2 | 152 | 25.00 | 18.79 |
+| Darius Thompson | 92 | 3 | 244 | 37.50 | 30.16 |
+| Ousmane Diop | 93 | 4 | 337 | 50.00 | 41.66 |
+| Leandro Bolmaro | 102 | 5 | 439 | 62.50 | 54.26 |
+| Jason Burnell | 105 | 6 | 544 | 75.00 | 67.24 |
+| Moses Wright | 123 | 7 | 667 | 87.50 | 82.45 |
+| R.J. Cole | 142 | 8 | 809 | 100.0 | 100.0 |
 
 On the opposite side, DeWayne Russell and JP Macura (which scored 170 and 164 points, respectively) supplied ≈ 43% of the 771 points scored by Treviso’s eight leading scorers, as summarized in the table below ([`04_ineq_pts_max.csv`](tables_inequality/04_ineq_pts_max.csv)). By also including Alessandro Cappelletti (which scored 129 points), these three players scored ≈ 60% of those 771 points.
 
 | Player | PTS | CPL | CPTS | CPL% | CPTS% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Matteo Chillo | 24 | 1 | 24 | 12.50 | 3.11 |
-| Federico Miaschi | 34 | 2 | 58 | 25.00 | 7.52 |
-| Valentine Chery | 73 | 3 | 131 | 37.50 | 16.99 |
-| Ike Anigbogu | 79 | 4 | 210 | 50.00 | 27.24 |
-| Brekkott Chapman | 98 | 5 | 308 | 62.50 | 39.95 |
-| Alessandro Cappelletti | 129 | 6 | 437 | 75.00 | 56.68 |
-| JP Macura | 164 | 7 | 601 | 87.50 | 77.95 |
-| DeWayne Russell | 170 | 8 | 771 | 100.0 | 100.0 |
+| Alessandro Bertini | 48 | 1 | 48 | 12.50 | 5.08 |
+| Selom Mawugbe | 56 | 2 | 104 | 25.00 | 11.01 |
+| Darius Brown | 75 | 3 | 179 | 37.50 | 18.94 |
+| Cheickh Niang | 98 | 4 | 277 | 50.00 | 29.31 |
+| Jordan Bayehe | 103 | 5 | 380 | 62.50 | 40.21 |
+| Isaiah Bigelow | 157 | 6 | 537 | 75.00 | 56.83 |
+| Charles Brown | 176 | 7 | 713 | 87.50 | 75.45 |
+| Quincy Olivari | 232 | 8 | 945 | 100.0 | 100.0 |
 
 ## Rebounding Inequality
 
@@ -117,30 +118,31 @@ Among each club’s eight leading rebounders, Pallacanestro Reggiana (Reggio Emi
 
 | Team | Gini Index (%) | Rebounding Inequality Ranking |
 | --- | ---: | ---: |
-| BC Roma | 17.31 | 3 |
-| Bologna | 20.09 | 5 |
-| Cantù | 21.13 | 7 |
-| Maxima Roma | 22.65 | 10 |
-| Milano | 16.88 | 2 |
-| Napoli | 22.59 | 9 |
-| Reggio Emilia | 16.23 | 1 |
-| Scafati | 30.56 | 15 |
-| Tortona | 24.26 | 12 |
-| Trento | 19.53 | 4 |
-| Treviso | 24.75 | 13 |
-| Trieste | 28.11 | 14 |
-| Udine | 22.85 | 11 |
-| Varese | 22.00 | 8 |
-| Venezia | 20.87 | 6 |
-| Verona | 37.16 | 16 |
+| BC Roma | 18.74 | 5 |
+| Bologna | 22.79 | 10 |
+| Cantù | 17.71 | 3 |
+| Maxima Roma | 22.89 | 11 |
+| Milano | 14.38 | 1 |
+| Napoli | 15.17 | 2 |
+| Reggio Emilia | 18.78 | 6 |
+| Scafati | 24.70 | 13 |
+| Tortona | 21.53 | 8 |
+| Trento | 20.68 | 7 |
+| Treviso | 25.27 | 14 |
+| Trieste | 27.57 | 15 |
+| Udine | 23.96 | 12 |
+| Varese | 18.67 | 4 |
+| Venezia | 21.90 | 9 |
+| Verona | 31.38 | 16 |
 
 Sharing rebounds more evenly than any other team, Pallacanestro Reggiana's rebounding inequality fell below the average of both teams already faced (≈ 24.5%) and teams still to face (≈ 21.7%) ([`06_ineq_reb_focus.csv`](tables_inequality/06_ineq_reb_focus.csv)).
 
 | Team | AVG Rebounding Inequality (%) |
 | --- | ---: |
-| Pallacanestro Reggiana | 16.23 |
-| Teams Faced | 24.49 |
-| Teams Yet To Face | 21.72 |
+| Pallacanestro Reggiana | 18.78 |
+| Teams Faced | 21.66 |
+| Teams Yet To Face | 22.47 |
+| League Average | 21.63 |
 
 ### Team Totals and Efficiency
 
@@ -158,27 +160,27 @@ More in detail, when taking into account only the eight leading rebounders, ≈ 
 
 | Player | REB | CPL | CREB | CPL% | CREB% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Riccardo Visconti | 19 | 1 | 19 | 12.50 | 7.60 |
-| Rob Edwards | 22 | 2 | 41 | 25.00 | 16.40 |
-| Lorenzo Uglietti | 29 | 3 | 70 | 37.50 | 28.00 |
-| Jaime Echenique | 30 | 4 | 100 | 50.00 | 40.00 |
-| Jaylen Barford | 33 | 5 | 133 | 62.50 | 53.20 |
-| Luca Severini | 34 | 6 | 167 | 75.00 | 66.80 |
-| JT Thor | 36 | 7 | 203 | 87.50 | 81.20 |
-| Derek Ogbeide | 47 | 8 | 250 | 100.0 | 100.0 |
+| Darius Thompson | 26 | 1 | 26 | 12.50 | 8.44 |
+| Devon Hall | 31 | 2 | 57 | 25.00 | 18.51 |
+| Stefano Tonut | 33 | 3 | 90 | 37.50 | 29.22 |
+| Leandro Bolmaro | 34 | 4 | 124 | 50.00 | 40.26 |
+| Jason Burnell | 38 | 5 | 162 | 62.50 | 52.60 |
+| Giampaolo Ricci | 46 | 6 | 208 | 75.00 | 67.53 |
+| Moses Wright | 48 | 7 | 256 | 87.50 | 83.12 |
+| Ousmane Diop | 52 | 8 | 308 | 100.0 | 100.0 |
 
 On the opposite side, Mike Tobey and Andrea Loro (94 and 48 rebounds, respectively) collected ≈ 47% of the 301 rebounds collected by Verona’s eight leading rebounders (with Mike Tobey alone collecting 31%), as summarized in the table below ([`08_ineq_reb_max.csv`](tables_inequality/08_ineq_reb_max.csv)). By also including RJ Melendez (which collected 46 rebounds), these three players collected ≈ 62% of those 301 rebounds.
 
 | Player | REB | CPL | CREB | CPL% | CREB% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Lorenzo Ambrosin | 16 | 1 | 16 | 12.50 | 5.32 |
-| Federico Zampini | 17 | 2 | 33 | 25.00 | 10.96 |
-| Federico Poser | 22 | 3 | 55 | 37.50 | 18.27 |
-| Andrew Andrews | 24 | 4 | 79 | 50.00 | 26.25 |
-| Jermaine Samuels | 34 | 5 | 113 | 62.50 | 37.54 |
-| RJ Melendez | 46 | 6 | 159 | 75.00 | 52.82 |
-| Andrea Loro | 48 | 7 | 207 | 87.50 | 68.77 |
-| Mike Tobey | 94 | 8 | 301 | 100.0 | 100.0 |
+| Lorenzo Ambrosin | 27 | 1 | 27 | 12.50 | 6.99 |
+| Federico Zampini | 28 | 2 | 55 | 25.00 | 14.25 |
+| Federico Poser | 29 | 3 | 84 | 37.50 | 21.76 |
+| Andrew Andrews | 29 | 4 | 113 | 50.00 | 29.27 |
+| Jermaine Samuels | 45 | 5 | 158 | 62.50 | 40.93 |
+| RJ Melendez | 52 | 6 | 210 | 75.00 | 54.40 |
+| Andrea Loro | 70 | 7 | 280 | 87.50 | 72.54 |
+| Mike Tobey | 106 | 8 | 386 | 100.0 | 100.0 |
 
 ## Assist Inequality
 
@@ -190,30 +192,31 @@ Among each club’s eight leading assistmen, Milano had the most even distributi
 
 | Team | Gini Index (%) | Assist Inequality Ranking |
 | --- | ---: | ---: |
-| BC Roma | 42.04 | 14 |
-| Bologna | 36.29 | 9 |
-| Cantù | 22.97 | 4 |
-| Maxima Roma | 39.72 | 11 |
-| Milano | 14.80 | 1 |
-| Napoli | 32.65 | 7 |
-| Reggio Emilia | 22.17 | 3 |
-| Scafati | 41.53 | 13 |
-| Tortona | 38.18 | 10 |
-| Trento | 40.94 | 12 |
-| Treviso | 49.64 | 16 |
-| Trieste | 45.64 | 15 |
-| Udine | 35.20 | 8 |
-| Varese | 28.24 | 5 |
-| Venezia | 18.00 | 2 |
-| Verona | 28.85 | 6 |
+| BC Roma | 38.34 | 11 |
+| Bologna | 25.63 | 6 |
+| Cantù | 19.20 | 2 |
+| Maxima Roma | 39.27 | 12 |
+| Milano | 18.47 | 1 |
+| Napoli | 37.17 | 10 |
+| Reggio Emilia | 23.03 | 4 |
+| Scafati | 45.96 | 14 |
+| Tortona | 46.07 | 15 |
+| Trento | 33.04 | 9 |
+| Treviso | 51.57 | 16 |
+| Trieste | 43.00 | 13 |
+| Udine | 30.12 | 7 |
+| Varese | 24.70 | 5 |
+| Venezia | 19.20 | 2 |
+| Verona | 31.60 | 8 |
 
 Pallacanestro Reggiana ranks third league-wide (Gini Index ≈ 22.2%), its assist inequality being lower than the average of both the teams it faced so far in the season (Gini Index = 33.9%) and the teams it yet has to face (Gini Index ≈ 34.9%) ([`10_ineq_ast_focus.csv`](tables_inequality/10_ineq_ast_focus.csv)).
 
 | Team | AVG Assist Inequality (%) |
 | --- | ---: |
-| Pallacanestro Reggiana | 22.17 |
-| Teams Faced | 33.90 |
-| Teams Yet To Face | 34.93 |
+| Pallacanestro Reggiana | 23.03 |
+| Teams Faced | 32.41 |
+| Teams Yet To Face | 38.14 |
+| League Average | 32.90 |
 
 ### Team Totals and Efficiency
 
@@ -233,21 +236,21 @@ More in detail, when taking into account only the five leading assistmen, ≈ 48
 
 | Player | AST | CPL | CAST | CPL% | CAST% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Leandro Bolmaro | 17 | 1 | 17 | 20.00 | 13.60 |
-| Marko Guduric | 19 | 2 | 36 | 40.00 | 28.80 |
-| R.J. Cole | 29 | 3 | 65 | 60.00 | 52.00 |
-| Darius Thompson | 30 | 4 | 95 | 80.00 | 76.00 |
-| Devon Hall | 30 | 5 | 125 | 100.0 | 100.0 |
+| Marko Guduric | 19 | 1 | 19 | 20.00 | 12.10 |
+| Leandro Bolmaro | 25 | 2 | 44 | 40.00 | 28.03 |
+| Devon Hall | 33 | 3 | 77 | 60.00 | 49.04 |
+| R.J. Cole | 39 | 4 | 116 | 80.00 | 73.89 |
+| Darius Thompson | 41 | 5 | 157 | 100.0 | 100.0 |
 
 On the opposite side, Alessandro Cappelletti and DeWayne Russel (recording 54 and 51 assists, respectively) accounted for ≈ 64% of the 137 assists recorded by Treviso’s five leading assistmen, as summarized in the table below ([`12_ineq_ast_max.csv`](tables_inequality/12_ineq_ast_max.csv)).
 
 | Player | AST | CPL | CAST | CPL% | CAST% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Chico Carter | 7 | 1 | 7 | 20.00 | 7.87 |
-| JP Macura | 9 | 2 | 16 | 40.00 | 17.32 |
-| Brekkott Chapman | 16 | 3 | 32 | 60.00 | 36.22 |
-| DeWayne Russell | 51 | 4 | 83 | 80.00 | 56.69 |
-| Alessandro Cappelletti | 54 | 5 | 137 | 100.0 | 100.0 |
+| JP Macura | 10 | 1 | 10 | 20.00 | 5.24 |
+| Chico Carter | 10 | 2 | 20 | 40.00 | 10.47 |
+| Brekkott Chapman | 20 | 3 | 40 | 60.00 | 20.94 |
+| DeWayne Russell | 75 | 4 | 115 | 80.00 | 60.21 |
+| Alessandro Cappelletti | 76 | 5 | 191 | 100.0 | 100.0 |
 
 ## Correlations Across Teams
 

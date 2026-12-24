@@ -39,9 +39,10 @@ Pallacanestro Reggiana averages ≈ 17.8 assists (9th league-wide) and ≈ 13.7 
 
 | Team | AVG PTS | AVG AST | AVG TOV | AVG AST/TO |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 83.33 | 17.78 | 13.67 | 1.30 |
-| Teams Faced | 87.48 | 18.00 | 13.35 | 1.38 |
-| Teams Yet To Face | 89.76 | 18.91 | 12.54 | 1.53 |
+| Pallacanestro Reggiana | 81.75 | 17.50 | 13.33 | 1.31 |
+| Teams Faced | 89.26 | 18.47 | 13.06 | 1.43 |
+| Teams Yet To Face | 86.53 | 17.94 | 13.81 | 1.30 |
+| League Average | 88.28 | 18.31 | 13.22 | 1.40 |
 
 Surprisingly, three teams (BC Roma, Bologna, and Napoli) lead the league in assists per game, all tied with ≈ 21.2. BC Roma and Bologna also lead the league in points scored per game (≈ 99.9 and ≈ 97.8, respectively), with Napoli ranking 4th (scoring ≈ 92.4 points per game and trailing Trieste's ≈ 93.2). Additionally, Bologna averages the 2nd-least turnovers per game with ≈ 11.1 (only trailing Tortona's ≈ 10.3), recording the highest assist-to-turnover ratio league-wide (1.91). Instead, BC Roma and Napoli average ≈ 12.6 and 13 turnovers per game, respectively, recording AST/TO ≈ 1.69 (2nd-highest) and ≈ 1.63 (5th-highest), respectively.
 
@@ -55,9 +56,10 @@ Opponents averaged ≈ 16.3 assists and ≈ 15.1 turnovers against Pallacanestro
 
 | Team | AVG PTS | AVG AST | AVG TOV | AVG AST/TO |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 86.00 | 16.33 | 15.11 | 1.08 |
-| Teams Faced | 88.64 | 18.43 | 12.73 | 1.50 |
-| Teams Yet To Face | 87.57 | 18.50 | 13.22 | 1.41 |
+| Pallacanestro Reggiana | 87.50 | 17.08 | 14.58 | 1.17 |
+| Teams Faced | 88.04 | 18.18 | 13.13 | 1.42 |
+| Teams Yet To Face | 89.50 | 19.22 | 13.11 | 1.47 |
+| League Average | 88.28 | 18.31 | 13.22 | 1.42 |
 
 Napoli also seems to perform well on the defensive end, conceding only ≈ 16.4 assists (4th-least league-wide) and forcing 15 turnovers per game (3rd-most in the league), with an opponents' AST/TO ≈ 1.10 (3rd-lowest league-wide, behind Milano's ≈ 1.08 and Reggio Emilia).
 
@@ -77,15 +79,18 @@ It is worth noting that over the last three games, the number of points scored a
 
 | Opponent | PTS | AST | TOV | AST/TO |
 | --- | ---: | ---: | ---: | ---: |
-| 1 - Trento | 78 | 20 | 19 | 1.05 |
-| 2 - Napoli | 93 | 15 | 16 | 0.94 |
-| 3 - Tortona | 93 | 24 | 5 | 4.80 |
-| 4 - Verona | 81 | 19 | 14 | 1.36 |
-| 5 - Cantù | 81 | 19 | 12 | 1.58 |
-| 6 - Treviso | 68 | 14 | 15 | 0.93 |
-| 7 - Venezia | 78 | 13 | 8 | 1.62 |
-| 8 - Varese | 84 | 17 | 16 | 1.06 |
-| 9 - Trieste | 94 | 19 | 18 | 1.06 |
+| 01 - Trento | 78 | 20 | 19 | 1.05 |
+| 02 - Napoli | 93 | 15 | 16 | 0.94 |
+| 03 - Tortona | 93 | 24 | 5 | 4.80 |
+| 04 - Verona | 81 | 19 | 14 | 1.36 |
+| 05 - Cantù | 81 | 19 | 12 | 1.58 |
+| 06 - Treviso | 68 | 14 | 15 | 0.93 |
+| 07 - Venezia | 78 | 13 | 8 | 1.62 |
+| 08 - Varese | 84 | 17 | 16 | 1.06 |
+| 09 - Trieste | 94 | 19 | 18 | 1.06 |
+| 10 - Maxima Roma | 89 | 20 | 10 | 2.00 |
+| 11 - Milano | 64 | 14 | 18 | 0.78 |
+| 12 - Bologna | 78 | 16 | 9 | 1.78 |
 
 ## Game-By-Game: Pallacanestro Reggiana Opponents
 
@@ -95,15 +100,18 @@ The best defensive performance came on Round 5 against Cantù, to which it conce
 
 | Opponent | PTS | AST | TOV | AST/TO |
 | --- | ---: | ---: | ---: | ---: |
-| 1 - Trento | 83 | 16 | 21 | 0.76 |
-| 2 - Napoli | 99 | 18 | 14 | 1.29 |
-| 3 - Tortona | 86 | 10 | 14 | 0.71 |
-| 4 - Verona | 94 | 21 | 11 | 1.91 |
-| 5 - Cantù | 60 | 12 | 19 | 0.63 |
-| 6 - Treviso | 81 | 13 | 11 | 1.18 |
-| 7 - Venezia | 83 | 13 | 12 | 1.08 |
-| 8 - Varese | 99 | 24 | 17 | 1.41 |
-| 9 - Trieste | 89 | 20 | 17 | 1.18 |
+| 01 - Trento | 83 | 16 | 21 | 0.76 |
+| 02 - Napoli | 99 | 18 | 14 | 1.29 |
+| 03 - Tortona | 86 | 10 | 14 | 0.71 |
+| 04 - Verona | 94 | 21 | 11 | 1.91 |
+| 05 - Cantù | 60 | 12 | 19 | 0.63 |
+| 06 - Treviso | 81 | 13 | 11 | 1.18 |
+| 07 - Venezia | 83 | 13 | 12 | 1.08 |
+| 08 - Varese | 99 | 24 | 17 | 1.41 |
+| 09 - Trieste | 89 | 20 | 17 | 1.18 |
+| 10 - Maxima Roma | 90 | 14 | 10 | 1.40 |
+| 11 - Milano | 79 | 16 | 20 | 0.80 |
+| 12 - Bologna | 107 | 28 | 9 | 3.11 |
 
 ## LBA Leaders
 
@@ -115,32 +123,31 @@ Three out of the 10 best LBA assistmen are among the 10 best scorers league-wide
 
 | Player | Team | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Colbey Ross | Trieste | 9 | 16.56 | 7.44 | 2.67 | 2.79 |
-| Niccolò Mannion | BC Roma | 9 | 17.67 | 7.33 | 2.56 | 2.87 |
+| Colbey Ross | Trieste | 12 | 16.75 | 7.67 | 2.58 | 2.97 |
+| Alessandro Cappelletti | Treviso | 11 | 15.64 | 6.91 | 2.82 | 2.45 |
+| Charlie Edward Moore | Scafati | 11 | 17.91 | 6.64 | 4.18 | 1.59 |
 | Marcus Carr | Bologna | 8 | 15.88 | 6.50 | 1.75 | 3.71 |
-| Xavier Moon | Maxima Roma | 8 | 11.50 | 6.50 | 2.25 | 2.89 |
-| Speedy Smith | Reggio Emilia | 5 | 7.00 | 6.20 | 0.80 | 7.75 |
+| Niccolò Mannion | BC Roma | 12 | 17.50 | 6.42 | 2.67 | 2.41 |
+| DeWayne Russell | Treviso | 12 | 19.00 | 6.25 | 2.25 | 2.78 |
 | Darius Brown | Trento | 9 | 8.33 | 6.11 | 3.33 | 1.83 |
-| Charlie Edward Moore | Scafati | 8 | 16.62 | 6.00 | 4.62 | 1.30 |
-| Alessandro Cappelletti | Treviso | 9 | 14.33 | 6.00 | 2.56 | 2.35 |
+| Xavier Moon | Maxima Roma | 11 | 11.45 | 5.91 | 2.45 | 2.41 |
 | Zan Sisko | Udine | 7 | 8.86 | 5.86 | 2.00 | 2.93 |
-| DeWayne Russell | Treviso | 9 | 18.89 | 5.67 | 2.44 | 2.32 |
+| Prentiss Hubb | Tortona | 12 | 11.08 | 5.83 | 2.17 | 2.69 |
 
 Some of the best LBA assistmen average some of the most turnovers league-wide as well. Examples include Charlie Moore (≈ 4.6, the most league-wide), Darius Brown (averaging 4, the 3rd-most league-wide), Colbey Ross (≈ 2.7, the 8th-most league-wide and tied with Federico Zampini), and Nico Mannion (≈ 2.6, the 9th-most league-wide and tied with Alessandro Cappelletti ([`06_avg_tov_lba_players_top10.csv`](tables_ast/06_avg_tov_lba_players_top10.csv)).
 
 | Player | Team | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Charlie Edward Moore | Scafati | 8 | 16.62 | 6.00 | 4.62 | 1.30 |
-| Charles Brown | Trento | 9 | 11.33 | 2.67 | 4.00 | 0.67 |
+| Charlie Edward Moore | Scafati | 11 | 17.91 | 6.64 | 4.18 | 1.59 |
+| Charles Brown | Trento | 12 | 14.67 | 3.58 | 4.00 | 0.90 |
 | Darius Brown | Trento | 9 | 8.33 | 6.11 | 3.33 | 1.83 |
-| Hunter Hale | Varese | 9 | 21.22 | 4.22 | 3.00 | 1.41 |
-| Savion Flagg | Cantù | 9 | 14.33 | 2.78 | 2.78 | 1.00 |
-| David Duke | Varese | 9 | 12.89 | 4.44 | 2.78 | 1.60 |
-| Andrew Andrews | Verona | 8 | 11.00 | 4.62 | 2.75 | 1.68 |
-| Colbey Ross | Trieste | 9 | 16.56 | 7.44 | 2.67 | 2.79 |
-| Federico Zampini | Verona | 9 | 12.11 | 4.67 | 2.67 | 1.75 |
-| Niccolò Mannion | BC Roma | 9 | 17.67 | 7.33 | 2.56 | 2.87 |
-| Alessandro Cappelletti | Treviso | 9 | 14.33 | 6.00 | 2.56 | 2.35 |
+| Hunter Hale | Varese | 12 | 22.08 | 3.75 | 3.17 | 1.18 |
+| David Duke | Varese | 12 | 14.75 | 4.17 | 2.92 | 1.43 |
+| Alessandro Cappelletti | Treviso | 11 | 15.64 | 6.91 | 2.82 | 2.45 |
+| Niccolò Mannion | BC Roma | 12 | 17.50 | 6.42 | 2.67 | 2.41 |
+| Savion Flagg | Cantù | 12 | 12.17 | 3.08 | 2.67 | 1.16 |
+| Marco Spissu | Napoli | 12 | 11.17 | 5.67 | 2.58 | 2.19 |
+| Colbey Ross | Trieste | 12 | 16.75 | 7.67 | 2.58 | 2.97 |
 
 The zoomed chart below ([`04_avg_ast_lba_players_zoom.png`](plots_ast/04_avg_ast_lba_players_zoom.png)) isolates players averaging 4–8 assists and no more than 2.5 turnovers per game (i.e., the bottom-right quadrant of the chart above).
 
@@ -152,13 +159,13 @@ Speedy Smith leads Pallacanestro Reggiana in assists per game with 6.2 (the 5th-
 
 | Player | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Speedy Smith | 5 | 7.00 | 6.20 | 0.80 | 7.75 |
-| Lorenzo Uglietti | 9 | 5.89 | 3.67 | 2.11 | 1.74 |
+| Speedy Smith | 8 | 7.75 | 5.38 | 1.50 | 3.58 |
+| Troy Caupain | 6 | 12.50 | 4.67 | 1.83 | 2.55 |
+| Lorenzo Uglietti | 12 | 5.67 | 3.50 | 1.92 | 1.83 |
 | Rob Edwards | 8 | 8.00 | 2.38 | 2.00 | 1.19 |
-| Jaylen Barford | 9 | 16.00 | 1.56 | 1.44 | 1.08 |
-| Luca Severini | 9 | 8.33 | 1.33 | 1.00 | 1.33 |
-| Riccardo Visconti | 9 | 11.00 | 1.33 | 0.56 | 2.40 |
-| JT Thor | 9 | 6.33 | 0.67 | 2.00 | 0.33 |
-| Jaime Echenique | 8 | 8.75 | 0.62 | 0.88 | 0.71 |
-| Derek Ogbeide | 8 | 7.25 | 0.50 | 1.38 | 0.36 |
-| Tomas Woldetensae | 5 | 2.80 | 0.40 | 0.80 | 0.50 |
+| Jaylen Barford | 12 | 16.50 | 1.67 | 1.42 | 1.18 |
+| Luca Severini | 11 | 7.55 | 1.36 | 1.09 | 1.25 |
+| Riccardo Visconti | 12 | 9.92 | 1.08 | 0.50 | 2.17 |
+| Jaime Echenique | 11 | 7.91 | 0.64 | 0.73 | 0.88 |
+| JT Thor | 12 | 6.42 | 0.58 | 1.67 | 0.35 |
+| Derek Ogbeide | 11 | 6.91 | 0.55 | 1.73 | 0.32 |

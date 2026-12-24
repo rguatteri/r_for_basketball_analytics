@@ -38,22 +38,22 @@ The results of the Pace analysis are visualized in the scatter plot ([`01_pace.p
 
 | Team | PACE Off | PACE Off Ranking | PACE Def | PACE Def Ranking |
 | --- | ---: | ---: | ---: | ---: |
-| BC Roma | 2.000 | 1 | 1.996 | 16 |
-| Bologna | 1.927 | 7 | 1.952 | 13 |
-| Cantù | 1.874 | 13 | 1.883 | 4 |
-| Maxima Roma | 1.912 | 10 | 1.937 | 11 |
-| Milano | 1.865 | 14 | 1.863 | 3 |
-| Napoli | 1.907 | 12 | 1.884 | 5 |
-| Reggio Emilia | 1.943 | 3 | 1.930 | 10 |
-| Scafati | 1.915 | 9 | 1.912 | 7 |
-| Tortona | 1.825 | 16 | 1.826 | 1 |
-| Trento | 1.930 | 6 | 1.952 | 14 |
-| Treviso | 1.938 | 5 | 1.957 | 15 |
-| Trieste | 1.942 | 4 | 1.951 | 12 |
-| Udine | 1.852 | 15 | 1.833 | 2 |
-| Varese | 1.959 | 2 | 1.927 | 9 |
-| Venezia | 1.910 | 11 | 1.899 | 6 |
-| Verona | 1.917 | 8 | 1.914 | 8 |
+| BC Roma | 1.985 | 1 | 1.981 | 16 |
+| Bologna | 1.945 | 6 | 1.959 | 11 |
+| Cantù | 1.882 | 14 | 1.889 | 4 |
+| Maxima Roma | 1.931 | 9 | 1.961 | 12 |
+| Milano | 1.873 | 15 | 1.882 | 3 |
+| Napoli | 1.936 | 8 | 1.913 | 6 |
+| Reggio Emilia | 1.936 | 7 | 1.924 | 8 |
+| Scafati | 1.930 | 10 | 1.915 | 7 |
+| Tortona | 1.849 | 16 | 1.848 | 1 |
+| Trento | 1.949 | 5 | 1.969 | 14 |
+| Treviso | 1.965 | 3 | 1.976 | 15 |
+| Trieste | 1.961 | 4 | 1.965 | 13 |
+| Udine | 1.882 | 13 | 1.866 | 2 |
+| Varese | 1.980 | 2 | 1.958 | 10 |
+| Venezia | 1.902 | 12 | 1.897 | 5 |
+| Verona | 1.925 | 11 | 1.928 | 9 |
 
 The fastest-paced team is BC Roma (PACE Off = 2), which also holds the highest PACE Def value (≈ 2). Most notably, BC Roma seems to play at a much faster Pace than any other LBA team, given that the second fastest-paced team is Varese, playing ≈ 0.04 per-minute possessions less than BC Roma (PACE Off ≈ 1.96, PACE Def ≈ 1.93).
 
@@ -65,9 +65,10 @@ Last, Pallacanestro Reggiana ranks 3rd on PACE Off (≈ 1.94) and 10th on PACE D
 
 | Team | PACE Off | PACE Def |
 | --- | ---: | ---: |
-| Pallacanestro Reggiana | 1.943 | 1.930 |
-| Teams Faced | 1.911 | 1.910 |
-| Teams Yet To Face | 1.912 | 1.915 |
+| Pallacanestro Reggiana | 1.936 | 1.924 |
+| Teams Faced | 1.925 | 1.929 |
+| Teams Yet To Face | 1.932 | 1.921 |
+| League Average | 1.927 | 1.927 |
 
 
 ## Offensive, Defensive, and Net Ratings
@@ -80,22 +81,22 @@ The results of the Ratings analysis are visualized in the scatter plots ([`02_rt
 
 | Team | ORtg | ORtg Ranking | DRtg | DRtg Ranking | NRtg | NRtg Ranking |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BC Roma | 123.13 | 2 | 123.69 | 16 | -0.56 | 8 |
-| Bologna | 125.09 | 1 | 110.45 | 5 | 14.64 | 1 |
-| Cantù | 100.51 | 16 | 118.41 | 14 | -17.90 | 16 |
-| Maxima Roma | 117.11 | 6 | 109.71 | 4 | 7.40 | 3 |
-| Milano | 117.40 | 5 | 107.63 | 1 | 9.77 | 2 |
-| Napoli | 121.22 | 3 | 117.24 | 12 | 3.98 | 5 |
-| Reggio Emilia | 107.24 | 13 | 111.40 | 7 | -4.16 | 13 |
-| Scafati | 106.63 | 14 | 116.53 | 11 | -9.90 | 15 |
-| Tortona | 116.32 | 8 | 121.38 | 15 | -5.06 | 14 |
-| Trento | 106.22 | 15 | 108.00 | 2 | -1.78 | 10 |
-| Treviso | 115.53 | 9 | 113.27 | 8 | 2.26 | 7 |
-| Trieste | 120.01 | 4 | 114.34 | 9 | 5.67 | 4 |
-| Udine | 107.72 | 12 | 110.93 | 6 | -3.21 | 11 |
-| Varese | 113.17 | 10 | 109.20 | 3 | 3.97 | 6 |
-| Venezia | 111.01 | 11 | 114.99 | 10 | -3.98 | 12 |
-| Verona | 116.63 | 7 | 118.29 | 13 | -1.66 | 9 |
+| BC Roma | 118.84 | 2 | 121.37 | 16 | -2.53 | 12 |
+| Bologna | 124.80 | 1 | 107.67 | 4 | 17.13 | 1 |
+| Cantù | 103.01 | 16 | 117.42 | 14 | -14.41 | 16 |
+| Maxima Roma | 117.07 | 4 | 113.78 | 8 | 3.29 | 5 |
+| Milano | 116.48 | 6 | 105.51 | 1 | 10.97 | 2 |
+| Napoli | 117.06 | 5 | 113.59 | 6 | 3.47 | 4 |
+| Reggio Emilia | 105.54 | 15 | 113.67 | 7 | -8.13 | 14 |
+| Scafati | 106.82 | 13 | 116.73 | 12 | -9.91 | 15 |
+| Tortona | 113.34 | 11 | 119.35 | 15 | -6.01 | 13 |
+| Trento | 108.92 | 12 | 110.26 | 5 | -1.34 | 10 |
+| Treviso | 115.40 | 8 | 114.34 | 9 | 1.06 | 7 |
+| Trieste | 117.34 | 3 | 115.83 | 11 | 1.51 | 6 |
+| Udine | 106.36 | 14 | 107.38 | 2 | -1.02 | 9 |
+| Varese | 114.86 | 9 | 107.44 | 3 | 7.42 | 3 |
+| Venezia | 113.81 | 10 | 114.34 | 9 | -0.53 | 8 |
+| Verona | 115.79 | 7 | 117.23 | 13 | -1.44 | 11 |
 
 Generally speaking, best performing teams have high Offensive Rating and relatively low Defensive Rating values (i.e., high Net Rating values), therefore locating in the bottom-right quadrant of the Offensive vs. Defensive Ratings scatter plot.
 
@@ -117,9 +118,10 @@ Last but not least, Pallacanestro Reggiana ranks 13th in both Offensive Rating (
 
 | Team | ORtg | DRtg | NRtg |
 | --- | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 107.24 | 111.40 | -4.16 |
-| Teams Faced | 113.40 | 115.01 | -1.61 |
-| Teams Yet To Face | 116.18 | 113.16 | 3.02 |
+| Pallacanestro Reggiana | 105.54 | 113.67 | -8.13 |
+| Teams Faced | 114.82 | 113.06 | 1.76 |
+| Teams Yet To Face | 110.67 | 115.16 | -4.49 |
+| League Average | 113.47 | 113.49 | -0.03 |
 
 
 ## Offensive Four Factors
@@ -130,22 +132,22 @@ The results of the Offensive Four Factors analysis are visualized in the bar cha
 
 | Team | eFG% Off | eFG% Off Ranking | eFG% Off Diff | TO Ratio Off | TO Ratio Off Ranking | TO Ratio Off Diff | REB% Off | REB% Off Ranking | REB% Off Diff | FT Rate Off | FT Rate Off Ranking | FT Rate Off Diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BC Roma | 59.10 | 1 | 5.63 | 15.48 | 6 | -1.44 | 31.97 | 10 | -0.96 | 21.62 | 16 | -4.77 |
-| Bologna | 56.87 | 3 | 3.40 | 14.22 | 2 | -2.70 | 35.65 | 3 | 2.72 | 26.84 | 8 | 0.45 |
-| Cantù | 49.20 | 16 | -4.27 | 18.46 | 13 | 1.54 | 26.63 | 16 | -6.30 | 25.40 | 11 | -0.99 |
-| Maxima Roma | 53.72 | 8 | 0.25 | 14.82 | 4 | -2.10 | 31.02 | 12 | -1.91 | 28.72 | 5 | 2.33 |
-| Milano | 54.15 | 6 | 0.68 | 16.46 | 7 | -0.46 | 33.33 | 8 | 0.40 | 29.71 | 3 | 3.32 |
-| Napoli | 58.45 | 2 | 4.98 | 17.05 | 9 | 0.13 | 33.77 | 6 | 0.84 | 25.09 | 12 | -1.30 |
-| Reggio Emilia | 50.91 | 14 | -2.56 | 17.59 | 10 | 0.67 | 30.66 | 13 | -2.27 | 22.76 | 14 | -3.63 |
-| Scafati | 53.18 | 10 | -0.29 | 19.00 | 14 | 2.08 | 30.60 | 14 | -2.33 | 23.50 | 13 | -2.89 |
-| Tortona | 53.33 | 9 | -0.14 | 13.96 | 1 | -2.96 | 29.38 | 15 | -3.55 | 29.30 | 4 | 2.91 |
-| Trento | 51.41 | 13 | -2.06 | 21.73 | 16 | 4.81 | 33.63 | 7 | 0.70 | 27.34 | 6 | 0.95 |
-| Treviso | 51.54 | 11 | -1.93 | 14.99 | 5 | -1.93 | 35.90 | 2 | 2.97 | 29.76 | 2 | 3.37 |
-| Trieste | 54.16 | 5 | 0.69 | 14.73 | 3 | -2.19 | 32.66 | 9 | -0.27 | 31.28 | 1 | 4.89 |
-| Udine | 49.25 | 15 | -4.22 | 17.61 | 11 | 0.69 | 34.37 | 5 | 1.44 | 22.02 | 15 | -4.37 |
-| Varese | 54.81 | 4 | 1.34 | 19.58 | 15 | 2.66 | 34.93 | 4 | 2.00 | 27.03 | 7 | 0.64 |
-| Venezia | 51.50 | 12 | -1.97 | 16.92 | 8 | 0.00 | 31.67 | 11 | -1.26 | 25.79 | 10 | -0.60 |
-| Verona | 53.91 | 7 | 0.44 | 18.11 | 12 | 1.19 | 40.67 | 1 | 7.74 | 26.12 | 9 | -0.27 |
+| BC Roma | 57.07 | 2 | 3.70 | 16.41 | 7 | -0.59 | 31.26 | 10 | -1.09 | 22.87 | 14 | -3.30 |
+| Bologna | 57.28 | 1 | 3.91 | 15.16 | 3 | -1.84 | 36.75 | 2 | 4.40 | 24.73 | 11 | -1.44 |
+| Cantù | 50.80 | 14 | -2.57 | 18.43 | 13 | 1.43 | 26.70 | 16 | -5.65 | 24.40 | 12 | -1.77 |
+| Maxima Roma | 53.52 | 7 | 0.15 | 15.32 | 4 | -1.68 | 31.54 | 9 | -0.81 | 31.88 | 1 | 5.71 |
+| Milano | 54.52 | 5 | 1.15 | 17.18 | 8 | 0.18 | 32.31 | 8 | -0.04 | 29.62 | 3 | 3.45 |
+| Napoli | 55.63 | 4 | 2.26 | 17.75 | 11 | 0.75 | 34.29 | 4 | 1.94 | 27.88 | 5 | 1.71 |
+| Reggio Emilia | 49.88 | 16 | -3.49 | 17.21 | 9 | 0.21 | 30.86 | 13 | -1.49 | 20.32 | 15 | -5.85 |
+| Scafati | 51.58 | 13 | -1.79 | 18.05 | 12 | 1.05 | 31.17 | 12 | -1.18 | 23.42 | 13 | -2.75 |
+| Tortona | 51.98 | 12 | -1.39 | 14.57 | 2 | -2.43 | 29.78 | 15 | -2.57 | 27.04 | 7 | 0.87 |
+| Trento | 52.60 | 10 | -0.77 | 20.20 | 16 | 3.20 | 32.35 | 7 | 0.00 | 27.31 | 6 | 1.14 |
+| Treviso | 52.49 | 11 | -0.88 | 15.37 | 5 | -1.63 | 34.05 | 5 | 1.70 | 29.85 | 2 | 3.68 |
+| Trieste | 52.85 | 9 | -0.52 | 14.09 | 1 | -2.91 | 31.26 | 10 | -1.09 | 29.42 | 4 | 3.25 |
+| Udine | 50.25 | 15 | -3.12 | 18.62 | 14 | 1.62 | 32.84 | 6 | 0.49 | 20.12 | 16 | -6.05 |
+| Varese | 56.22 | 3 | 2.85 | 19.68 | 15 | 2.68 | 34.32 | 3 | 1.97 | 26.13 | 10 | -0.04 |
+| Venezia | 53.11 | 8 | -0.26 | 16.26 | 6 | -0.74 | 30.43 | 14 | -1.92 | 26.87 | 9 | 0.70 |
+| Verona | 54.17 | 6 | 0.80 | 17.64 | 10 | 0.64 | 37.67 | 1 | 5.32 | 26.93 | 8 | 0.76 |
 
 In terms of eFG% Off, the three best teams are BC Roma, Napoli, and Bologna (having eFG% Off values of 59.1%, ≈ 58.5%, and ≈ 56.9%, respectively). This occurrence is consistent with Offensive Rating values, based on which these three teams are the best performing teams. Plus, being Napoli among the slowest-paced teams, its high Offensive Rating and eFG% Off values seem to confirm its good offensive efficiency. Overall, teams having high Offensive Rating values tend to rank high in eFG% Off values as well, with the most prominent exceptions being Varese (10th in ORtg, 4th in eFG% Off) and Scafati (14th in ORtg, 10th in eFG% Off).
 
@@ -165,9 +167,10 @@ Generally speaking, all Pallacanestro Reggiana Offensive Four Factor values are 
 
 | Team | eFG% Off | TO Ratio Off | REB% Off | FT Rate Off |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 50.91 | 17.59 | 30.66 | 22.76 |
-| Teams Faced | 53.15 | 17.28 | 33.25 | 27.46 |
-| Teams Yet To Face | 54.38 | 16.26 | 32.82 | 25.40 |
+| Pallacanestro Reggiana | 49.88 | 17.21 | 30.86 | 20.32 |
+| Teams Faced | 53.76 | 16.80 | 32.62 | 27.67 |
+| Teams Yet To Face | 52.97 | 17.69 | 31.76 | 22.14 |
+| League Average | 53.37 | 17.00 | 32.35 | 26.17 |
 
 
 ## Defensive Four Factors
@@ -178,22 +181,22 @@ The results of the Defensive Four Factors analysis are visualized in the bar cha
 
 | Team | eFG% Def | eFG% Def Ranking | eFG% Def Diff | TO Ratio Def | TO Ratio Def Ranking | TO Ratio Def Diff | REB% Def | REB% Def Ranking | REB% Def Diff | FT Rate Def | FT Rate Def Ranking | FT Rate Def Diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BC Roma | 57.50 | 15 | 3.99 | 15.38 | 13 | -1.54 | 66.86 | 9 | -0.27 | 30.32 | 14 | 3.70 |
-| Bologna | 51.54 | 4 | -1.97 | 17.26 | 8 | 0.34 | 67.80 | 6 | 0.67 | 24.68 | 6 | -1.94 |
-| Cantù | 55.41 | 12 | 1.90 | 12.49 | 16 | -4.43 | 69.97 | 3 | 2.84 | 18.50 | 2 | -8.12 |
-| Maxima Roma | 50.33 | 3 | -3.18 | 16.92 | 9 | 0.00 | 67.37 | 8 | 0.24 | 27.26 | 9 | 0.64 |
-| Milano | 49.39 | 2 | -4.12 | 19.26 | 4 | 2.34 | 64.55 | 14 | -2.58 | 28.75 | 12 | 2.13 |
-| Napoli | 54.62 | 11 | 1.11 | 19.91 | 2 | 2.99 | 65.88 | 11 | -1.25 | 43.65 | 16 | 17.03 |
-| Reggio Emilia | 52.42 | 7 | -1.09 | 19.57 | 3 | 2.65 | 66.14 | 10 | -0.99 | 33.63 | 15 | 7.01 |
-| Scafati | 59.22 | 16 | 5.71 | 17.44 | 6 | 0.52 | 71.92 | 1 | 4.79 | 18.43 | 1 | -8.19 |
-| Tortona | 55.73 | 13 | 2.22 | 12.90 | 15 | -4.02 | 67.58 | 7 | 0.45 | 22.92 | 5 | -3.70 |
-| Trento | 49.35 | 1 | -4.16 | 17.36 | 7 | 0.44 | 65.07 | 13 | -2.06 | 24.72 | 7 | -1.90 |
-| Treviso | 52.33 | 6 | -1.18 | 17.50 | 5 | 0.58 | 61.60 | 16 | -5.53 | 20.96 | 3 | -5.66 |
-| Trieste | 53.18 | 10 | -0.33 | 16.23 | 12 | -0.69 | 65.63 | 12 | -1.50 | 21.50 | 4 | -5.12 |
-| Udine | 52.79 | 8 | -0.72 | 16.44 | 10 | -0.48 | 71.12 | 2 | 3.99 | 27.88 | 11 | 1.26 |
-| Varese | 52.09 | 5 | -1.42 | 20.90 | 1 | 3.98 | 64.00 | 15 | -3.13 | 29.84 | 13 | 3.22 |
-| Venezia | 53.01 | 9 | -0.50 | 14.72 | 14 | -2.20 | 69.03 | 5 | 1.90 | 27.26 | 9 | 0.64 |
-| Verona | 57.31 | 14 | 3.80 | 16.40 | 11 | -0.52 | 69.59 | 4 | 2.46 | 25.65 | 8 | -0.97 |
+| BC Roma | 56.45 | 15 | 3.08 | 15.51 | 13 | -1.48 | 67.54 | 9 | -0.18 | 28.95 | 13 | 2.59 |
+| Bologna | 50.86 | 3 | -2.51 | 18.31 | 5 | 1.32 | 68.21 | 8 | 0.49 | 24.41 | 6 | -1.95 |
+| Cantù | 55.35 | 13 | 1.98 | 13.39 | 15 | -3.60 | 70.32 | 4 | 2.60 | 20.10 | 2 | -6.26 |
+| Maxima Roma | 52.80 | 7 | -0.57 | 16.04 | 11 | -0.95 | 67.41 | 10 | -0.31 | 24.70 | 7 | -1.66 |
+| Milano | 48.57 | 1 | -4.80 | 19.39 | 3 | 2.40 | 65.58 | 14 | -2.14 | 28.26 | 12 | 1.90 |
+| Napoli | 53.74 | 10 | 0.37 | 19.93 | 2 | 2.94 | 68.46 | 6 | 0.74 | 39.83 | 16 | 13.47 |
+| Reggio Emilia | 53.13 | 9 | -0.24 | 18.94 | 4 | 1.95 | 65.57 | 15 | -2.15 | 33.56 | 15 | 7.20 |
+| Scafati | 58.61 | 16 | 5.24 | 17.55 | 7 | 0.56 | 70.70 | 2 | 2.98 | 18.97 | 1 | -7.39 |
+| Tortona | 54.71 | 12 | 1.34 | 13.14 | 16 | -3.85 | 68.22 | 7 | 0.50 | 22.74 | 5 | -3.62 |
+| Trento | 50.12 | 2 | -3.25 | 16.93 | 8 | -0.06 | 66.06 | 12 | -1.66 | 26.52 | 9 | 0.16 |
+| Treviso | 52.68 | 6 | -0.69 | 16.73 | 9 | -0.26 | 62.47 | 16 | -5.25 | 21.00 | 3 | -5.36 |
+| Trieste | 54.47 | 11 | 1.10 | 16.47 | 10 | -0.52 | 66.45 | 11 | -1.27 | 22.65 | 4 | -3.71 |
+| Udine | 51.27 | 4 | -2.10 | 17.68 | 6 | 0.69 | 71.11 | 1 | 3.39 | 27.07 | 11 | 0.71 |
+| Varese | 52.87 | 8 | -0.50 | 21.91 | 1 | 4.92 | 65.96 | 13 | -1.76 | 30.27 | 14 | 3.91 |
+| Venezia | 52.57 | 5 | -0.80 | 14.02 | 14 | -2.97 | 70.54 | 3 | 2.82 | 26.53 | 10 | 0.17 |
+| Verona | 55.77 | 14 | 2.40 | 15.88 | 12 | -1.11 | 68.91 | 5 | 1.19 | 26.14 | 8 | -0.22 |
 
 Trento and Milano are the two best teams in terms of eFG% Def (having eFG% Def = 49.3% and ≈ 49.4%, respectively), and the only teams with eFG% Def < 50% league-wide.
 
@@ -213,6 +216,7 @@ Generally speaking ([`08_team_dff.csv`](tables_pace_rtgs_ff/08_team_dff.csv)), P
 
 | Team | eFG% Def | TO Ratio Def | REB% Def | FT Rate Def |
 | --- | ---: | ---: | ---: | ---: |
-| Pallacanestro Reggiana | 52.42 | 19.57 | 66.14 | 33.63 |
-| Teams Faced | 53.67 | 16.49 | 66.48 | 26.11 |
-| Teams Yet To Face | 53.46 | 17.12 | 68.27 | 26.22 |
+| Pallacanestro Reggiana | 53.13 | 18.94 | 65.57 | 33.56 |
+| Teams Faced | 52.88 | 16.84 | 67.38 | 26.10 |
+| Teams Yet To Face | 55.44 | 16.91 | 69.78 | 25.00 |
+| League Average | 53.37 | 16.99 | 67.72 | 26.36 |
