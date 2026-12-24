@@ -12,21 +12,21 @@ This analysis uses `BasketballAnalyzeR::scatterplot()` to investigate assists an
 
 ## Dependencies and Input Data
 
-[`03_ast.R`](03_ast.R) requires `BasketballAnalyzeR` and `dplyr`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
+The `03_ast.R` script requires `BasketballAnalyzeR` and `dplyr`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires the [`tbox_lba.csv`](../00_data/tbox_lba.csv), [`tbox_lba_full.csv`](../00_data/tbox_lba_full.csv), [`obox_lba.csv`](../00_data/obox_lba.csv), [`obox_lba_full.csv`](../00_data/obox_lba_full.csv), and [`pbox_lba.csv`](../00_data/pbox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires the [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`tbox_lba_full.csv`](../00_data/tables_data/tbox_lba_full.csv), [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), [`obox_lba_full.csv`](../00_data/tables_data/obox_lba_full.csv), and [`pbox_lba.csv`](../00_data/tables_data/pbox_lba.csv) data sets. See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
-- **Teams and Opponents:** plot average assists against average turnovers, and colour team labels by points per game; summarise those three rates and the assist-to-turnover ratio (`AST/TO`) for Pallacanestro Reggiana and the two opponent groups (teams already faced and teams yet to face).
+- **Teams and Opponents:** plot average assists against average turnovers, and colour team labels by points per game; summarise those three rates and the assist-to-turnover ratio (`AST/TO`) for Pallacanestro Reggiana, the two opponent groups (teams already faced and teams yet to face), and league-wide.
 - **Game-By-Game Comparison:** list points, assists, turnovers, and the assist-to-turnover ratio for Pallacanestro Reggiana and the opposing team in each fixture.
-- **Player Comparison:** restrict the league-wide analysis to players with at least five appearances.
+- **Player Comparison:** restrict the league-wide analysis to players with at least 150 minutes played.
 
 ## How to Run the Analysis
 
 Replace each `read.csv()` placeholder with the actual local path to the corresponding CSV before running the script. To regenerate exports, also update the output paths and make sure those directories exist. The results below can be read without running R.
 
-> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, the `teams_faced` vector, and the selected-team colour mapping. Please note that in the `teams_faced` vector, teams must be listed based on the order they were faced by the analyzed team according to the official LBA schedule.
+> ⚠️ If you switch the focus team, update `team_analyzed`, `team_analyzed_title`, and the selected-team colour mapping.
 
 
 # Results
