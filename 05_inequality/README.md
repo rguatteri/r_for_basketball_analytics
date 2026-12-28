@@ -25,6 +25,7 @@ The analysis requires [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`o
 - **Compare Like-Sized Groups Within Each Statistic:** take the eight highest contributors on each team for points and rebounds, and the five highest for assists; read the Lorenz curves from the lowest to the highest contributor among the selected players; compare Pallacanestro Reggiana with its opponent groups and the league-wide average.
 - **Compare Team Totals and Efficiency:** plot each Gini index against the corresponding team total: in the scoring, rebounding, and assist plots, colour team labels by Offensive Effective Field Goal Percentage (eFG% Off), Offensive Rebounding Percentage (REB% Off), and Offensive Turnovers per Possession (TO Ratio Off), respectively.
 - **Inspect the Extremes:** upon ranking teams by Gini index, show cumulative player contributions for the lowest- and highest-inequality teams in each category.
+- **Correlation:** investigate pairwise linear correlation for scoring, rebounding, and assist inequality, along with the respective team totals and Four Factors.
 
 ## How to Run the Analysis
 
@@ -36,7 +37,7 @@ Replace each `read.csv()` placeholder with the actual local path to the correspo
 
 ## Scoring Inequality
 
-Among each club’s eight leading scorers, Milano is the team with the lowest scoring inequality (Gini Index ≈ 14.1%), and the only team with scoring inequality < 15% along with BC Roma (which in turn is, as a side note, the team averaging the most points scored and conceded per game). On the other side, Treviso is the team with the highest scoring inequality (Gini Index ≈ 34.5%), and the only team with scoring inequality > 30% along with Trento (≈ 31.8%) ([`01_ineq_lorenz_pts.png`](plots_inequality/01_ineq_lorenz_pts.png); [`01_ineq_pts.csv`](tables_inequality/01_ineq_pts.csv)).
+Among each club’s eight leading scorers, Milano is the team with the lowest scoring inequality (Gini Index ≈ 13.3%), and the only team with scoring inequality < 15% along with Tortona (which in turn is, as a side note, the team averaging the 6th-least points scored per game). In contrast, Trento is the team with the highest scoring inequality (Gini Index ≈ 32.3%), and the only team in the league with scoring inequality > 30% ([`01_ineq_lorenz_pts.png`](plots_inequality/01_ineq_lorenz_pts.png); [`01_ineq_pts.csv`](tables_inequality/01_ineq_pts.csv)).
 
 > **N.B.** When analyzing scoring inequality, a lower Gini index means that scoring was shared more evenly, not that a team scored more.
 
@@ -61,7 +62,7 @@ Among each club’s eight leading scorers, Milano is the team with the lowest sc
 | Venezia | 17.96 | 5 |
 | Verona | 16.52 | 4 |
 
-Pallacanestro Reggiana ranked tenth at ≈ 20.8%, below the average scoring inequality of teams already faced (23.6%) but above that of teams still to face (≈ 19.2%) ([`02_ineq_pts_focus.csv`](tables_inequality/02_ineq_pts_focus.csv)).
+Pallacanestro Reggiana ranks 10th with ≈ 21.3%, above the average scoring inequality of teams already faced (≈ 20.8%) and below that of teams yet to face (≈ 23.5%) ([`02_ineq_pts_focus.csv`](tables_inequality/02_ineq_pts_focus.csv)).
 
 | Team | AVG Scoring Inequality (%) |
 | --- | ---: |
@@ -76,15 +77,15 @@ The chart below jointly analyzes scoring inequality against the total points sco
 
 ![Scoring inequality versus total points, coloured by offensive eFG%](plots_inequality/02_ineq_scatter_pts.png)
 
-At a first glance, it seems that teams with higher scoring inequality record lower eFG% Off, and vice versa. However, please note this is just a general tendency. As a counter example, Varese and Trieste show the 4th- and 5th-highest scoring inequality, respectively (Gini Index ≈ 27.8% and ≈ 28%, respectively), yet they record the 4th- and 5th-highest eFG% Off, respectively (eFG% Off ≈ 54.8% and ≈ 54.2%, respectively). Furthermore, Venezia shows the 4th-lowest scoring inequality (Gini Index ≈ 16.6%), yet it records the 5th-lowest eFG% Off (51.5%).
+As expected, teams scoring the most generally record higher eFG% Off values, and vice versa. Furthermore, it seems that teams showing higher scoring inequality record lower eFG% Off, and vice versa. However, please note this is just a general tendency. As a counter example, Varese shows the 4th-highest scoring inequality (Gini Index ≈ 27.9%), yet it records the third-highest eFG% Off (≈ 56.2%, trailing only BC Roma and Bologna, which record eFG% Off ≈ 57.1% and ≈ 57.3%, respectively). Conversely, Tortona shows the second-lowest scoring inequality (Gini Index ≈ 14%), yet it records the 5th-lowest eFG% Off (≈ 52%).
 
 > **N.B.** Average points scored per game are more commonly taken into account than total points scored, nevertheless I decided to plot the latter (which were used to compute scoring inequality in the first place). As a side note, the resulting scatter plot is visually identical regardless of using total points scored or average points per game. The same reasoning applies to total rebounds and total assists recorded by LBA teams.
 
 ### Cumulative Player Contributions for the Lowest- and Highest-Inequality Teams
 
-Teams with scoring inequality lower than or equal to 20% averaged ≈ 91.8 points per game, while those with scoring inequality higher than 20% averaged ≈ 85.8. These findings seem to suggest that on average, teams with lower inequality tend to score more points per game. However, this is not true of every pairing. For instance, Treviso averages slightly more points than Milano despite relying more heavily on its leading scorers.
+Teams with scoring inequality lower than or equal to 20% averaged ≈ 90.6 points per game, while those with scoring inequality higher than 20% averaged ≈ 86.5. These findings seem to suggest that on average, teams with lower inequality tend to score more points per game. However, this is not true of every pairing. For instance, there are 8 teams averaging more points per game than Milano (i.e., the team recording the lowest scoring inequality in the league).
 
-More in detail, when taking into account only the eight leading scorers, ≈ 48% of Milano's total points (627) were scored by four players (namely R.J. Cole with 108, Moses Wright with 106, Jason Burnell with 85, and Ousmane Diop with 73), as summarized in the table below ([`03_ineq_pts_min.csv`](tables_inequality/03_ineq_pts_min.csv)).
+More in detail, when taking into account only the eight leading scorers, ≈ 46% of Milano's total points (809) were scored by three players (namely R.J. Cole with 142, Moses Wright with 123, and Jason Burnell with 105), as summarized in the table below ([`03_ineq_pts_min.csv`](tables_inequality/03_ineq_pts_min.csv)).
 
 | Player | PTS | CPL | CPTS | CPL% | CPTS% |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -97,7 +98,7 @@ More in detail, when taking into account only the eight leading scorers, ≈ 48%
 | Moses Wright | 123 | 7 | 667 | 87.50 | 82.45 |
 | R.J. Cole | 142 | 8 | 809 | 100.0 | 100.0 |
 
-On the opposite side, DeWayne Russell and JP Macura (which scored 170 and 164 points, respectively) supplied ≈ 43% of the 771 points scored by Treviso’s eight leading scorers, as summarized in the table below ([`04_ineq_pts_max.csv`](tables_inequality/04_ineq_pts_max.csv)). By also including Alessandro Cappelletti (which scored 129 points), these three players scored ≈ 60% of those 771 points.
+On the opposite side, Quincy Olivari and Charles Brown (which scored 232 and 176 points, respectively) supplied ≈ 43% of the 945 points scored by Trento’s eight leading scorers, as summarized in the table below ([`04_ineq_pts_max.csv`](tables_inequality/04_ineq_pts_max.csv)). By also including Isaiah Bigelow (which scored 157 points), these three players scored ≈ 60% of those 945 points.
 
 | Player | PTS | CPL | CPTS | CPL% | CPTS% |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -112,7 +113,7 @@ On the opposite side, DeWayne Russell and JP Macura (which scored 170 and 164 po
 
 ## Rebounding Inequality
 
-Among each club’s eight leading rebounders, Pallacanestro Reggiana (Reggio Emilia) is the team with the lowest rebounding inequality (Gini Index ≈ 16.2%), and and one out of the four LBA teams with rebounding inequality < 20% (the other three being Milano, BC Roma, and Trento, with Gini Index ≈ 16.9%, ≈ 17.3%, and ≈ 19.5%, respectively). On the other side, Verona is by far the team with the highest rebounding inequality (Gini Index ≈ 37.2%), and the only team with rebounding inequality > 30% along with Scafati (Gini Index ≈ 30.6%). These two teams, along with Trieste (Gini Index ≈ 28.1%) are the only three LBA teams with rebounding inequality > 25% ([`03_ineq_lorenz_reb.png`](plots_inequality/03_ineq_lorenz_reb.png); [`05_ineq_reb.csv`](tables_inequality/05_ineq_reb.csv)).
+Among each club’s eight leading rebounders, Milano is the team with the lowest rebounding inequality (Gini Index ≈ 14.3%), and the only LBA team with rebounding inequality lower than 15%. On the other side, Verona is by far the team with the highest rebounding inequality (Gini Index ≈ 31.4%), and the only team with rebounding inequality higher than 30%. Along with Trieste and Treviso (Gini Index ≈ 27.6% and ≈ 25.3%, respectively) Verona is the only LBA team with rebounding inequality > 25% ([`03_ineq_lorenz_reb.png`](plots_inequality/03_ineq_lorenz_reb.png); [`05_ineq_reb.csv`](tables_inequality/05_ineq_reb.csv)).
 
 ![Rebounding Lorenz curves for all 16 teams](plots_inequality/03_ineq_lorenz_reb.png)
 
@@ -135,7 +136,7 @@ Among each club’s eight leading rebounders, Pallacanestro Reggiana (Reggio Emi
 | Venezia | 21.90 | 9 |
 | Verona | 31.38 | 16 |
 
-Sharing rebounds more evenly than any other team, Pallacanestro Reggiana's rebounding inequality fell below the average of both teams already faced (≈ 24.5%) and teams still to face (≈ 21.7%) ([`06_ineq_reb_focus.csv`](tables_inequality/06_ineq_reb_focus.csv)).
+Sharing rebounds more evenly than many other teams, Pallacanestro Reggiana's rebounding inequality is ≈ 18.8%, below the average of both opponent groups (≈ 21.7% and ≈ 22.5%, respectively) and the league average (≈ 21.7%) ([`06_ineq_reb_focus.csv`](tables_inequality/06_ineq_reb_focus.csv)).
 
 | Team | AVG Rebounding Inequality (%) |
 | --- | ---: |
@@ -150,13 +151,13 @@ The chart below jointly analyzes rebounding inequality against the total rebound
 
 ![Rebounding inequality versus total rebounds, coloured by offensive rebounding percentage](plots_inequality/04_ineq_scatter_reb.png)
 
-At a first glance, it seems that teams with higher rebounding inequality collect less rebounds (and vice versa); indeed Verona (showing the highest rebounding inequality league-wide) records the highest REB% Off (≈ 40.7%). However, this "correlation" looks much less evident than that between scoring inequality and eFG% Off.
+At a first glance, it seems that teams with higher rebounding inequality collect less rebounds and record higher REB% Off values, and vice versa. For instance, Verona (showing the highest rebounding inequality) records the highest REB% Off league-wide (REB% Off ≈ 37.8%). Conversely, Cantù shows the 3rd-lowest rebounding inequality (Gini Index ≈ 17.7%), yet it records the lowest REB% Off in the league (REB% Off = 26.7%). However, this "correlation" looks much weaker than that between scoring inequality and eFG% Off.
 
 ### Cumulative Player Contributions for the Lowest- and Highest-Inequality Teams
 
-Teams with rebounding inequality lower than or equal to 20% collected ≈ 37.3 rebounds per game, while those with rebounding inequality higher than 20% collected ≈ 36.9. These findings seem to suggest that on average, teams with lower inequality tend to collect slightly more rebounds per game. However, this is not true of every pairing. For instance, Verona collects much more rebounds per game than Pallacanestro Reggiana (Reggio Emilia) despite relying more heavily on its leading rebounders.
+Teams with rebounding inequality lower than or equal to 20% collected ≈ 36 rebounds per game, while those with rebounding inequality higher than 20% collected ≈ 38.2. These findings seem to suggest that on average, teams with lower rebounding inequality tend to collect slightly less rebounds per game, in contrast with what suggested previously. However, please note that only six teams show rebounding inequality lower than or equal to 20%, therefore making the latter assumption not robust enough.
 
-More in detail, when taking into account only the eight leading rebounders, ≈ 47% of Reggio Emilia's total rebounds (250) were collected by four players (namely Derek Ogbeide with 47, JT Thor with 36, Luca Severini with 34, and Jaylen Barford with 33), as summarized in the table below ([`07_ineq_reb_min.csv`](tables_inequality/07_ineq_reb_min.csv)).
+When taking into account only the eight leading rebounders, ≈ 47% of Milano's total rebounds (308) were collected by three players (namely Ousmane Diop with 52, Moses Wright with 48, and Giampaolo Ricci with 46), as summarized in the table below ([`07_ineq_reb_min.csv`](tables_inequality/07_ineq_reb_min.csv)).
 
 | Player | REB | CPL | CREB | CPL% | CREB% |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -169,7 +170,7 @@ More in detail, when taking into account only the eight leading rebounders, ≈ 
 | Moses Wright | 48 | 7 | 256 | 87.50 | 83.12 |
 | Ousmane Diop | 52 | 8 | 308 | 100.0 | 100.0 |
 
-On the opposite side, Mike Tobey and Andrea Loro (94 and 48 rebounds, respectively) collected ≈ 47% of the 301 rebounds collected by Verona’s eight leading rebounders (with Mike Tobey alone collecting 31%), as summarized in the table below ([`08_ineq_reb_max.csv`](tables_inequality/08_ineq_reb_max.csv)). By also including RJ Melendez (which collected 46 rebounds), these three players collected ≈ 62% of those 301 rebounds.
+Conversely, Mike Tobey and Andrea Loro (106 and 70 rebounds, respectively) collected ≈ 46% of the 386 rebounds collected by Verona’s eight leading rebounders (with Mike Tobey alone collecting ≈ 27%), as summarized in the table below ([`08_ineq_reb_max.csv`](tables_inequality/08_ineq_reb_max.csv)). By also including RJ Melendez (which collected 52 rebounds), these three players collected ≈ 59% of those 386 rebounds.
 
 | Player | REB | CPL | CREB | CPL% | CREB% |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -184,7 +185,7 @@ On the opposite side, Mike Tobey and Andrea Loro (94 and 48 rebounds, respective
 
 ## Assist Inequality
 
-Among each club’s eight leading assistmen, Milano had the most even distribution (Gini Index = 14.8%) and Treviso the least even (Gini Index ≈ 49.6%). Specifically, Milano is the only team with assist inequality lower than 15%, and one out of the two LBA teams with assist inequality lower than 20% (the other being Venezia, with Gini Index = 18%). On the other side, Treviso is one out of the five teams with assist inequality > 40%, the other four being Trieste, BC Roma, Scafati, and Trento (Gini Index ≈ 45.6%, ≈ 42%, ≈ 41.5%, and ≈ 40.9%, respectively) ([`05_ineq_lorenz_ast.png`](plots_inequality/05_ineq_lorenz_ast.png); [`09_ineq_ast.csv`](tables_inequality/09_ineq_ast.csv)).
+Among each club’s eight leading assistmen, Milano had the most even distribution (Gini Index ≈ 18.5%) and Treviso the least even (Gini Index ≈ 51.6%). Specifically, Milano is one out of the three LBA teams with assist inequality lower than 20% (the other two being Cantù and Venezia, both recording Gini Index = 19.2%). On the other side, Treviso is the only LBA team with assist inequality higher than 50%, and one out of the four teams with assist inequality > 40%, the other three being Tortona, Scafati, and Trieste (Gini Index ≈ 46.1%, ≈ 46%, and 43%, respectively) ([`05_ineq_lorenz_ast.png`](plots_inequality/05_ineq_lorenz_ast.png); [`09_ineq_ast.csv`](tables_inequality/09_ineq_ast.csv)).
 
 > **N.B.** Assists are compared among five contributors per team rather than eight because they are sparser than points and/or rebounds.
 
@@ -209,7 +210,7 @@ Among each club’s eight leading assistmen, Milano had the most even distributi
 | Venezia | 19.20 | 2 |
 | Verona | 31.60 | 8 |
 
-Pallacanestro Reggiana ranks third league-wide (Gini Index ≈ 22.2%), its assist inequality being lower than the average of both the teams it faced so far in the season (Gini Index = 33.9%) and the teams it yet has to face (Gini Index ≈ 34.9%) ([`10_ineq_ast_focus.csv`](tables_inequality/10_ineq_ast_focus.csv)).
+Pallacanestro Reggiana ranks 4th league-wide (Gini Index ≈ 23%), its assist inequality being lower than the average of both opponent groups (Gini Index ≈ 32.4% and ≈ 38.1%, respectively) and the league average (Gini Index = 32.9%) ([`10_ineq_ast_focus.csv`](tables_inequality/10_ineq_ast_focus.csv)).
 
 | Team | AVG Assist Inequality (%) |
 | --- | ---: |
@@ -224,15 +225,15 @@ The chart below jointly analyzes assist inequality against the total assists rec
 
 ![Assist inequality versus total assists, coloured by offensive turnover ratio](plots_inequality/06_ineq_scatter_ast.png)
 
-At a first glance, it seems that teams with higher assist inequality record lower TO Ratio values (and vice versa). However, please note this is just a general tendency. As a counter example, Scafati and Trento show the 4th- and 5th-highest assist inequality, respectively (Gini Index ≈ 41.5% and ≈ 40.9%, respectively), yet they record the third-highest and the highest TO Ratio Off values, respectively (TO Ratio Off = 19% and ≈ 21.7%, respectively).
+At a first glance, it seems that teams with higher assist inequality record lower TO Ratio values (and vice versa). However, please note this is just a general tendency. As a counter example, Scafati shows the third-highest assist inequality (Gini Index ≈ 46%), yet it records the 5th-highest TO Ratio Off in the league (TO Ratio Off ≈ 18.1%).
 
 ### Cumulative Player Contributions for the Lowest- and Highest-Inequality Teams
 
-Teams with assist inequality lower than or equal to 30% averaged ≈ 17.9 rebounds per game, while those with assist inequality higher than 30% averaged ≈ 18.6. These findings seem to suggest that on average, teams with lower inequality tend to record slightly more assists per game. However, this is not true of every pairing. For instance, Treviso collected slightly more assists than Milano despite relying much more heavily on its leading assistmen.
+Teams with assist inequality lower than or equal to 30% averaged basically the same number of assists per game as those with assist inequality higher than 30% (≈ 18.4 and ≈ 18.2, respectively). However, please note that only six teams show assist inequality lower than or equal to 30%, therefore making this assumption not robust enough.
 
 > **N.B.** A value of 30% is used as a threshold (instead of 20%) because, given that assists are sparser than points and/or rebounds, Gini coefficient values are generally higher for the former than the latter.
 
-More in detail, when taking into account only the five leading assistmen, ≈ 48% of Milano's total assists (125) were recorded by Darius Thompson and Devon Hall (both accounting for 30 assists), as summarized in the table below ([`11_ineq_ast_min.csv`](tables_inequality/11_ineq_ast_min.csv)). By also including RJ Cole (which recorded 29 assists), these three players accounted for ≈ 72% of those 125 assists.
+When taking into account only the five leading assistmen, ≈ 51% of Milano's total assists (157) were recorded by Darius Thompson and R.J. Cole (accounting for 41 and 39 assists, respectively), as summarized in the table below ([`11_ineq_ast_min.csv`](tables_inequality/11_ineq_ast_min.csv)). By also including Devon Hall (which recorded 33 assists), these three players accounted for ≈ 72% of those 157 assists.
 
 | Player | AST | CPL | CAST | CPL% | CAST% |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -242,7 +243,7 @@ More in detail, when taking into account only the five leading assistmen, ≈ 48
 | R.J. Cole | 39 | 4 | 116 | 80.00 | 73.89 |
 | Darius Thompson | 41 | 5 | 157 | 100.0 | 100.0 |
 
-On the opposite side, Alessandro Cappelletti and DeWayne Russel (recording 54 and 51 assists, respectively) accounted for ≈ 64% of the 137 assists recorded by Treviso’s five leading assistmen, as summarized in the table below ([`12_ineq_ast_max.csv`](tables_inequality/12_ineq_ast_max.csv)).
+Conversely, Alessandro Cappelletti and DeWayne Russel (recording 76 and 75 assists, respectively) accounted for ≈ 80% of the 191 assists recorded by Treviso’s five leading assistmen (with Cappelletti alone accounting for ≈ 40%), as summarized in the table below ([`12_ineq_ast_max.csv`](tables_inequality/12_ineq_ast_max.csv)).
 
 | Player | AST | CPL | CAST | CPL% | CAST% |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -254,8 +255,10 @@ On the opposite side, Alessandro Cappelletti and DeWayne Russel (recording 54 an
 
 ## Correlations Across Teams
 
-The correlation matrix below ([`07_ineq_corr_matrix.png`](plots_inequality/07_ineq_corr_matrix.png)) reports the strength of linear correlation between selected inequality and performance measures. Scoring inequality (SI) and assist inequality (AI) were positively correlated across the 16 teams (*r* = 0.54). Additionally, total assists seem to be positively correlated with both total points (*r* = 0.86) and eFG% Off (*r* = 0.89). As expected, there are strong positive correlations between total points scored and eFG% Off (*r* = 0.86) and total rebounds and REB% Off (*r* = 0.56), as well as a strong negative correlation between total points scored and TO Ratio Off (*r* = –0.59).
+The correlation matrix below ([`07_ineq_corr_matrix.png`](plots_inequality/07_ineq_corr_matrix.png)) reports the strength of linear correlation between selected inequality and performance measures. As expected, there are strong positive correlations between total points scored and eFG% Off (*r* = 0.86) and total rebounds and REB% Off (*r* = 0.52). There is also a strong positive correlations between total points scored and REB% Off (*r* = 0.58). Additionally, total assists are positively correlated with both total points (*r* = 0.78) and eFG% Off (*r* = 0.78), as well as with REB% Off (*r* = 0.56).
 
-> **N.B.** These correlations describe the nine-round sample. They do not show that concentrating or distributing contributions causes higher production.
+Furthermore, assist inequality (AI) moderately correlates, in a positive way, both with scoring inequality (SI; *r* = 0.49) and rebounding inequality (RI; *r* = 0.44). Similarly, TO Ratio Off moderately correlates, in a negative way, both with total points (*r* = –0.48) and assist inequality (*r* = –0.48). However, please note that the correlation index between these variable pairs is below the 0.5 threshold used here.
+
+> **N.B.** These correlations describe the 12-round sample. They do not show that concentrating or distributing contributions causes higher production.
 
 ![Correlation matrix for selected inequality and performance measures](plots_inequality/07_ineq_corr_matrix.png)
