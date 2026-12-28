@@ -2,11 +2,11 @@
 
 This analysis uses `BasketballAnalyzeR::kclustering()` and `BasketballAnalyzeR::hclustering()` to group LBA teams and players, respectively, based on the similarity of their statistical profiles. Additionally, `BasketballAnalyzeR::bubbleplot()` is used to visualize the results of the k-means clustering procedure alongside Net Rating, Offensive Pace, and wins.
 
-> Cluster analysis is the unsupervised classification of individual cases into groups, so that cases in a cluster are very similar to each other and very different from those in other clusters. "Unsupervised" means that it aims to recognize the natural groups that appear in the data structure, rather than assigning cases to predefined ones. Within-cluster homogeneity and between-cluster separation are measured by means of a distance metric (for numerical variables) or a dissimilarity metric (for categorical variables).
+> Cluster analysis is the unsupervised classification of individual cases into groups, so that cases in a cluster are very similar to each other (i.e., the cluster is internally homogeneous) and very different from those in other clusters (i.e., clusters are well separated from each other). To evaluate the results, within-cluster homogeneity and between-cluster separation are measured by means of a distance metric (for numerical variables) or a dissimilarity metric (for categorical variables). To this purpose, the Total Deviance (TD, i.e., the sum of squared deviations from the mean, therefore being the numerator of the variance) is decomposed into Between Deviance (BD) and Within Deviance (WD): the higher the BD/TD ratio, the better the clusterization quality. Generally speaking, when BD/TD > 50%, clusterization explains more than half of the total variability.
 
-> Clustering methods can be either agglomerative or divisive, and either hierarchical or non-hierarchical. Agglomerative methods start from as many clusters as cases and progressively merge the most similar ones; divisive methods start from a single cluster and progressively split it. In hierarchical methods, the members of lower-ranking clusters become members of larger, higher-ranking clusters; in non-hierarchical methods, a single partition is produced, and the number of clusters (*k*) must be set a priori.
+> Clustering methods can be either agglomerative or divisive, and either hierarchical or non-hierarchical. Agglomerative methods start from as many clusters as cases and progressively merge the most similar ones, until having a single cluster; divisive methods start from a single cluster (grouping all cases) and progressively split it, until resulting into singleton clusters of individual cases. In hierarchical methods, the members of lower-ranking clusters become members of larger, higher-ranking clusters; in non-hierarchical methods, a single partition is produced, and the number of clusters (*k*) must be set a priori.
 
-> A partition is considered satisfactory when clusters are internally homogeneous and well separated from each other. This can be evaluated by decomposing the Total Deviance (TD, i.e., the sum of squared deviations from the mean) into Between Deviance (BD) and Within Deviance (WD): the higher the BD/TD ratio, the better the clusterization quality. Generally speaking, when BD/TD > 50%, clusterization explains more than half of the total variability.
+> Being cluster analysis an "unsupervised" procedure, it aims to recognize the natural groups that appear in the data structure, rather than assigning cases to predefined ones.
 
 ## Contents
 
@@ -17,21 +17,21 @@ This analysis uses `BasketballAnalyzeR::kclustering()` and `BasketballAnalyzeR::
 
 ## Dependencies and Input Data
 
-The `07_cluster_analysis.R` script requires `BasketballAnalyzeR`, `dplyr`, `dendextend`, and `ggplotify`. The latter is not loaded by the script, but it must be installed, given that `BasketballAnalyzeR` relies on it (as well as on `dendextend`) to plot hierarchical clustering results. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
+The `07_cluster_analysis.R` script requires `BasketballAnalyzeR`, `dplyr`, `dendextend`, and `ggplotify`. See the [repository installation instructions](../README.md#installation) for a single command to install all dependencies.
 
-The analysis requires [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), [`pbox_lba.csv`](../00_data/tables_data/pbox_lba.csv), and [`pbox_lba_full.csv`](../00_data/tables_data/pbox_lba_full.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
+The analysis requires [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), [`pbox_lba.csv`](../00_data/tables_data/pbox_lba.csv), [`pbox_lba_full.csv`](../00_data/tables_data/pbox_lba_full.csv), and [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv). See the [data dictionaries](../00_data/README.md#data-dictionaries) for definitions.
 
 ## Analysis Workflow
 
 - **Select Team-Level Variables:** compute the Four Factors and define five clustering variables: the offensive-over-defensive ratios of Effective Field Goal Percentage (eFG% Ratio) and Free Throw Rate (FT Rate Ratio), the defensive-over-offensive ratio of Turnovers per Possession (TO Ratio), and Offensive and Defensive Rebounding Percentages (REB% Off and REB% Def); for all three ratios, higher values correspond to better performances with respect to the opponents.
-- **Cluster Teams:** apply k-means clustering, which randomly chooses *k* initial cluster centers, assigns each team to its nearest cluster, re-computes each cluster's centroid, and re-assigns teams until the centroids remain relatively stable.
+- **Cluster Teams:** perform k-means clustering, a divisive, non-hierarchical clustering method; briefly, this method randomly chooses *k* initial cluster centers, assigns each team to its nearest cluster, re-computes each cluster's centroid (i.e., the geometric center of a cluster) by averaging the coordinates of the subjects in the group, and re-assigns teams until convergence (i.e., when the centroids remain relatively stable).
 - **Select Player-Level Variables:** compute ten per-40-minute statistics (2-pointers, 3-pointers, and free throws made, offensive and defensive rebounds, assists, turnovers, steals, blocks, and fouls drawn) for players with at least 150 minutes played.
-- **Cluster Players:** apply agglomerative hierarchical clustering, which starts from as many clusters as players and merges the nearest pair of clusters at each step, until all players belong to a single cluster; compare the solutions obtained with *k* ranging from 6 to 10.
-- **Choose the Number of Clusters:** call each clustering function twice, first without specifying `k` (to plot BD/TD against the number of clusters), then with the chosen value; variables are standardized (i.e., manipulated so as to have mean = 0 and standard deviation = 1) by both functions.
+- **Cluster Players:** perform agglomerative hierarchical clustering, which starts from as many (singleton) clusters as players and merges the nearest pair of clusters at each step, until all players belong to a single cluster; compare the solutions obtained with *k* values ranging from 6 to 10.
+- **Choose the Number of Clusters:** both in k-means clustering and agglomerative hierarchical clustering, each clustering function is called twice: first without specifying `k` (to plot BD/TD against the number of clusters), then with the chosen value; variables are standardized (i.e., manipulated so as to have mean = 0 and standard deviation = 1) by both functions.
 
-> **N.B.** The analysis presented in the [book](https://bodai.unibs.it/bdsports/bds1/) also clusters teams based on Offensive and Defensive Ratings, 3-pointers made, and steals. Some of these variables convey substantially overlapping information, meaning that certain dimensions of team performance would receive greater implicit weight in the clustering procedure. Examples include the Ratings ratio and eFG% Ratio (*r* ≈ 0.92), and the steals ratio and TO Ratio (*r* ≈ 0.75).
+> **N.B.** The analysis presented in the [book](https://bodai.unibs.it/bdsports/bds1/) also clusters teams based on Offensive and Defensive Ratings (ORtg and DRtg), 3-pointers made, and steals (as well as eFG%, TO Ratio, and REB%). However, some of these variables convey substantially overlapping information, meaning that certain dimensions of team performance would receive greater implicit weight in the clustering procedure; examples include the Ratings ratio and eFG% Ratio (whose correlation has been separately assessed as *r* ≈ 0.92), and the steals ratio and TO Ratio (*r* ≈ 0.75). Additionally, the fourth Factor (FT Rate) was not used initially, given that the first three Factors are usually regarded as the most influential. However, excluding it leaves Verona in a single-team cluster (as of Round 12), although yielding a slightly higher clusterization quality (BD/TD ≈ 71.6% with *k* = 5). In light of this, FT Rate Ratio was ultimately included in the analysis.
 
-> **N.B.** `BasketballAnalyzeR::hclustering()` supports all the linkage methods available in `hclust()`, set via the `linkage` argument: `"ward.D"` (the default, used here), `"ward.D2"`, `"single"` (nearest neighbor), `"complete"` (furthest neighbor), `"average"`, `"mcquitty"`, `"median"`, and `"centroid"`. The resulting clusters depend on this choice. On the other hand, given that variables are standardized, using per-minute instead of per-40-minute statistics yields the same clustering solution.
+> **N.B.** `BasketballAnalyzeR::hclustering()` supports all the linkage methods available in `hclust()`, set via the `linkage` argument: `"ward.D"` (the default, used here), `"ward.D2"`, `"single"` (nearest neighbor), `"complete"` (furthest neighbor), `"average"`, `"mcquitty"`, `"median"`, and `"centroid"`. The resulting clusters depend on the linkage method of choice. 
 
 ## How to Run the Analysis
 
@@ -47,17 +47,17 @@ Replace each `read.csv()` placeholder with the actual local path to the correspo
 
 ### Number of Clusters
 
-The picture below displays the pattern of the explained variance with respect to the number of clusters ([`01_kmeans_variance.png`](plots_cluster_analysis/01_kmeans_variance.png)). The solid line represents the BD/TD ratio, which improves as the number of clusters increases; the dashed line represents the percentage increase of the BD/TD ratio when moving from a (*k* – 1)-cluster to a *k*-cluster solution.
+The picture below ([`01_kmeans_variance.png`](plots_cluster_analysis/01_kmeans_variance.png)) displays the pattern of the explained variance with respect to the number of clusters. The solid line represents the BD/TD ratio, which improves as the number of clusters increases; the dashed line represents the percentage increase of the BD/TD ratio when moving from a (*k* – 1)-cluster to a *k*-cluster solution.
 
 ![BD/TD ratio versus number of clusters for the k-means clustering of teams](plots_cluster_analysis/01_kmeans_variance.png)
 
 Ideally, the clusterization procedure should achieve the highest quality with as few clusters as possible. Therefore, one should identify a threshold (generally an elbow of the dashed line) below which the improvement obtained thanks to an additional cluster is too low to justify the higher complexity it generates. In light of the low number of cases (16 teams), the optimal number of clusters seems to be 5, with BD/TD ≈ 67.7%.
 
-> **N.B.** The fourth Factor (FT Rate) was not used initially, given that the first three Factors are usually regarded as the most influential. Excluding it yields a slightly higher clusterization quality (BD/TD ≈ 71.6% with *k* = 5), but it leaves Verona in a single-team cluster. In light of this, FT Rate Ratio was included in the analysis.
-
 ### Cluster Profiles
 
-The picture below displays the average profile of each cluster ([`02_kmeans_profiles.png`](plots_cluster_analysis/02_kmeans_profiles.png)), together with the respective Cluster Heterogeneity Index (CHI). The latter is an average measure of the variability within the cluster (the lower, the better), and values lower than 0.5 can generally be regarded as satisfactory. The dashed blue line represents the league-wide average of each (standardized) variable, therefore points falling outside of it denote above-average values.
+The picture below ([`02_kmeans_profiles.png`](plots_cluster_analysis/02_kmeans_profiles.png)) displays the average profile of each cluster by means of radial plots, together with the respective Cluster Heterogeneity Index (CHI). The latter is an average measure of the variability within the cluster (the lower, the better). Values lower than 0.5 can generally be regarded as satisfactory, however, when the number of cases to be classified is high (as with players' clustering below), this threshold has to be raised, and it is common to obtain some highly heterogeneous clusters among others.
+
+> **N.B.** In radial plots, the dashed blue line represents the league-wide average of each (standardized) variable, therefore points falling outside of it denote above-average values.
 
 ![Average profiles of the five team clusters](plots_cluster_analysis/02_kmeans_profiles.png)
 
@@ -71,15 +71,17 @@ The composition and the main characteristics of each cluster are summarized in t
 | 4 | Bologna, Milano, Varese | 0.22 | Highest eFG% Ratio and TO Ratio, along with above-average REB% Off |
 | 5 | Cantù, Scafati, Tortona, Venezia | 0.33 | Highest REB% Def, but lowest eFG% Ratio, TO Ratio, and REB% Off |
 
-The obtained clusters are quite homogeneous, having CHI values ranging from 0.22 to 0.35 (well below the 0.5 threshold). Additionally, they broadly reflect the LBA ranking as of Round 12, with the most prominent exceptions being Napoli and Venezia: the former won nine games despite being clustered with teams that won six games at most, while the latter won seven despite being clustered with teams that won five games at most.
+The obtained clusters are quite homogeneous, having CHI values ranging from 0.22 to 0.35 (well below the 0.5 threshold). Additionally, they broadly reflect the LBA ranking as of Round 12. However, there are some prominent exceptions, namely including Napoli, Trieste, and Venezia: Napoli won nine games, yet it is clustered with a team that won six (Udine) and two teams that won three (BC Roma and Reggio Emilia); Trieste won four games, yet it is clustered with two teams that won eight (Maxima Roma and Treviso); Venezia won seven games, yet it is clustered with Tortona (winning five games), Scafati, and Cantù (the latter two being the bottom-ranked teams as of Round 12).
 
-Cluster 4 features three of the best LBA teams (Bologna, Varese, and Milano, with 11, 9, and 8 wins, respectively), which shoot more efficiently than their opponents and force more turnovers than they commit. On the other hand, teams in Cluster 5 collect a high percentage of defensive rebounds, yet they perform worse than all other clusters in terms of shooting efficiency, turnovers, and offensive rebounds.
+Most notably, Cluster 4 features three of the best-ranked LBA teams as of Round 12 (Bologna, Varese, and Milano, with 11, 9, and 8 wins, respectively), which shoot more efficiently than their opponents and force more turnovers than they commit. On the other hand, teams in Cluster 5 collect a high percentage of defensive rebounds, yet they perform worse than their opponents in terms of shooting efficiency, turnovers, and offensive rebounds.
 
-As for Pallacanestro Reggiana (`Reggio Emilia`), it belongs to Cluster 2. Consistent with the profile of this cluster, it records the lowest FT Rate Ratio league-wide (≈ 0.61), meaning that its opponents get much more out of free throws than it does. Its eFG% Ratio (≈ 0.94) is the third-lowest league-wide, leading only Cantù and Scafati.
+As for Pallacanestro Reggiana (`Reggio Emilia`), it belongs to Cluster 2 (which interestingly features BC Roma and Udine, the teams Pallacanestro Reggiana will face on Round 14 and 15, respectively). Consistent with the profile of this cluster, it records the lowest FT Rate Ratio league-wide (≈ 0.61), meaning that its opponents get much more out of free throws than it does. Its eFG% Ratio (≈ 0.94) is the third-lowest league-wide, leading only Cantù and Scafati. 
 
 ### Net Rating, Pace, and Wins
 
-The bubble plot below ([`03_kmeans_bp.png`](plots_cluster_analysis/03_kmeans_bp.png)) displays the Net Rating (x-axis) and Offensive Pace (y-axis) of LBA teams, the number of wins (bubble size), and the cluster to which each team has been assigned (bubble color). In the analysis presented in the book, the x- and y-axis displayed total points scored and allowed instead.
+The bubble plot below ([`03_kmeans_bp.png`](plots_cluster_analysis/03_kmeans_bp.png)) displays the Net Rating (x-axis) and Offensive Pace (y-axis) of LBA teams, the number of wins (bubble size), and the cluster to which each team has been assigned (bubble color).
+
+> **N.B.** In the analysis presented in the book, the x- and y-axis respectively displayed total points scored and allowed instead.
 
 ![Net Rating versus Offensive Pace, with bubbles colored by cluster and sized by wins](plots_cluster_analysis/03_kmeans_bp.png)
 
@@ -87,11 +89,13 @@ The bubble plot below ([`03_kmeans_bp.png`](plots_cluster_analysis/03_kmeans_bp.
 
 As expected, when moving from left to right (i.e., from lower to higher Net Rating values), one generally tends to move towards teams that won more games. On the other hand, when moving from bottom to top (i.e., from slower- to faster-paced teams), one does not necessarily move towards teams winning the most games. This seems to suggest that playing at a faster Pace does not necessarily lead to more wins.
 
-Teams belonging to Cluster 4 are located in the right-most portion of the chart, while those featured in Cluster 5 tend to fall into the bottom-left quadrant (with Scafati sitting just above the average Pace). Interestingly, Milano recorded the third-highest number of wins (8, tied with Maxima Roma and Treviso) despite playing at the second-slowest Pace league-wide.
+Teams belonging to Cluster 4 are located in the right-most portion of the chart, while those featured in Cluster 5 tend to fall into the bottom-left quadrant, with Scafati sitting just above the average Pace. Interestingly, Milano recorded the third-highest number of wins (8, tied with Maxima Roma and Treviso) despite playing at the second-slowest Pace league-wide.
 
 Teams belonging to Clusters 1, 2, and 3 tend to fall somewhere in between, mostly in the central-upper portion of the chart: they generally play at a fast Pace, yet their Net Rating values are close to zero. The most notable exceptions are Udine, which plays at a slow Pace, and Pallacanestro Reggiana, whose Net Rating (≈ –8.1) is by far the lowest among these teams.
 
 ## Agglomerative Hierarchical Clustering of LBA Players
+
+In this analysis, players with at least 150 minutes played over the 2026/2027 LBA regular season are clustered based on selected per-40-minute statistics. Given that variables are standardized, using per-minute instead of per-40-minute statistics yields the same clustering solution.
 
 ### Number of Clusters
 
@@ -99,7 +103,7 @@ The picture below displays the pattern of the explained variance with respect to
 
 ![BD/TD ratio versus number of clusters for the hierarchical clustering of players](plots_cluster_analysis/04_hclust_variance.png)
 
-Moving from a 5-cluster to a 6-cluster solution increases the BD/TD ratio by ≈ 8%, bringing it above 50%. Therefore, *k* = 6 was used as a starting point, and higher values were subsequently tested, as summarized in the table below.
+Moving from a 5-cluster to a 6-cluster solution increases the BD/TD ratio by ≈ 8%, bringing it above 50% (≈ 51%). Therefore, *k* = 6 was used as a starting point, and higher values were subsequently tested, as summarized in the table below.
 
 | *k* | BD/TD (%) | CHI Range | Clusters With CHI > 0.5 |
 | ---: | ---: | ---: | ---: |
@@ -139,7 +143,7 @@ The ten Pallacanestro Reggiana players included in the analysis are spread acros
 
 ### Dendrogram
 
-The dendrogram below ([`06_hclust_dg.png`](plots_cluster_analysis/06_hclust_dg.png)) displays the hierarchy of clusters and the players featured in each of them. Similarities among players can be evaluated based on the height at which branches merge: the shorter the branches connecting two players, the more similar their profiles.
+The dendrogram below ([`06_hclust_dg.png`](plots_cluster_analysis/06_hclust_dg.png)) displays the hierarchy of clusters and the players featured in each of them. Similarities among players can be evaluated based on the height at which branches merge: the shorter the branches connecting two players, the more similar their profiles. Indeed players in Cluster 7 (having CHI = 0.24, the lowest among all clusters) are merged with short branches, and vice versa for Cluster 6.
 
 ![Dendrogram of the hierarchical clustering of players, with nine clusters highlighted](plots_cluster_analysis/06_hclust_dg.png)
 
