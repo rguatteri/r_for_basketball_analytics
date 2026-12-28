@@ -20,7 +20,7 @@ The `00_data.R` script requires `dplyr` and `stringr`. To rebuild the data, supp
 
 ## Input Data and Workflow
 
-Box scores where retrieved from the [official LBA calendar](https://www.legabasket.it/calendario), then by navigating to each game played in each round. Each fixture’s home and away box scores were imported into separate Excel worksheets as follows:
+Box scores were retrieved from the [official LBA calendar](https://www.legabasket.it/calendario), then by navigating to each game played in each round. Each fixture’s home and away box scores were imported into separate Excel worksheets as follows:
 1. In Excel, navigate to Data > Get & Transform Data > From Web;
 2. Paste the link to the game-level web page in the "From Web" pop-up window, then click "OK";
 3. In the "Navigator" pop-up window, select the HTML tables storing the box scores, then click "Load";
@@ -35,7 +35,7 @@ Box scores where retrieved from the [official LBA calendar](https://www.legabask
 Each imported box score CSV is supposed to be named using the `RO_G_YYYYMMDD_SIDE_TEAM.csv` format:
 1. `RO` is the two-digit Round number (e.g., `01`, `02`, `03`, etc.);
 2. `G` indicates the game number within a given round, based on the official LBA calendar; for instance, the first scheduled game of Round 1 is indicated as `01_1`, the second scheduled game of the same round is indicated as `01_2`, and so on; please note that `G` is an identifier assigned within the round and shared by both teams’ files;
-3. `YYYYMMDD` indicates the game date in year-month-day format, without separators (e.g., Septmeber 26, 2026 becomes `20260926`);
+3. `YYYYMMDD` indicates the game date in year-month-day format, without separators (e.g., September 26, 2026 becomes `20260926`);
 4. `SIDE` indicates the team side i.e., whether the team is playing at home (`Home`) or away (`Away`);
 5. `TEAM` is a consistent, lowercase team label, without underscores (the latter are used to separate the five file name components).
 
@@ -60,14 +60,14 @@ box_scores/
   │   └── ...
   ├── 02/
   │   └── 02_1_20261003_trento_treviso/
-  │        └── 01_1_20261003_away_treviso.csv
-  |        └── 01_1_20261003_home_trento.csv
+  │        └── 02_1_20261003_away_treviso.csv
+  |        └── 02_1_20261003_home_trento.csv
   │   └── 02_2_20261003_napoli_reggio/
-  │        └── 01_2_20261003_away_reggio.csv
-  |        └── 01_2_20261003_home_napoli.csv
+  │        └── 02_2_20261003_away_reggio.csv
+  |        └── 02_2_20261003_home_napoli.csv
   │   └── 02_3_20261004_bcroma_tortona/
-  │        └── 01_3_20261004_away_tortona.csv
-  |        └── 01_3_20261004_home_bcroma.csv
+  │        └── 02_3_20261004_away_tortona.csv
+  |        └── 02_3_20261004_home_bcroma.csv
   │   └── ...
   ├── ...
 ```
@@ -100,7 +100,7 @@ box_score_cleanup <- function(box_score) {
 ```
 
 Briefly, this function drops the first two category-label rows, renames columns based on the [`official NBA stat glossary`](https://www.nba.com/stats/help/glossary) and the "Data dictionaries" section below, and converts everything except `Player` and `SF` to numeric. Please note that:
-1. Columns originally listing numbers are imported as character when reading the input CSV file into table, hence they must be explicitly coverted to numeric to facilitate any further computation; removing the two category-label rows does not automatically change those column types;
+1. Columns originally listing numbers are imported as character when reading the input CSV file into table, hence they must be explicitly converted to numeric to facilitate any further computation; removing the two category-label rows does not automatically change those column types;
 2. The `lapply()` call introduces NAs by coercion in the second-to-last row (related to team statistics) in place of "-" values for numeric columns; trying to replace these NAs with "-" would bring the data type of these columns back to character.
 
 > ⚠️ Once imported to a CSV file, an LBA box score lacks information on the starting five. To retain it, one needs to manually tick the entries related to the starters in the `SF` column of the original box score before reading the file in R. Nevertheless, this procedure does not represent a strict requirement for the data cleaning and preparation workflow presented here.
@@ -124,7 +124,7 @@ Please note that:
 
 The preparation of player-level tables follows a similar approach (extracting player-related rows), given that they cannot be reconstructed from `tbox_lba` (indeed the latter does not include player-level details). Additionally, once the `for` loop executes, player names are cleaned up so as to remove leading jersey number prefixes and trailing foul markers. Plus, aggregation is done by `Team` and `Player` (instead of `Round` and `Game`); specifically, the `Team` column is also included in the aggregation clause so as to discriminate between a given player’s performances for different clubs.
 
-> Since box scores frequently include players with zero minutes played, a clear, correct definition of games played (`GP`) is critical. Using `GP = n()` would count these players' presence in a box score even though they did not enter the game. Additionally, minutes are rounded to whole numbers in LBA box scores; for instance, players who appeared in a game very briefly (e.g., less than one whole minute) are nonetheless assigned a value of 1 in the `MIN` column, while `MIN == 0` is only used for player who did not enter a game. In light of these considerations, using `GP = sum(MIN > 0)` reliably discriminates between players who did enter the game and those who didn't (in one or more games). Plus, given that R treats `TRUE` as 1 and `FALSE` as 0 when summing logical values, this directly counts the games with positive recorded minute values.
+> Since box scores frequently include players with zero minutes played, a clear, correct definition of games played (`GP`) is critical. Using `GP = n()` would count these players' presence in a box score even though they did not enter the game. Additionally, minutes are rounded to whole numbers in LBA box scores; for instance, players who appeared in a game very briefly (e.g., less than one whole minute) are nonetheless assigned a value of 1 in the `MIN` column, while `MIN == 0` is only used for players who did not enter a game. In light of these considerations, using `GP = sum(MIN > 0)` reliably discriminates between players who did enter the game and those who didn't (in one or more games). Plus, given that R treats `TRUE` as 1 and `FALSE` as 0 when summing logical values, this directly counts the games with positive recorded minute values.
 
 ## Data dictionaries
 
@@ -333,7 +333,7 @@ One row per listed player per team per fixture. Zero-minute player entries are r
 | `Side` | Home or away side for the team in this row (`Home` or `Away`) | (derived) |
 | `PTS` | Points scored | `Pun` |
 | `MIN` | Player’s recorded minutes in the fixture, in whole minutes | `Min` |
-| `SF` | Starting-five flag (`✓` denotes a manually marked starter, blank is unmarked | `SF` |
+| `SF` | Starting-five flag (`✓` denotes a manually marked starter, blank is unmarked) | `SF` |
 | `PF` | Personal fouls committed | `Falli - C` |
 | `PFD` | Personal fouls drawn | `Falli - S` |
 | `FG2M` | Two-point field goals made | `Tiri da 2 - R` |
