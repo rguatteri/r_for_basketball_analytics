@@ -24,7 +24,7 @@ The analysis requires [`obox_lba.csv`](../00_data/tables_data/obox_lba.csv), [`p
 ## Analysis Workflow
 
 - **Select Team-Level Variables:** compute the Four Factors and define five clustering variables: the offensive-over-defensive ratios of Effective Field Goal Percentage (eFG% Ratio) and Free Throw Rate (FT Rate Ratio), the defensive-over-offensive ratio of Turnovers per Possession (TO Ratio), and Offensive and Defensive Rebounding Percentages (REB% Off and REB% Def); for all three ratios, higher values correspond to better performances with respect to the opponents.
-- **Cluster Teams:** perform k-means clustering, a divisive, non-hierarchical clustering method; briefly, this method randomly chooses *k* initial cluster centers, assigns each team to its nearest cluster, re-computes each cluster's centroid (i.e., the geometric center of a cluster) by averaging the coordinates of the subjects in the group, and re-assigns teams until convergence (i.e., when the centroids remain relatively stable).
+- **Cluster Teams:** perform k-means clustering, a partitional, non-hierarchical clustering method; briefly, this method randomly chooses *k* initial cluster centers, assigns each team to its nearest cluster, re-computes each cluster's centroid (i.e., the geometric center of a cluster) by averaging the coordinates of the subjects in the group, and re-assigns teams until convergence (i.e., when the centroids remain relatively stable).
 - **Select Player-Level Variables:** compute ten per-40-minute statistics (2-pointers, 3-pointers, and free throws made, offensive and defensive rebounds, assists, turnovers, steals, blocks, and fouls drawn) for players with at least 150 minutes played.
 - **Cluster Players:** perform agglomerative hierarchical clustering, which starts from as many (singleton) clusters as players and merges the nearest pair of clusters at each step, until all players belong to a single cluster; compare the solutions obtained with *k* values ranging from 6 to 10.
 - **Choose the Number of Clusters:** both in k-means clustering and agglomerative hierarchical clustering, each clustering function is called twice: first without specifying `k` (to plot BD/TD against the number of clusters), then with the chosen value; variables are standardized (i.e., manipulated so as to have mean = 0 and standard deviation = 1) by both functions.
@@ -143,7 +143,7 @@ The ten Pallacanestro Reggiana players included in the analysis are spread acros
 
 ### Dendrogram
 
-The dendrogram below ([`06_hclust_dg.png`](plots_cluster_analysis/06_hclust_dg.png)) displays the hierarchy of clusters and the players featured in each of them. Similarities among players can be evaluated based on the height at which branches merge: the shorter the branches connecting two players, the more similar their profiles. Indeed players in Cluster 7 (having CHI = 0.24, the lowest among all clusters) are merged with short branches, and vice versa for Cluster 6.
+The dendrogram below ([`06_hclust_dg.png`](plots_cluster_analysis/06_hclust_dg.png)) displays the hierarchy of clusters and the players featured in each of them. Similarities among players can be evaluated based on the height at which branches merge: the shorter the branches connecting two players, the more similar their profiles. Indeed players in Cluster 2 (having CHI = 0.33, the lowest among all clusters) are merged with short branches, and vice versa for Cluster 6.
 
 ![Dendrogram of the hierarchical clustering of players, with nine clusters highlighted](plots_cluster_analysis/06_hclust_dg.png)
 
