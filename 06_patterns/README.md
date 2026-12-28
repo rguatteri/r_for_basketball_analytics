@@ -22,7 +22,7 @@ The analysis requires [`tbox_lba.csv`](../00_data/tables_data/tbox_lba.csv), [`t
 ## Analysis Workflow
 
 - **Player-Level Relationships:** compute ten per-40-minute statistics for players with at least 150 recorded minutes; use Pearson correlations and a scatterplot matrix to examine the relationships.
-- **Team-Level Relationships:** combine team-level, per-40-minute measures with Pace, Ratings, and Offensive and Defensive Four Factors; the correlation workflow uses a threshold of 0.50 for the truncated correlation output.
+- **Team-Level Relationships:** combine team-level, per-game measures with Pace, Ratings, and Offensive and Defensive Four Factors; the correlation workflow uses a threshold of 0.50 for the truncated correlation output.
 - **Similarity Maps:** use nonmetric multidimensional scaling (MDS) to place similar player or team profiles near one another in two dimensions; colour-code the same maps one statistic at a time to see which measures help explain the positions.
 
 ## How to Run the Analysis
@@ -39,7 +39,7 @@ The picture below displays a graphical representation of the correlation matrix 
 
 ![Player-level correlation matrix and network](plots_patterns/01_player_corr_matrix.png)
 
-Among players with at least 150 minutes, free throws made and personal fouls drawn show the strongest of the highlighted relationships (*r* = 0.84). Turnovers seem to rise together with assists (*r* = 0.49) and personal fouls drawn (*r* = 0.50). Defensive rebounds positively correlates with offensive rebounds (*r* = 0.56) and blocks (*r* = 0.55). Offensive rebounds correlates positively with two-pointers made (*r* = 0.52) and blocks (*r* = 0.61), but negatively with three-pointers made (*r* = –0.61) and assists (*r* = –0.51). Last, steals seem to exhibit no strong linear correlation with any other variable included in this analysis.
+Among players with at least 150 minutes, free throws made and personal fouls drawn show the strongest of the highlighted relationships (*r* = 0.84). Turnovers seem to rise together with assists (*r* = 0.49) and personal fouls drawn (*r* = 0.50). Defensive rebounds positively correlate with offensive rebounds (*r* = 0.56) and blocks (*r* = 0.55). Offensive rebounds correlate positively with two-pointers made (*r* = 0.52) and blocks (*r* = 0.61), but negatively with three-pointers made (*r* = –0.61) and assists (*r* = –0.51). Last, steals seem to exhibit no strong linear correlation with any other variable included in this analysis.
 
 ### Player-Level Scatter Plot Matrix
 
@@ -47,7 +47,7 @@ The picture below displays the aforementioned correlation matrix as a scatter pl
 
 ![Scatterplot matrix of player statistics by top-eight classification](plots_patterns/02_player_scatter_matrix.png)
 
-Interestingly, when two variables are positively correlated with each other, the correlation is almost always stronger for players of teams that are virtually qualified to the Playoff (apart from free throws made and fouls drawn). This seems to suggest that players in the best performing teams tend to strengthen the positive synergies between their game variables.
+Interestingly, when two variables are strongly (*r* > 0.50) correlated with each other in a positive way, the correlation is almost always stronger for players of teams that are virtually qualified to the Playoff (apart from free throws made and fouls drawn). This seems to suggest that players in the best performing teams tend to strengthen the positive synergies between their game variables.
 
 ## Correlation Between Team-Level Statistics
 
@@ -59,7 +59,7 @@ Teams recording more assists per game tend to record higher eFG% Off (*r* = 0.78
 
 Free throws made seem to increase with decreasing REB% Def (*r* = -0.51) and TO Ratio Off values (*r* = -0.51). Surprisingly, there is a strong negative correlation between blocks and Defensive Rating (*r* = -0.66), as well as between defensive rebounds and steals (*r* = -0.59).
 
-The positive correlation observed at player-level between free throws made and personal fouls drawn is even stronger at team-level (*r* = 0.90); fouls drawn rise with Offensive Rating as well (*r* = 0.63). Conversely, the relationship between turnovers and personal fouls drawn changed sign (*r* = –0.61 for players, *r* = 0.50 for teams), proving that a team-level relationship doesn't necessarily hold at player-level.
+The positive correlation observed at player-level between free throws made and personal fouls drawn is even stronger at team-level (*r* = 0.90); fouls drawn rise with Offensive Rating as well (*r* = 0.55). Conversely, the relationship between turnovers and personal fouls drawn changed sign (*r* = 0.50 for players, *r* = –0.61 for teams), proving that a team-level relationship doesn't necessarily hold at player-level.
 
 ## Player-Level Similarity
 
@@ -77,7 +77,7 @@ In the three pictures below, the same positions are colour-coded by individual v
 
 ![Player MDS panels: offensive and defensive rebounds](plots_patterns/05_3_player_similarity_stats.png)
 
-In this layout, the value of the analyzed variables generally increases when moving from right to left (apart from three-pointers made, assists, and blocks, which show the opposite trend) and from bottom to top. Consequently, players positioned in the left quadrant of the map are quite good on all these achievements, while strong assistmen and shot blockers tend to appear towards the upper right. Last, the bottom-right quadrant generally denotes low performance in the analyzed variables.
+In this layout, the value of the analyzed variables generally increases when moving from right to left (apart from three-pointers made and assists, which show the opposite trend) and from bottom to top. Consequently, players positioned in the left quadrant of the map are quite good on all these achievements, while strong assistmen and three-point shooters tend to appear towards the upper right. Last, the bottom-right quadrant generally denotes low performance in the analyzed variables.
 
 ## Team-Level Similarity
 
