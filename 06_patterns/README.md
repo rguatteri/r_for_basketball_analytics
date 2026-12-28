@@ -39,13 +39,15 @@ The picture below displays a graphical representation of the correlation matrix 
 
 ![Player-level correlation matrix and network](plots_patterns/01_player_corr_matrix.png)
 
-Among players with at least 150 minutes, free throws made and personal fouls drawn show the strongest of the highlighted relationships (*r* = 0.87). Assists and turnovers also rise together (*r* = 0.60), as do offensive rebounds and blocks (*r* = 0.54). Additionally, turnovers are positively correlated with personal fouls drawn (*r* = 0.61) and free throws made (*r* = 0.54). On the other side, steals seem to exhibit no linear correlation with any other variable included in this analysis.
+Among players with at least 150 minutes, free throws made and personal fouls drawn show the strongest of the highlighted relationships (*r* = 0.84). Turnovers seem to rise together with assists (*r* = 0.49) and personal fouls drawn (*r* = 0.50). Defensive rebounds positively correlates with offensive rebounds (*r* = 0.56) and blocks (*r* = 0.55). Offensive rebounds correlates positively with two-pointers made (*r* = 0.52) and blocks (*r* = 0.61), but negatively with three-pointers made (*r* = –0.61) and assists (*r* = –0.51). Last, steals seem to exhibit no strong linear correlation with any other variable included in this analysis.
 
 ### Player-Level Scatter Plot Matrix
 
-The picture below displays the aforementioned correlation matrix as a scatter plot matrix ([`02_player_scatter_matrix.png`](plots_patterns/02_player_scatter_matrix.png)). In the scatter plots (displayed in place of the stylized ellipses), each point is a player, coloured by whether their team was virtually qualified to the Playoff (i.e., in the provisional top eight) as of Round 9. The upper triangle shows the values of the Pearson correlation coefficients, also displayed separately for the groups set by the selected categorical variable (i.e., the presence or absence in the provisional top eight). The last two rows and the last column display univariate analysis of the game variables: histograms (separately for the two variables) and boxplots.
+The picture below displays the aforementioned correlation matrix as a scatter plot matrix ([`02_player_scatter_matrix.png`](plots_patterns/02_player_scatter_matrix.png)). In the scatter plots (displayed in place of the stylized ellipses), each point is a player, coloured by whether their team was virtually qualified to the Playoff (i.e., in the provisional top eight) as of Round 12. The upper triangle shows the values of the Pearson correlation coefficients, also displayed separately for the groups set by the selected categorical variable (i.e., the presence or absence in the provisional top eight). The last two rows and the last column display univariate analysis of the game variables: histograms (separately for the two variables) and boxplots.
 
 ![Scatterplot matrix of player statistics by top-eight classification](plots_patterns/02_player_scatter_matrix.png)
+
+Interestingly, when two variables are positively correlated with each other, the correlation is almost always stronger for players of teams that are virtually qualified to the Playoff (apart from free throws made and fouls drawn). This seems to suggest that players in the best performing teams tend to strengthen the positive synergies between their game variables.
 
 ## Correlation Between Team-Level Statistics
 
@@ -53,11 +55,11 @@ The picture below displays a graphical representation of the correlation matrix 
 
 ![Team-level correlation matrix](plots_patterns/03_team_corr_matrix.png)
 
-Teams recording more assists per game tend to record higher eFG% Off (*r* = 0.89), Offensive Rating (*r* = 0.82), Net Rating (*r* = 0.74), and three-pointers made (*r* = 0.72). The latter also tend to rise together with Pace (*r* = 0.62), while Net Rating positively correlates with free throws made as well (*r* = 0.61).
+Teams recording more assists per game tend to record higher eFG% Off (*r* = 0.78), Offensive Rating (*r* = 0.72), Net Rating (*r* = 0.72), and three-pointers made (*r* = 0.79); the latter also tend to rise together with Pace (*r* = 0.55). Assists also increase with steals (*r* = 0.59) and Pace (*r* = 0.62).
 
-The latter seem to increase with decreasing REB% Def (*r* = -0.61) and TO Ratio Off values (*r* = -0.52). Strong negative correlations also exist between two-pointers made and TO Ratio Off (*r* = -0.59), turnovers and Offensive Rating (*r* = -0.63), and FT Rate Off and REB% Def (*r* = -0.54). Last, blocks seem to exhibit no strong linear correlation with any other variable included in this analysis.
+Free throws made seem to increase with decreasing REB% Def (*r* = -0.51) and TO Ratio Off values (*r* = -0.51). Surprisingly, there is a strong negative correlation between blocks and Defensive Rating (*r* = -0.66), as well as between defensive rebounds and steals (*r* = -0.59).
 
-Interestingly, the relationship between free throws made and turnovers changed sign (*r* = 0.54 for players, *r* = −0.50 for teams), proving that a team-level relationship doesn't necessarily hold at player-level.
+The positive correlation observed at player-level between free throws made and personal fouls drawn is even stronger at team-level (*r* = 0.90); fouls drawn rise with Offensive Rating as well (*r* = 0.63). Conversely, the relationship between turnovers and personal fouls drawn changed sign (*r* = –0.61 for players, *r* = 0.50 for teams), proving that a team-level relationship doesn't necessarily hold at player-level.
 
 ## Player-Level Similarity
 
@@ -65,7 +67,7 @@ The picture below displays players according to their similarity based on select
 
 ![Player MDS map with Reggiana highlighted](plots_patterns/04_player_similarity.png)
 
-Nearby players have similar profiles across the analyzed variables, while those being at a higher distance show more peculiar characteristics. The latter are generally among the best players in one or more of the analyzed variables: Mike Tobey is the best rebounder league-wide; Lajae Jones is among the 10 best LBA players in terms of average points, rebounds, and assists per game; Colbey Ross and Charlie Moore are among the best assistmen. Notably, the reported stress index is 16.26%, so the two-dimensional distances are approximate.
+Nearby players have similar profiles across the analyzed variables, while those being at a higher distance show more peculiar characteristics. The latter are generally among the best players in one or more of the analyzed variables: for instance, Mike Tobey is the best rebounder league-wide, while Colbey Ross and Charlie Moore are among the best assistmen. Notably, the reported stress index is 16.22%, so the two-dimensional distances are approximate.
 
 In the three pictures below, the same positions are colour-coded by individual variables ([`05_1_player_similarity_stats.png`](plots_patterns/05_1_player_similarity_stats.png); [`05_2_player_similarity_stats.png`](plots_patterns/05_2_player_similarity_stats.png); [`05_3_player_similarity_stats.png`](plots_patterns/05_3_player_similarity_stats.png)).
 
@@ -75,11 +77,11 @@ In the three pictures below, the same positions are colour-coded by individual v
 
 ![Player MDS panels: offensive and defensive rebounds](plots_patterns/05_3_player_similarity_stats.png)
 
-In this layout, the value of the analyzed variables generally increases when moving from right to left (apart from blocks and rebounds, which do not show such a trend) and from bottom to top (apart from 3-pointers made and assists). Consequently, players positioned in the left quadrant of the map are quite good on all these achievements, while strong rebounders and shot blockers tend to appear towards the upper right. Last, the bottom-right quadrant generally denotes low performance in the analyzed variables.
+In this layout, the value of the analyzed variables generally increases when moving from right to left (apart from three-pointers made, assists, and blocks, which show the opposite trend) and from bottom to top. Consequently, players positioned in the left quadrant of the map are quite good on all these achievements, while strong assistmen and shot blockers tend to appear towards the upper right. Last, the bottom-right quadrant generally denotes low performance in the analyzed variables.
 
 ## Team-Level Similarity
 
-The picture below displays teams according to their similarity based on selected statistics; the reported stress index here is 18.59% ([`06_team_similarity.png`](plots_patterns/06_team_similarity.png)).
+The picture below displays teams according to their similarity based on selected statistics; the reported stress index here is 15.17% ([`06_team_similarity.png`](plots_patterns/06_team_similarity.png)).
 
 ![Team MDS map with Reggiana highlighted](plots_patterns/06_team_similarity.png)
 
