@@ -33,7 +33,7 @@ Replace each `read.csv()` placeholder with the actual local path to the correspo
 
 ## Teams
 
-Pallacanestro Reggiana averages 17.5 assists (the 5th-least league-wide) and ≈ 13.3 turnovers per game (9th in the league), with an assist-to-turnover ratio of ≈ 1.31 (the 5th-lowest league-wide). Compared to the league averages, Pallacanestro Reggiana records less assists per game and a lower assist-to-turnover ratio, and slightly more turnovers per game ([`01_avg_ast_lba.csv`](tables_ast/01_avg_ast_lba.csv)).
+Pallacanestro Reggiana averages 17.5 assists (the 6th-least league-wide) and ≈ 13.3 turnovers per game (9th in the league), with an assist-to-turnover ratio of ≈ 1.31 (the 6th-lowest league-wide). Compared to the league averages, Pallacanestro Reggiana records less assists per game and a lower assist-to-turnover ratio, and slightly more turnovers per game ([`01_avg_ast_lba.csv`](tables_ast/01_avg_ast_lba.csv)).
 
 | Team | AVG PTS | AVG AST | AVG TOV | AVG AST/TO |
 | --- | ---: | ---: | ---: | ---: |
@@ -46,7 +46,7 @@ Bologna leads the league in assists per game (≈ 21.3), followed by Napoli and 
 
 ![LBA team assists versus turnovers, coloured by points scored per game](plots_ast/01_avg_ast_lba.png)
 
-In contrast with Bologna, Napoli and Varese record ≈ 13.8 and ≈ 15.8 turnovers per game, respectively (the 5th-most and the most in the league), resulting in an assist-to-turnover ratio of ≈ 1.49 and ≈ 1.28, respectively (the 5th-highest and the 4th-lowest league-wide). Please note that Varese is tied with Trento for the most turnovers per game.
+In contrast with Bologna, Napoli and Varese record ≈ 13.8 and ≈ 15.8 turnovers per game, respectively (the 6th-most and the most in the league), resulting in an assist-to-turnover ratio of ≈ 1.49 and ≈ 1.28, respectively (the 5th-highest and the 5th-lowest league-wide). Please note that Varese is tied with Trento for the most turnovers per game.
 
 Interestingly, Tortona averages the least assists per game (≈ 16.4, tied with Venezia), yet it only records 11 turnovers per game (the least in the league), resulting in an assist-to-turnover ratio of ≈ 1.49 (the 4th-highest league-wide).
 
@@ -67,7 +67,7 @@ Milano seems to be the best-performing team defensively, conceding the least poi
 
 ## Game-By-Game: Pallacanestro Reggiana
 
-Round 3 against Tortona combined Pallacanestro Reggiana’s highest assist (24) with its fewest turnovers (5), giving AST/TO ≈ 4.80. By contrast, its 20 assists in the season-opening game against Trento came with 19 turnovers, the most so far in the season.
+Round 3 against Tortona combined Pallacanestro Reggiana’s most assists (24) with its fewest turnovers (5) in a single game, giving AST/TO ≈ 4.80. By contrast, its 20 assists in the season-opening game against Trento came with 19 turnovers, the most so far in the season.
 
 In terms of assists, Pallacanestro Reggiana’s worst performance came on Round 7 against Venezia, with 13 assists only; interestingly, the same game marked the 2nd-best performance in terms of turnovers (8). The lowest assist-to-turnover ratio was recorded against Milano on Round 11 (AST/TO ≈ 0.78); in the same game, Pallacanestro Reggiana only scored 64 points, a season-low ([`03_gbg_ast_team.csv`](tables_ast/03_gbg_ast_team.csv)).
 
@@ -109,11 +109,11 @@ The best defensive performance came on Round 5 against Cantù, to which it conce
 
 ## LBA Leaders
 
-The chart below visualizes assists against turnovers for players who played at least five games so far in the season ([`03_avg_ast_lba_players.png`](plots_ast/03_avg_ast_lba_players.png)). Players' names are color-coded based on the average number of points scored per game, and Pallacanestro Reggiana players are highlighted.
+The chart below visualizes assists against turnovers for players with at least 150 played so far in the season ([`03_avg_ast_lba_players.png`](plots_ast/03_avg_ast_lba_players.png)). Players' names are color-coded based on the average number of points scored per game, and Pallacanestro Reggiana players are highlighted.
 
 ![LBA player assists versus turnovers, with Reggiana players highlighted](plots_ast/03_avg_ast_lba_players.png)
 
-Four out of the 10 best LBA assistmen are among the 10 best scorers league-wide as well. These players are DeWayne Russel (3rd, 19 PPG), Charlie Moore (6th, ≈ 17.9 PPG), Nico Mannion (7th, 17.5 PPG), and Colbey Ross (9th, ≈ 16.8 PPG), with per-game assists averages of ≈ 6.3 (6th), ≈ 6.7 (3rd), ≈ 6.4 (5th), and ≈ 7.7 (the most league-wide), respectively. Additionally, Alessandro Cappelletti and Marcus Carr (the second-best and 4th-best assistmen league-wide, respectively, averaging ≈ 6.9 and 6.5 assists per game) sit right outside the top-10, being the 13th- and 12th-best scorers league-wide, respectively (averaging ≈ 15.6 and ≈ 15.9 points per game) ([`05_avg_ast_lba_players_top10.csv`](tables_ast/05_avg_ast_lba_players_top10.csv)).
+Four out of the 10 best LBA assistmen are among the 10 best scorers league-wide as well. These players are DeWayne Russell (3rd, 19 PPG), Charlie Moore (6th, ≈ 17.9 PPG), Nico Mannion (7th, 17.5 PPG), and Colbey Ross (9th, ≈ 16.8 PPG), with per-game assists averages of ≈ 6.3 (6th), ≈ 6.6 (3rd), ≈ 6.4 (5th), and ≈ 7.7 (the most league-wide), respectively. Additionally, Alessandro Cappelletti and Marcus Carr (the second-best and 4th-best assistmen league-wide, respectively, averaging ≈ 6.9 and 6.5 assists per game) sit right outside the top-10, being the 13th- and 12th-best scorers league-wide, respectively (averaging ≈ 15.6 and ≈ 15.9 points per game) ([`05_avg_ast_lba_players_top10.csv`](tables_ast/05_avg_ast_lba_players_top10.csv)).
 
 | Player | Team | GP | AVG PTS | AVG AST | AVG TOV | AST/TO |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
