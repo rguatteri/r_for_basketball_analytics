@@ -39,7 +39,7 @@ The profiles of the league’s leading scorers are displayed in the picture belo
 
 ![Standardised profiles of the league’s leading scorers](plots_player_profile/01_lba_best_scorers_profile.png)
 
-The scoring leaderboard selects the players, but the spokes describe how they play. Quincy Olivari and Hunter Hale each average four made threes per game; DeWayne Russell, by contrast, scored more of his points on two-pointers. Lajae Jones's profile provides a glimpse to its contribution on both ends of the court; similarly, the profiles of JP Macura, Nico Mannion, and Charlie Moore highlight their contribution in terms of steals, assists, and/or turnovers.
+The scoring leaderboard selects the players, but the spokes describe how they play. Quincy Olivari and Hunter Hale heavily rely on three pointers, while DeWayne Russell scores most of his points on two-pointers. Lajae Jones's profile provides a glimpse to its contribution on both ends of the court; similarly, the profiles of JP Macura, Nico Mannion, and Charlie Moore highlight their contribution in terms of steals, assists, and/or turnovers. Colbey Ross draws the most personal fouls, leading him to attempt (and score) a significant number of free throws.
 
 ## Rebounding Leaders
 
@@ -47,7 +47,9 @@ The profiles of the league’s leading rebounders are displayed in the picture b
 
 ![Standardised profiles of the league’s leading rebounders](plots_player_profile/02_lba_best_rebounders_profile.png)
 
-Mike Tobey and Lajae Jones illustrate why offensive and defensive rebounds are separate spokes: Tobey collects ≈ 4.2 offensive rebounds per game versus Jones’s ≈ 2.6, while the latter collects the most defensive rebounds (≈ 6.6 versus ≈ 6.2). Additionally, the profiles of Miro Bilan, Brekott Chapman, and Ismael Kamagate highlight their contribution in terms of fouls drawn, assists, and turnovers.
+Mike Tobey and Lajae Jones illustrate why offensive and defensive rebounds are separate spokes: they collect the most offensive and defensive rebounds per game, respectively. Additionally, the profiles of Miro Bilan, Brekott Chapman, and Ismael Kamagate highlight their contribution in terms of fouls drawn, assists, and/or turnovers.
+
+> ⚠️ Data related to Ze'Rik Onyema only cover his stint in Scafati, which he left to move to Milano after Round 9. The reason is, `pbox_lba` discriminates between player’s performances for different clubs.
 
 ## Assists Leaders
 
@@ -55,7 +57,7 @@ The profiles of the league’s leading assistmen are displayed in the picture be
 
 ![Standardised profiles of the league’s assists leaders](plots_player_profile/03_lba_best_assistmen_profile.png)
 
-The assists and turnovers spokes need not move together: while Speedy Smith records 6.2 assists and ≈ 0.8 turnovers per game, Charlie Moore records 6 and ≈ 4.6. Colbey Ross leads in assists and fouls drawn per game, while Xavier Moon leads in blocks. Alessandro Cappelletti and Zan Sisko collect the most defensive rebounds per game.
+The assists and turnovers spokes need not move together: Colbey Ross and Charlie Moore lead the league in assists and turnovers, respectively. The former also leads in fouls drawn per game, while Xavier Moon leads in blocks. Alessandro Cappelletti and Zan Sisko collect the most defensive and offensive rebounds per game, respectively.
 
 ## Stocks Leaders
 
@@ -63,7 +65,7 @@ The profiles of the league leaders by stocks are displayed in the picture below 
 
 ![Standardised profiles of the league’s stocks leaders](plots_player_profile/04_lba_best_stocks_profile.png)
 
-Similar rankings can reflect different defensive contributions: Lajae Jones averages ≈ 1.8 steals and ≈ 1.7 blocks per game, while JP Macura averages ≈ 2.1 steals and ≈ 0.3 blocks per game.
+Similar rankings can reflect different defensive contributions: Lajae Jones averages 2 steals and ≈ 1.3 blocks per game, while JP Macura averages 1.9 steals and 0.3 blocks per game.
 
 ## Pallacanestro Reggiana Players
 
