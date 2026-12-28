@@ -55,13 +55,9 @@ The results of the Pace analysis are visualized in the scatter plot ([`01_pace.p
 | Venezia | 1.902 | 12 | 1.897 | 5 |
 | Verona | 1.925 | 11 | 1.928 | 9 |
 
-The fastest-paced team is BC Roma (PACE Off = 2), which also holds the highest PACE Def value (≈ 2). Most notably, BC Roma seems to play at a much faster Pace than any other LBA team, given that the second fastest-paced team is Varese, playing ≈ 0.04 per-minute possessions less than BC Roma (PACE Off ≈ 1.96, PACE Def ≈ 1.93).
+The fastest-paced team is BC Roma (PACE Off ≈ 1.99), which also holds the highest PACE Def value (≈ 1.98). The slowest-paced team is Tortona (PACE Off ≈ 1.85 i.e., playing ≈ 0.14 per-minute possessions less than BC Roma), which also holds the lowest PACE Def value (≈ 1.85). Most notably, Tortona seems to play at a much slower Pace than any other LBA team, given that the second slowest-paced team is Milano (PACE Off ≈ 1.87, PACE Def ≈ 1.88), playing ≈ 0.02 per-minute possessions more than Tortona. Cantù and Udine (the third and fourth slowest-paced teams, respectively, both recording PACE Off ≈ 1.88) also seem to play at a considerably slower Pace than other LBA teams.
 
-The slowest-paced team is Tortona (PACE Off ≈ 1.83 i.e., playing ≈ 0.18 per-minute possessions less than BC Roma), which also holds the lowest PACE Def value (≈ 1.83). Specifically, Tortona seems to play at a much slower Pace than any other LBA team, given that the second slowest-paced team is Udine, playing ≈ 0.02 per-minute possessions more than Tortona (PACE Off ≈ 1.85, PACE Def ≈ 1.83).
-
-Milano and Cantù (the third and fourth slowest-paced teams, respectively) also seem to play at a considerably slower Pace than other LBA teams (PACE Off ≈ 1.87).
-
-Last, Pallacanestro Reggiana ranks 3rd on PACE Off (≈ 1.94) and 10th on PACE Def (1.93), and on average, it seems to play at a faster PACE compared to both the teams it already faced and those yet to face, as summarized in the table below ([`05_team_pace.csv`](tables_pace_rtgs_ff/05_team_pace.csv)).
+Pallacanestro Reggiana ranks 7th on PACE Off (≈ 1.94) and 8th on PACE Def (1.92), and on average, it seems to play at a faster PACE compared to both opponent groups and the league average, as summarized in the table below ([`05_team_pace.csv`](tables_pace_rtgs_ff/05_team_pace.csv)).
 
 | Team | PACE Off | PACE Def |
 | --- | ---: | ---: |
@@ -100,21 +96,19 @@ The results of the Ratings analysis are visualized in the scatter plots ([`02_rt
 
 Generally speaking, best performing teams have high Offensive Rating and relatively low Defensive Rating values (i.e., high Net Rating values), therefore locating in the bottom-right quadrant of the Offensive vs. Defensive Ratings scatter plot.
 
-More in detail, Bologna has by far the best Net Rating among all LBA teams, outscoring its opponents by ≈ 15 points over 100 possessions. Additionally, it has the highest Offensive Rating league-wide (averaging ≈ 125 points over 100 possessions) despite being only the 7th fastest-paced team (PACE Off ≈ 1.93), suggesting a good offensive efficiency. Furthermore, Bologna has the 5th-best Defensive Rating in the league, conceding ≈ 110 points over 100 possessions to its opponents.
+More in detail, Bologna has by far the best Net Rating among all LBA teams, outscoring its opponents by ≈ 17 points over 100 possessions. Additionally, it has the highest Offensive Rating league-wide (averaging ≈ 125 points over 100 possessions) despite being only the 6th fastest-paced team (PACE Off ≈ 1.95), suggesting a good offensive efficiency. Furthermore, Bologna has the 4th-best Defensive Rating in the league, conceding ≈ 108 points over 100 possessions to its opponents.
 
-Similarly, Milano (the second-best-performing team in terms of Net Rating, outscoring its opponents by ≈ 10 points over 100 possessions) has the 5th-highest Offensive Rating (averaging ≈ 117 points over 100 possessions) despite being the third slowest-paced team. Notably, Milano has the best Defensive Rating league-wide, conceding ≈ 108 points over 100 possessions to its opponents.
+The same goes for Milano (the second-best-performing team in terms of Net Rating, outscoring its opponents by ≈ 11 points over 100 possessions) has the 6th-highest Offensive Rating (averaging ≈ 116 points over 100 possessions) despite being the second slowest-paced team. Notably, Milano has the best Defensive Rating league-wide, conceding ≈ 106 points over 100 possessions to its opponents.
 
-The same goes for Napoli (the 5th-best-performing team in terms of Net Rating, outscoring its opponents by ≈ 4 points over 100 possessions), having the third-highest Offensive Rating (averaging ≈ 121 points over 100 possessions) despite being the 5th slowest-paced team (PACE Off ≈ 1.91). Most notably, Napoli has the 4th worst Defensive Rating among all LBA teams, conceding ≈ 117 points over 100 possessions to its opponents.
+Similarly (although to a lesser extent), Napoli (the 4th-best-performing team in terms of Net Rating, outscoring its opponents by ≈ 3.5 points over 100 possessions), having the 5th-highest Offensive Rating (averaging ≈ 117 points over 100 possessions) despite being the 8th slowest-paced team (PACE Off ≈ 1.94).
 
-Besides Bologna and Milano, there seems to be a "cluster" of five other teams whose Net Rating values are much higher than all other LBA teams: Maxima Roma (NRtg = 7.4), Trieste (NRtg ≈ 5.7), Napoli (NRtg ≈ 4), Varese (NRtg ≈ 4) and Treviso (NRtg ≈ 2.3).
+Bologna, Milano, and Varese seem to be part of a "cluster" of teams whose Net Rating values are much higher than all other LBA teams. On the other hand, Tortona, Reggio Emilia, Scafati, and Cantù (achieving Net Rating values of ≈ –6, –8.1, –9.9, and –14.4, respectively) perform much worse than other LBA teams in terms of Net Rating. Cantù also records the worst Offensive Rating league-wide, averaging ≈ 103 points over 100 possessions.
 
-A peculiar case is provided by BC Roma (ranking 8th in terms of Net Rating league-wide), which is both the second-best-performing team in terms of Offensive Rating (averaging ≈ 123 points over 100 possessions) and the worst team in terms of Defensive Rating (conceding ≈ 124 points over 100 possessions).
+A peculiar case is provided by BC Roma (ranking 12th in terms of Net Rating league-wide), which is the second-best-performing team in terms of Offensive Rating (averaging ≈ 118 points over 100 possessions) and the worst team in terms of Defensive Rating (conceding ≈ 121 points over 100 possessions).
 
-On the other side of the Net Rating spectrum, Scafati and Cantù are by far the worst performing teams in terms of Net Rating values league-wide, being outscored by their opponents by an average of –9.9 and –17.9 points over 100 possessions, respectively. These two teams also have the third-worst and the worst Offensive Ratings, averaging ≈ 107 and ≈ 101 points over 100 possessions, respectively.
+Interestingly, Trento has the 5th-worst Offensive Rating (averaging ≈ 109 points over 100 possessions), yet it has the 5th-best Defensive Rating (conceding ≈ 110 points over 100 possessions), ranking 10th in terms of Net Rating (NRtg ≈ –1.3). Similarly, Udine records the third-worst Offensive Rating (ORtg ≈ 106) and the second-best Defensive Rating league-wide (DRtg ≈ 107), ranking 9th in terms of Net Rating (NRtg ≈ –1). In contrast, Trieste achieves the third-best Offensive Rating (ORtg ≈ 117) and the 6th-worst Defensive Rating league-wide (DRtg ≈ 116), recording the 6th-best Net Rating (NRtg ≈ 1.5).
 
-Interestingly, Trento has the second-worst Offensive Rating (averaging ≈ 107 points over 100 possessions), yet it has the second best Defensive Rating (conceding 108 points over 100 possessions), ranking 10th in terms of Net Rating (NRtg ≈ –1.8).
-
-Last but not least, Pallacanestro Reggiana ranks 13th in both Offensive Rating (ORtg ≈ 107) and Net Rating (NRtg ≈ −4.2), and 7th in Defensive Rating (DRtg ≈ 111). Being the third fastest-paced team, these data seems to suggest that the team is playing quickly on offence without scoring efficiently per possession. Generally speaking, all Pallacanestro Reggiana Ratings are lower than the respective average values of both the teams it faced and those yet to face, as summarized in the table below ([`06_team_rtgs.csv`](tables_pace_rtgs_ff/06_team_rtgs.csv)).
+Last but not least, Pallacanestro Reggiana ranks 15th in Offensive Rating (ORtg ≈ 106), 7th in Defensive Rating (DRtg ≈ 114), and 14th in Net Rating (NRtg ≈ −8.1). Being the 7th fastest-paced team, these data seems to suggest that the team is playing quickly on offence without scoring efficiently per possession. Generally speaking, all Pallacanestro Reggiana Ratings are worse than the respective league-wide average values, as summarized in the table below ([`06_team_rtgs.csv`](tables_pace_rtgs_ff/06_team_rtgs.csv)).
 
 | Team | ORtg | DRtg | NRtg |
 | --- | ---: | ---: | ---: |
@@ -149,21 +143,21 @@ The results of the Offensive Four Factors analysis are visualized in the bar cha
 | Venezia | 53.11 | 8 | -0.26 | 16.26 | 6 | -0.74 | 30.43 | 14 | -1.92 | 26.87 | 9 | 0.70 |
 | Verona | 54.17 | 6 | 0.80 | 17.64 | 10 | 0.64 | 37.67 | 1 | 5.32 | 26.93 | 8 | 0.76 |
 
-In terms of eFG% Off, the three best teams are BC Roma, Napoli, and Bologna (having eFG% Off values of 59.1%, ≈ 58.5%, and ≈ 56.9%, respectively). This occurrence is consistent with Offensive Rating values, based on which these three teams are the best performing teams. Plus, being Napoli among the slowest-paced teams, its high Offensive Rating and eFG% Off values seem to confirm its good offensive efficiency. Overall, teams having high Offensive Rating values tend to rank high in eFG% Off values as well, with the most prominent exceptions being Varese (10th in ORtg, 4th in eFG% Off) and Scafati (14th in ORtg, 10th in eFG% Off).
+The three teams recording the highest eFG% Off are Bologna, BC Roma, and Varese, with eFG% Off ≈ 57.3%, ≈ 57.1%, and ≈ 56.2%, respectively. Consistently, the former two teams also achieve the best Offensive Rating values in the league. Overall, teams having high Offensive Rating values tend to rank high in eFG% Off values as well, with the most prominent exceptions being Varese (recording ORtg ≈ 115, 9th in the league) and Trieste (achieving ORtg ≈ 117, the third-highest league-wide, despite recording eFG% Off ≈ 52.9%, 9th in the league).
 
-In terms of TO Ratio Off, Tortona is the best performing team (TO Ratio Off ≈ 14, ≈ 3 points lower than the league-wide average TO Ratio Off). On the other side, Trento is the only team with TO Ratio Off > 20 (TO Ratio Off ≈ 21.8, ≈ 4.8 points higher than the league-wide average TO Ratio Off).
+In terms of TO Ratio Off, Trieste is the best performing team (TO Ratio Off ≈ 14.1, ≈ 2.9 points lower than the league-wide average TO Ratio Off). On the other hand, Trento is the only team with TO Ratio Off > 20 (TO Ratio Off = 20.2, 3.2 points higher than the league-wide average TO Ratio Off).
 
-As for REB% Off, Verona is by far the best performing team in the league, with REB% Off ≈ 40.7% (≈ 7.7 points higher than the league-wide average REB% Off, and ≈ 4.8 points higher than Treviso, the second best performing team with REB% Off = 35.9%). On the other side, Tortona and Cantù are the only teams with REB% Off < 30%, with REB% Off ≈ 29.4% and ≈ 26.7%, respectively (≈ –3.6 and –6.3 points lower than the league-wide average REB% Off, respectively).
+As for REB% Off, Verona and Bologna are by far the best performing teams in the league, achieving REB% Off ≈ 37.7% and ≈ 36.8%, respectively (≈ 5.3 and 4.4 points higher than the league-wide average REB% Off, respectively). In contrast, Tortona and Cantù are the only teams in the league with REB% Off < 30%, recording REB% Off ≈ 29.8% and 26.7%, respectively (≈ 2.6 and 5.7 points lower than the league-wide average REB% Off, respectively).
 
-Last, Trieste is the best performing team in terms of FT Rate Off (≈ 31.3, ≈ 4.9 points higher than the league-wide average FT Rate Off, and the only team with FT Rate Off > 30). On the other side, BC Roma has the lowest FT Rate Off (≈ 21.6, ≈ 4.8 points lower than the league-wide average).
+Last, Maxima Roma is the best performing team in terms of FT Rate Off (≈ 31.9, ≈ 5.7 points higher than the league-wide average FT Rate Off, and the only team with FT Rate Off > 30), while Udine records the lowest (FT Rate Off ≈ 20.1, ≈ 6 points lower than the league-wide average).
 
 As for Pallacanestro Reggiana, it ranks:
-- 14th in eFG% Off (≈ 50.9%, ≈ 2.6 points lower than the league-wide average);
-- 10th in TO Ratio Off (≈ 17.6, ≈ 0.7 points higher than the league-wide average);
-- 13th in REB% Off (≈ 30.7%, ≈ 2.3 points lower than the league-wide average);
-- 14th in FT Rate Off (≈ 22.8, ≈ 3.6 points lower than the league-wide average).
+- 16th in eFG% Off (≈ 49.9%, the only LBA team with eFG% Off lower than 50% and ≈ 3.6 points lower than the league-wide average);
+- 9th in TO Ratio Off (≈ 17.2, ≈ 0.2 points higher than the league-wide average);
+- 13th in REB% Off (≈ 30.9%, ≈ 1.5 points lower than the league-wide average);
+- 15th in FT Rate Off (≈ 20.3, ≈ 5.9 points lower than the league-wide average).
 
-Generally speaking, all Pallacanestro Reggiana Offensive Four Factor values are lower than the respective average values of both the teams it already faced and those yet to face (apart from TO Ratio Off), as summarized in the table below ([`07_team_off.csv`](tables_pace_rtgs_ff/07_team_off.csv)).
+Generally speaking, all Pallacanestro Reggiana Offensive Four Factor values are worse than the respective league-wide averages, as summarized in the table below ([`07_team_off.csv`](tables_pace_rtgs_ff/07_team_off.csv)).
 
 | Team | eFG% Off | TO Ratio Off | REB% Off | FT Rate Off |
 | --- | ---: | ---: | ---: | ---: |
@@ -198,21 +192,21 @@ The results of the Defensive Four Factors analysis are visualized in the bar cha
 | Venezia | 52.57 | 5 | -0.80 | 14.02 | 14 | -2.97 | 70.54 | 3 | 2.82 | 26.53 | 10 | 0.17 |
 | Verona | 55.77 | 14 | 2.40 | 15.88 | 12 | -1.11 | 68.91 | 5 | 1.19 | 26.14 | 8 | -0.22 |
 
-Trento and Milano are the two best teams in terms of eFG% Def (having eFG% Def = 49.3% and ≈ 49.4%, respectively), and the only teams with eFG% Def < 50% league-wide.
+Milano and Trento are the two best teams in terms of eFG% Def, recording eFG% Def ≈ 48.6% and ≈ 50.1%, respectively. Most notably, Milano is the only team in the league with eFG% Def < 50%.
 
-As for TO Ratio Def, Varese is the best performing team (TO Ratio Def = 20.9, ≈ 4 points higher than the league-wide average), and the only team with TO Ratio Def > 20 league-wide. On the other side, Tortona and Cantù have by far the second-lowest and the lowest TO Ratio Def values (= 12.9 and ≈ 12.5, respectively, 4 and 4.4 points lower than the league-wide average).
+As for TO Ratio Def, Varese is the best performing team (TO Ratio Def ≈ 21.9, ≈ 4 points higher than the league-wide average), and the only team with TO Ratio Def > 20 league-wide. On the other side, Cantù and Tortona have by far the second-lowest and the lowest TO Ratio Def values (≈ 13.4 and ≈ 13.1, respectively, 3.6 and ≈ 3.9 points lower than the league-wide average).
 
-Scafati and Udine are by far the best teams in terms of REB% Def (having REB% Def ≈ 71.9% and ≈ 71.1%, respectively, ≈ 4.8% and ≈ 4% higher than the league-wide average), and the only two teams in the league with REB% Def > 70%. In contrast, Treviso has the lowest REB% Def (61.6%, ≈ 5.5% lower than the league-wide average).
+Udine and Scafati are the best teams in terms of REB% Def, recording REB% Def ≈ 71.1% and 70.7%, respectively (≈ 3.4% and ≈ 3% higher than the league-wide average, respectively). Most notably, they are the only teams in the league achieving REB% Def > 70%, along with Venezia and Cantù (REB% Def ≈ 70.5% and ≈ 70.3%, respectively). In contrast, Treviso has the lowest REB% Def in the league, recording REB% Def ≈ 62.5% (≈ 5.3% lower than the league-wide average).
 
-Last, Scafati and Cantù are (by far) the best performing teams in terms of FT Rate Def, (≈ 18.4 and ≈ 18.5, respectively, ≈ 8.2 and ≈ 8.1 points lower than the league-wide average), and the only teams with FT Rate Def < 20. On the other side, Napoli has by a great deal the highest FT Rate Def, with an astonishing ≈ 43.7 (≈ 17 points higher than the league-wide average), and the only team with FT Rate Def > 40. Besides Napoli, Reggio Emilia and BC Roma are the only teams with FT Rate Def > 30 (≈ 33.6 and ≈ 30.3, respectively, ≈ 7 and 3.7 points higher than the league-wide average).
+Last, Scafati and Cantù are the best performing teams in terms of FT Rate Def (≈ 19 and 20.1, respectively, ≈ 7.4 and ≈ 6.3 points lower than the league-wide average). Additionally, Scafati is the only team with FT Rate Def < 20. On the other side, Napoli has by a great deal the highest FT Rate Def, with an astonishing ≈ 39.8 (≈ 13 points higher than the league-wide average), and the only team with FT Rate Def > 35. Besides Napoli, Reggio Emilia and Varese are the only teams with FT Rate Def > 30 (≈ 33.6 and ≈ 30.3, respectively, 7.2 and ≈ 3.9 points higher than the league-wide average).
 
 As for Pallacanestro Reggiana, it ranks:
-- 7th in eFG% Def (≈ 52.4%, ≈ 1.1 points lower than the league-wide average);
-- 3rd in TO Ratio Def (≈ 19.6, ≈ 2.7 points higher than the league-wide average);
-- 10th in REB% Def (≈ 66.1%, ≈ 1 point lower than the league-wide average);
-- 15th in FT Rate Def (≈ 33.6, ≈ 7 points higher than the league-wide average).
+- 9th in eFG% Def (≈ 53.4%, ≈ 0.2 points lower than the league-wide average);
+- 4th in TO Ratio Def (≈ 18.9, ≈ 2 points higher than the league-wide average);
+- 15th in REB% Def (≈ 65.6%, ≈ 2.2 points lower than the league-wide average);
+- 15th in FT Rate Def (≈ 33.6, 7.2 points higher than the league-wide average).
 
-Generally speaking ([`08_team_dff.csv`](tables_pace_rtgs_ff/08_team_dff.csv)), Pallacanestro Reggiana eFG% Def and REB% Def are lower than the respective average values of both the teams it already faced and those yet to face, and vice versa for its TO Ratio Def and FT Rate Def.
+Generally speaking, Pallacanestro Reggiana eFG% Def and REB% Def are lower than the respective league averages, and vice versa for its TO Ratio Def and FT Rate Def, as summarized in the table below ([`08_team_dff.csv`](tables_pace_rtgs_ff/08_team_dff.csv)).
 
 | Team | eFG% Def | TO Ratio Def | REB% Def | FT Rate Def |
 | --- | ---: | ---: | ---: | ---: |
